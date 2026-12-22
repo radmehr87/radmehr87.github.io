@@ -103,5 +103,6 @@ footer ul{display:flex;flex-wrap:wrap;gap:0 28px;color:var(--fg)}footer li>*{dis
   .gate{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
   #ask,.t{grid-template-columns:minmax(0,1fr)}.t{padding-top:110px}
 }
+@media (max-width:899px),(orientation:portrait){.stage:not([data-at=door]) #still{height:50%;object-position:27% 50%;-webkit-mask-image:linear-gradient(#0008,#000 18%,#000 76%,transparent);mask-image:linear-gradient(#0008,#000 18%,#000 76%,transparent)}}
 @media (max-width:520px){.gate form{flex-direction:column;gap:7px}.gate input{min-height:50px;text-align:center}.wrap,.grid{grid-template-columns:1fr}.wrap span{padding:9px 16px 11px}.rows li{gap:12px;grid-template-columns:50px 1fr auto}.rows img{width:50px;height:62px}.step button{width:44px}.step input{width:48px}.top nav{gap:14px;font-size:.9rem}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0s!important;transition-delay:0s!important;animation:none!important}}
