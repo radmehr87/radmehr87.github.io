@@ -1,5 +1,5 @@
 import { $, api, esc, fa, latin, when } from '../assets/js/util.js';
-import { NET, products, sizeName, toman } from './core.js?v=5';
+import { NET, products, sizeName, toman } from './core.js?v=6';
 const f = $('#f'), e = $('#e'), r = $('#r'), go = $('#go');
 f.code.value = decodeURIComponent(location.hash.slice(1)); (f.code.value ? f.last4 : f.code).focus();
 f.addEventListener('submit', async (ev) => {
