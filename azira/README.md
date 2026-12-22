@@ -49,4 +49,4 @@ docker exec -it azira python -m app.set_password
 cd azira/backend && pip install -r requirements-dev.txt && pytest
 ```
 
-فونت‌ها: Markazi Text و Vazirmatn، هر دو با مجوز SIL OFL. تصویرها با هوش مصنوعی ساخته شده‌اند.
+فونت‌ها: Markazi Text و Vazirmatn، هر دو با مجوز SIL OFL. عکس برش تنهٔ درخت (`log*.webp`) اثر Benhur Emmanuel از [Pexels](https://www.pexels.com/photo/top-view-of-a-cut-down-tree-11714202/) است (استفادهٔ تجاری آزاد؛ رنگ و پس‌زمینه‌اش تنظیم شده). بقیهٔ تصویرها با هوش مصنوعی ساخته شده‌اند.

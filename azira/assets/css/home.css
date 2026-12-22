@@ -20,7 +20,8 @@
 .count b{font:600 2.1rem/1 var(--display);color:var(--ice);vertical-align:-.12em;margin-inline-end:3px}
 
 .rings{position:relative;background:#120a06}
-.rings .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#120a06 url(../img/forest.webp) center/cover}
+.rings .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#120a06}
+.rings.flat .stage{background:#120a06 url(../img/log.webp) 40% 50%/cover}
 .rings canvas{width:100%;height:100%}
 .rings .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(18,10,6,.94) 14%,rgba(18,10,6,.62) 38%,rgba(18,10,6,0) 60%)}
 .rings ol{position:relative;margin-top:-100vh;margin-top:-100svh}
