@@ -103,6 +103,7 @@ footer ul{display:flex;flex-wrap:wrap;align-items:center}footer li a,footer li s
 .toast{position:fixed;z-index:40;left:20px;right:20px;bottom:20px;max-width:520px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-radius:14px;background:var(--ink);border:1px solid #525a6e;color:#fff;visibility:hidden;opacity:0;transform:translateY(12px);transition:opacity .2s,transform .2s,visibility 0s .2s}
 .toast.on{visibility:visible;opacity:1;transform:none;transition:opacity .2s,transform .2s}.toast a{flex:none;margin-right:18px;padding:8px 0;font-weight:700;text-underline-offset:6px}
 
+@media(min-width:761px) and (max-width:1080px){.say{width:31%}.say h1{font-size:1.7rem}}
 @media(max-width:1080px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.found{width:100%;padding-bottom:0}}
 @media(max-width:760px){
   html{scroll-padding-top:136px}
