@@ -1,9 +1,9 @@
 import re
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-from .catalog import EDITIONS, PACKS, SCENTS, STATUSES, TIMING
+from .catalog import EDITIONS, PACKS, PERFUMES, SCENTS, STATUSES, TIMING
 
 DIGITS = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")
 
@@ -18,6 +18,11 @@ def normalize_phone(value: str) -> str:
 
 class Clean(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+
+
+class Item(Clean):
+    scent: Literal[tuple(PERFUMES)]
+    qty: int = Field(ge=1, le=100_000)
 
 
 class NewRequest(Clean):
@@ -35,6 +40,7 @@ class NewRequest(Clean):
     sample: bool = False
     note: str = Field(default="", max_length=1500)
     edition: Literal[tuple(EDITIONS)] = "wood"
+    items: list[Item] = Field(default_factory=list, max_length=len(PERFUMES))  # several perfumes in one request
     website: str = Field(default="", max_length=200)  # honeypot: people never see this field
 
     @field_validator("phone")
@@ -48,6 +54,19 @@ class NewRequest(Clean):
         if v and not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]{2,}", v):
             raise ValueError("نشانی ایمیل کامل نیست.")
         return v
+
+
+    @model_validator(mode="after")
+    def _items(self):
+        """With a list, the totals always come from the list."""
+        if self.items:
+            merged = {}
+            for i in self.items:
+                merged[i.scent] = merged.get(i.scent, 0) + i.qty
+            self.items = [Item(scent=k, qty=v) for k, v in merged.items()]
+            self.qty = sum(merged.values())
+            self.scent = next(iter(merged)) if len(merged) == 1 else "mix"
+        return self
 
 
 class TrackQuery(Clean):

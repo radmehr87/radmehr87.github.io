@@ -1,5 +1,6 @@
 import csv
 import io
+import json
 import secrets
 import sqlite3
 import time
@@ -15,6 +16,7 @@ from . import config, db, security
 from .catalog import EDITIONS, PACKS, SCENTS, STATUSES, TIMING
 from .schemas import Login, NewPassword, NewRequest, RequestPatch, Settings, TrackQuery
 
+PERSIAN = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ"  # no look-alike characters
 
 
@@ -51,6 +53,14 @@ async def invalid(_: Request, exc: RequestValidationError):
     return JSONResponse({"detail": "چند بخش از فرم نیاز به اصلاح دارد.", "fields": fields}, status_code=422)
 
 
+def scent_text(row) -> str:
+    """One perfume by name, or every perfume with its quantity."""
+    items = json.loads(row["items"]) if row["items"] else []
+    if len(items) < 2:
+        return SCENTS[row["scent"]]
+    return "، ".join(f"{SCENTS[i['scent']]} {str(i['qty']).translate(PERSIAN)} عدد" for i in items)
+
+
 # ---------- public ----------
 @app.get("/api/health")
 def health():
@@ -72,6 +82,7 @@ def create_request(body: NewRequest, request: Request):
         return {"code": "AZ-" + "".join(secrets.choice(ALPHABET) for _ in range(6))}
     now = int(time.time())
     data = body.model_dump(exclude={"website"})
+    data["items"] = json.dumps(data["items"]) if data["items"] else ""
     with db.connect() as con:
         pack = db.get_setting(con, "packs")[body.pack]
         if pack["min_qty"] and body.qty < pack["min_qty"]:
@@ -102,7 +113,7 @@ def track(body: TrackQuery, request: Request):
         events = con.execute("SELECT at,status,message FROM events WHERE request_id=? ORDER BY id", (row["id"],))
         return {
             "code": row["code"], "org": row["org"], "status": row["status"], "status_label": STATUSES[row["status"]],
-            "pack": PACKS[row["pack"]], "scent": SCENTS[row["scent"]], "qty": row["qty"],
+            "pack": PACKS[row["pack"]], "scent": scent_text(row), "qty": row["qty"],
             "events": [{**dict(e), "label": STATUSES[e["status"]]} for e in events],
         }
 
@@ -140,7 +151,7 @@ def set_password(body: NewPassword, x_admin_token: str = Header(default=""), x_s
 
 def _label(row) -> dict:
     return {**dict(row), "status_label": STATUSES[row["status"]], "pack_label": PACKS[row["pack"]],
-            "scent_label": SCENTS[row["scent"]], "timing_label": TIMING[row["timing"]],
+            "scent_label": scent_text(row), "timing_label": TIMING[row["timing"]],
             "edition_label": EDITIONS[row["edition"]]}
 
 

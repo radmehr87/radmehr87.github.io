@@ -127,3 +127,16 @@ def test_color_edition_and_old_database(client, admin):
     assert client.post("/api/requests", json=body).status_code == 201
     items = client.get("/api/admin/requests", headers=admin).json()["items"]
     assert [i["edition"] for i in items] == ["color", "wood"] and items[0]["scent_label"] == "زعفران"
+
+
+def test_several_perfumes_in_one_request(client, admin):
+    base = {k: v for k, v in GOOD.items() if k not in ("founded", "scent")} | {"edition": "hall", "qty": 1}
+    items = [{"scent": "aventus", "qty": 10}, {"scent": "bleu", "qty": 40}, {"scent": "aventus", "qty": 5}]
+    code = client.post("/api/requests", json=base | {"items": items}).json()["code"]
+    seen = client.post("/api/track", json={"code": code, "phone_last4": "4567"}).json()
+    assert seen["qty"] == 55 and "اونتوس ۱۵ عدد" in seen["scent"] and "شنل ۴۰ عدد" in seen["scent"]
+    row = client.get("/api/admin/requests", headers=admin).json()["items"][0]
+    assert row["scent"] == "mix" and row["edition_label"] == "تالار"
+    assert "۴۰ عدد" in client.get("/api/admin/export.csv", headers=admin).text
+    assert client.post("/api/requests", json=base | {"items": [{"scent": "sedr", "qty": 1}]}).status_code == 422
+    assert client.post("/api/requests", json=base | {"items": [{"scent": "bleu", "qty": 0}]}).status_code == 422
