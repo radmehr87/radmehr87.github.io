@@ -98,7 +98,7 @@ function edit(p) {
 async function upload(file) { // resized here, so a phone photo of any size works
   const src = URL.createObjectURL(file), img = new Image(); await new Promise((ok, no) => { img.onload = ok; img.onerror = () => no(new Error('این عکس باز نشد. عکس دیگری انتخاب کنید.')); img.src = src; });
   const k = Math.min(1, 1500 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
-  const x = c.getContext('2d'); x.fillStyle = '#e9ecf0'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(src);
+  const x = c.getContext('2d'); x.fillStyle = '#ebe0d0'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(src);
   const blob = await new Promise((ok) => c.toBlob(ok, 'image/jpeg', 0.88)); let r;
   try { r = await fetch(`${window.AZIRA_API || ''}/api/shop/admin/media`, { method: 'POST', headers: { 'X-Admin-Token': token, 'Content-Type': 'image/jpeg' }, body: blob }); } catch (e) { throw new Error('ارتباط با سرور برقرار نشد.'); }
   const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(typeof d.detail === 'string' ? d.detail : 'عکس فرستاده نشد.'); return d.image;

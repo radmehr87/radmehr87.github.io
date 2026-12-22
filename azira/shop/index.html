@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>آذیرا | فروشگاه عطر</title>
 <meta name="description" content="خرید سادهٔ عطرهای Creed، Chanel، Dior، Tom Ford و برندهای دیگر برای خودتان، هدیه یا سازمان.">
-<meta name="theme-color" content="#ffffff">
-<link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f8f1e6">
+<link rel="icon" href="logo.svg?v=2" type="image/svg+xml">
 <link rel="preload" href="fonts/kufi.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<meta property="og:title" content="آذیرا، فروشگاه عطر"><meta property="og:image" content="https://radmehr87.github.io/azira/shop/img/hero-s.jpg"><meta property="og:type" content="website"><meta property="og:locale" content="fa_IR">
+<link rel="stylesheet" href="style.css?v=2">
+<meta property="og:title" content="آذیرا، فروشگاه عطر"><meta property="og:image" content="https://radmehr87.github.io/azira/shop/img/og.jpg"><meta property="og:type" content="website"><meta property="og:locale" content="fa_IR">
 </head>
 <body>
 <a class="skip" href="#main">رفتن به محتوا</a>
@@ -17,8 +17,20 @@
 <form class="find" action="./" role="search"><label class="vh" for="q">جست‌وجوی عطر</label><input id="q" name="q" type="search" placeholder="نام عطر یا برند" autocomplete="off" enterkeyhint="search"><button aria-label="جست‌وجو"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.500 4.5"/></svg></button></form>
 <nav aria-label="اصلی"><a href="track.html">پیگیری سفارش</a><a class="bag" href="cart.html">سبد خرید <b data-count hidden>۰</b></a></nav></div></header>
 <main id="main">
-<section class="hero"><picture><source media="(max-width:760px)" srcset="img/hero-m.jpg"><img src="img/hero-s.jpg" srcset="img/hero-s.jpg 1536w, img/hero.jpg 2560w" sizes="100vw" alt="پنج بطری عطر روی سنگ روشن، کنار نور پنجره"></picture>
-<div class="in"><div class="say"><h1>عطرهای <br>محبوب دنیا</h1><p>انتخاب کنید، نشانی بدهید و تحویل بگیرید.</p><a class="btn" href="#products">دیدن عطرها</a></div></div></section>
+<section class="hero" id="hero"><div class="scene"></div><div class="shade"></div>
+<div class="set" aria-hidden="true"><div class="word" id="word"></div>
+<div class="b" data-b="delina" style="--n:0;--x:7.82;--w:9.64;--c:#e8a79a;--m:url(img/b-delina.webp)"><i><picture><source srcset="img/b-delina.webp" type="image/webp"><img src="img/b-delina.png" alt="" width="657" height="1406"></picture><picture><source srcset="img/b-delina.webp" type="image/webp"><img class="refl" src="img/b-delina.png" alt=""></picture><span class="sh"></span></i></div>
+<div class="b" data-b="baccarat" style="--n:1;--x:19.81;--w:11.01;--c:#e39a45;--m:url(img/b-baccarat.webp)"><i><picture><source srcset="img/b-baccarat.webp" type="image/webp"><img src="img/b-baccarat.png" alt="" width="750" height="1277"></picture><picture><source srcset="img/b-baccarat.webp" type="image/webp"><img class="refl" src="img/b-baccarat.png" alt=""></picture><span class="sh"></span></i></div>
+<div class="b" data-b="bleu" style="--n:2;--x:33.83;--w:13.70;--c:#7d8fc4;--m:url(img/b-bleu.webp)"><i><picture><source srcset="img/b-bleu.webp" type="image/webp"><img src="img/b-bleu.png" alt="" width="933" height="1366"></picture><picture><source srcset="img/b-bleu.webp" type="image/webp"><img class="refl" src="img/b-bleu.png" alt=""></picture><span class="sh"></span></i></div>
+<div class="b" data-b="libre" style="--n:3;--x:47.53;--w:10.36;--c:#efc27a;--m:url(img/b-libre.webp)"><i><picture><source srcset="img/b-libre.webp" type="image/webp"><img src="img/b-libre.png" alt="" width="706" height="1400"></picture><picture><source srcset="img/b-libre.webp" type="image/webp"><img class="refl" src="img/b-libre.png" alt=""></picture><span class="sh"></span></i></div>
+<div class="b" data-b="aventus" style="--n:4;--x:60.44;--w:12.13;--c:#d9c3a4;--m:url(img/b-aventus.webp)"><i><picture><source srcset="img/b-aventus.webp" type="image/webp"><img src="img/b-aventus.png" alt="" width="826" height="1474"></picture><picture><source srcset="img/b-aventus.webp" type="image/webp"><img class="refl" src="img/b-aventus.png" alt=""></picture><span class="sh"></span></i></div>
+</div>
+<a class="hit" data-b="delina" href="product.html?p=delina" aria-label="مارلی دلینا" style="left:0%;width:13.81%"></a>
+<a class="hit" data-b="baccarat" href="product.html?p=baccarat" aria-label="باکارات روژ ۵۴۰" style="left:13.81%;width:13.01%"></a>
+<a class="hit" data-b="bleu" href="product.html?p=bleu" aria-label="بلو د شنل" style="left:26.82%;width:13.86%"></a>
+<a class="hit" data-b="libre" href="product.html?p=libre" aria-label="ایو سن لوران لیبره" style="left:40.68%;width:13.30%"></a>
+<a class="hit" data-b="aventus" href="product.html?p=aventus" aria-label="کرید اونتوس" style="left:53.98%;width:13.52%"></a>
+<div class="say"><div><div class="idle"><h1>عطرهای <br>محبوب دنیا</h1><p>روی هر عطر بروید تا جلو بیاید و بویش را بشناسید.</p><a class="btn" href="#products">دیدن همهٔ عطرها</a></div><div class="tell" id="tell"></div></div></div></section>
 <section class="in" id="products" aria-label="عطرها">
 <div class="bar"><div class="chips" role="group" aria-label="برای چه کسی" data-f="g"><button type="button" data-v="">همه</button><button type="button" data-v="w">زنانه</button><button type="button" data-v="m">مردانه</button><button type="button" data-v="u">مشترک</button></div>
 <div class="chips" role="group" aria-label="چه بویی" data-f="f"><button type="button" data-v="floral">گلی</button><button type="button" data-v="warm">گرم و شیرین</button><button type="button" data-v="fresh">خنک و تازه</button><button type="button" data-v="woody">چوبی</button></div>
@@ -26,12 +38,12 @@
 <ul class="grid" id="grid"></ul>
 <div class="none" id="none" hidden><p>عطری با این مشخصات نداریم.</p><button class="btn line" type="button" id="clear">نمایش همهٔ عطرها</button></div>
 </section>
-<section class="orgs" id="org"><div class="in"><div class="pic"><img src="img/box.jpg" alt="جعبهٔ مشکی لاکی هدیه" loading="lazy" width="1800" height="1005"></div><div class="tx"><h2>هدیه برای سازمان</h2><p>هر چند عطر که لازم دارید در همین سبد بگذارید. نام سازمان روی جعبه می‌آید و پیش از پرداخت، پیش‌فاکتور می‌گیرید.</p><button class="btn" type="button" id="orgGo">شروع خرید سازمانی</button></div></div></section>
+<section class="orgs" id="org"><div class="in"><div class="pic"><img src="img/box.jpg" alt="جعبهٔ هدیهٔ قهوه‌ای با آستر ساتن کرم" loading="lazy" width="1800" height="1005"></div><div class="tx"><h2>هدیه برای سازمان</h2><p>هر چند عطر که لازم دارید در همین سبد بگذارید. نام سازمان روی جعبه می‌آید و پیش از پرداخت، پیش‌فاکتور می‌گیرید.</p><button class="btn" type="button" id="orgGo">شروع خرید سازمانی</button></div></div></section>
 <section class="in how" aria-label="روش خرید"><div><h3>سفارش می‌دهید</h3><p>عطر و حجم را انتخاب می‌کنید و نشانی را می‌نویسید. ثبت‌نام لازم نیست.</p></div><div><h3>تماس می‌گیریم</h3><p>موجودی، مبلغ نهایی و هزینهٔ ارسال را با شما قطعی می‌کنیم. بعد پرداخت می‌کنید.</p></div><div><h3>می‌فرستیم</h3><p>با کد پیگیری می‌بینید سفارشتان به کجا رسیده است.</p></div></section>
 </main>
 <footer><div class="in"><div class="fcols"><div><b class="fb">آذیرا</b><p>فروشگاه عطر، برای خودتان و برای سازمان‌ها</p></div><ul id="contacts"><li><a href="./#products">عطرها</a></li><li><a href="track.html">پیگیری سفارش</a></li></ul></div>
 <p class="fine">آذیرا نمایندهٔ رسمی این برندها نیست و نام و نشان هر برند متعلق به صاحب آن است. تصویرها با هوش مصنوعی از روی شکل محصول ساخته شده‌اند و ممکن است در جزئیات فرق داشته باشند.</p>
 <p class="credit">ساخته شده توسط رادمهر</p></div></footer>
 <div class="toast" id="toast" role="status"></div>
-<script src="../assets/js/config.js"></script><script type="module" src="home.js"></script>
+<script src="../assets/js/config.js"></script><script type="module" src="home.js?v=2"></script>
 </body></html>

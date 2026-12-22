@@ -7,7 +7,7 @@ function draw(list) {
   if (!p) { box.innerHTML = '<div class="none"><p>این عطر پیدا نشد.</p><a class="btn" href="./#products">دیدن عطرها</a></div>'; $('#like').hidden = true; return; }
   document.title = `${p.name} | آذیرا`;
   let s = p.sizes.find((x) => x.ml === ml); if (!s || !open(s)) s = first(p); ml = s.ml;
-  const rows = [['اول که می‌زنید', p.top], ['کمی بعد', p.heart], ['آخر شب', p.base]].filter((r) => r[1]);
+  const rows = [['شروع', p.top], ['میانه', p.heart], ['پایان', p.base]].filter((r) => r[1]);
   box.innerHTML = `<div class="tile"><img src="${esc(photo(p))}" alt="بطری ${esc(p.name)}" width="1200" height="1500"></div>
     <div><h1>${esc(p.name)}</h1><span class="lat">${esc([p.brand, p.latin].filter(Boolean).join(', '))}</span>
     <p>${[GENDERS[p.gender], TYPES[p.family], p.type].filter(Boolean).map(esc).join('، ')}</p>

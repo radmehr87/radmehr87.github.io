@@ -1,4 +1,5 @@
 import { $, fa, latin } from '../assets/js/util.js';
+import { banner } from './hero.js';
 import { GENDERS, TYPES, cards, products, toast } from './core.js';
 
 const q = $('#q'), grid = $('#grid'), url = new URLSearchParams(location.search), state = { g: url.get('g') || '', f: url.get('f') || '', q: url.get('q') || '' };
@@ -23,4 +24,4 @@ q.addEventListener('input', () => { state.q = q.value; draw(); });
 $('.find').addEventListener('submit', (e) => { e.preventDefault(); q.blur(); toList(); });
 $('#clear').addEventListener('click', () => { state.g = state.f = state.q = q.value = ''; draw(); });
 $('#orgGo').addEventListener('click', () => { try { sessionStorage.setItem('azira-shop-kind', 'org'); } catch (e) { /* the choice is also in the cart */ } toList(); toast('عطرها را انتخاب کنید؛ تعداد را در سبد می‌نویسید.'); });
-products((list) => { all = list; draw(); if (state.q || state.g || state.f) toList(); }).then(() => { if (!all.length) { $('#none').hidden = false; $('#none p').textContent = 'فهرست عطرها نیامد. صفحه را دوباره باز کنید.'; } });
+products((list) => { all = list; banner(list); draw(); if (state.q || state.g || state.f) toList(); }).then(() => { if (!all.length) { $('#none').hidden = false; $('#none p').textContent = 'فهرست عطرها نیامد. صفحه را دوباره باز کنید.'; } });
