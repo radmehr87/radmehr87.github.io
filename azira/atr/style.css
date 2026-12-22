@@ -63,7 +63,7 @@ h2{font-size:clamp(2.2rem,4.7vw,4.2rem)}
 .flatpic{display:none;aspect-ratio:900/1150}.flatpic img{height:100%;width:auto}.flatpic span{position:absolute;inset:55% 22% 26%;display:grid;place-items:center;text-align:center;color:#fff;font:600 clamp(1.1rem,4.6vh,2.6rem)/1.7 NastaliqU,serif}
 .flat .stage canvas{display:none}
 .flat .flatpic{display:block;position:absolute;left:8vw;top:9vh;height:82vh;width:auto}
-@media (max-width:899px){.flat .flatpic{left:50%;transform:translateX(-50%);height:46vh}}
+@media (max-width:899px){.flat .flatpic{left:50%;transform:translateX(-50%);top:7vh;height:40vh}}
 
 .pad{padding:clamp(80px,10vw,140px) var(--gut)}
 .packs{margin-top:clamp(28px,4vw,54px);border-top:2px solid}
