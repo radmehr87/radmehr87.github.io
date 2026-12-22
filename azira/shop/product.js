@@ -1,5 +1,5 @@
 import { $, api, esc, fa, plain } from '../assets/js/util.js';
-import { GENDERS, GRADES, add, cards, family, find, first, inStock, nav, open, photo, products, sizeKey, step, stepper, toman, trail } from './core.js?v=6';
+import { GENDERS, GRADES, add, cards, family, find, first, inStock, open, photo, products, sizeKey, step, stepper, toman, trail } from './core.js?v=7';
 
 const slug = new URLSearchParams(location.search).get('p'), box = $('#p'); let key = '', qty = 1, last = [], story = '';
 const SEASONS = ['بهار', 'تابستان', 'پاییز', 'زمستان'], pct = (n) => `${fa(n)}٪`;
@@ -30,7 +30,6 @@ function draw(list) {
   const size = (t) => { const k = family(t[t.length - 1].slug); return list.filter((x) => x.cats.some((c) => k.includes(c))).length; };
   const deep = p.cats.map(trail).filter((t) => t.length).sort((a, b) => b.length - a.length || size(a) - size(b))[0] || [], rows = [['شروع', p.top], ['میانه', p.heart], ['پایان', p.base]].filter((r) => r[1]);
   const radio = (name, v, label, on) => `<label><input type="radio" name="${name}" value="${v}" ${on ? 'checked' : ''}><span>${label}</span></label>`;
-  if (deep.length) nav(deep[deep.length - 1].slug);
   $('#crumb').innerHTML = `<a href="./">عطرها</a>${deep.map((c) => `<a href="./?c=${esc(c.slug)}">${esc(c.name)}</a>`).join('')}`;
   box.innerHTML = `<div class="tile"><img src="${esc(photo(p))}" alt="${esc(p.name)}" width="960" height="1200"></div>
     <div><h1>${esc(p.name)}</h1><span class="lat">${esc(p.latin || p.brand)}</span>

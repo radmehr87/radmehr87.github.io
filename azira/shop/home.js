@@ -1,7 +1,7 @@
 import { $, esc, fa, latin } from '../assets/js/util.js';
-import { banner } from './hero.js?v=6';
-import { parts, shared, short } from './parts.js?v=6';
-import { GENDERS, cards, cat, children, family, from, inStock, nav, products, shop, toast, trail } from './core.js?v=6';
+import { banner } from './hero.js?v=7';
+import { banner as strip, banners, parts, shared, short } from './parts.js?v=7';
+import { GENDERS, cards, cat, children, family, from, inStock, products, shop, toast, trail } from './core.js?v=7';
 
 /* Without a filter the page shows the panels of parts.js; with one, or with v=all, the list with its filters.
    The address keeps the state: v whole list, c category, b brand, t tag, s order, q search, n how many are shown. */
@@ -26,7 +26,7 @@ const root = document.documentElement; let home = null;
 function draw() {
   if (state.c && !cat(state.c)) state.c = ''; const now = !KEYS.some((k) => state[k].trim());
   if (home !== null && home !== now) scrollTo(0, 0);
-  root.classList.toggle('list', !now); if (now && (!home || fresh)) parts(all); home = now; fresh = false; nav(state.c); if (!now) lister(); keep();
+  root.classList.toggle('list', !now); if (now && (!home || fresh)) parts(all); home = now; fresh = false; if (!now) lister(); keep();
 }
 function keep() {
   const s = new URLSearchParams(); KEYS.forEach((k) => state[k] && s.set(k, state[k])); if (state.n > STEP) s.set('n', state.n); const t = s.toString();
@@ -35,25 +35,31 @@ function keep() {
 function lister() {
   $('#lt').textContent = state.c ? cat(state.c).name : state.b || state.t || 'همهٔ عطرها';
   const path = trail(state.c), top = [...path].reverse().find((c) => c.menu) || path[0];
+  $('#cats').innerHTML = chip('', 'همهٔ عطرها', !state.c) + shop.cats.filter((c) => c.menu).map((c) => chip(c.slug, c.name, top && c.slug === top.slug)).join('');
   const kids = state.c ? (children(state.c).filter((c) => !c.menu).length ? children(state.c) : top && top.slug !== state.c ? children(cat(state.c).parent) : []).filter((c) => !c.menu && (c.slug === state.c || all.some((p) => family(c.slug).some((x) => p.cats.includes(x))))) : [], names = short(kids);
-  $('#subs').hidden = !kids.length; $('#subs').innerHTML = (kids.length ? chip(kids[0].parent, 'همه', state.c === kids[0].parent) : '') + kids.map((c, i) => chip(c.slug, names[i], c.slug === state.c)).join('');
-  select($('#brand'), 'b', 'همهٔ برندها', (p) => [p.brand]); select($('#tag'), 't', 'همهٔ ویژگی‌ها', (p) => p.tags); $('#sort').value = state.s; [['#brand', state.b], ['#tag', state.t], ['#sort', state.s]].forEach(([s, v]) => $(s).classList.toggle('set', Boolean(v)));
+  $('#subs').hidden = !kids.length; $('#subs').innerHTML = kids.map((c, i) => chip(c.slug, names[i], c.slug === state.c)).join('');
+  select($('#brand'), 'b', 'همهٔ برندها', (p) => [p.brand]); select($('#tag'), 't', 'همهٔ ویژگی‌ها', (p) => p.tags); $('#sort').value = state.s;
   const list = all.filter((p) => fits(p)); if (ORDER[state.s]) list.sort(ORDER[state.s]); const half = /^(wo)?men\b/.test(state.c), rank = (p) => (inStock(p) ? 0 : 2) + (half && !state.s && shared(p) ? 1 : 0), ready = [0, 1, 2, 3].reduce((a, r) => a.concat(list.filter((p) => rank(p) === r)), []);
-  cards(grid, ready.slice(0, state.n), half && ((p) => (shared(p) ? '<span class="both">مشترک</span>' : ''))); const left = ready.length - state.n;
+  const shown = ready.slice(0, state.n), ads = banners().filter((b) => b[1] !== `./?c=${state.c}`); grid.innerHTML = '';
+  for (let i = 0; i < shown.length; i += 12) { // 12 fills whole rows of 4, 3 and 2
+    if (i) grid.insertAdjacentHTML('beforeend', strip(ads[(i / 12 - 1) % ads.length]));
+    const ul = document.createElement('ul'); ul.className = 'grid'; grid.append(ul); cards(ul, shown.slice(i, i + 12), half && ((p) => (shared(p) ? '<span class="both">مشترک</span>' : '')));
+  } const left = ready.length - state.n;
   $('#more').hidden = left <= 0; $('#more').textContent = `نمایش ${fa(Math.min(STEP, left))} عطر دیگر`;
   $('#none').hidden = list.length > 0 || !all.length; $('#found').textContent = all.length ? `${fa(list.length)} عطر` : '';
 }
 const change = (o) => { Object.assign(state, { n: STEP }, o); draw(); };
-$('#subs').addEventListener('click', (e) => {
-  const b = e.target.closest('button'); if (!b) return; change({ c: b.dataset.c, b: '', t: '' });
-  const again = document.querySelector(`#subs [data-c="${b.dataset.c}"]`); if (again) again.focus({ preventScroll: true });
-});
+['#cats', '#subs'].forEach((s) => $(s).addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const c = b.dataset.c; change({ c: c === state.c && s === '#subs' ? cat(c).parent : c, b: '', t: '', v: c ? '' : 'all' });
+  const again = document.querySelector(`${s} [data-c="${c}"]`); if (again) again.focus({ preventScroll: true });
+}));
 $('#brand').addEventListener('change', (e) => change({ b: e.target.value, v: 'all' })); $('#tag').addEventListener('change', (e) => change({ t: e.target.value, v: 'all' })); $('#sort').addEventListener('change', (e) => change({ s: e.target.value, v: 'all' }));
-$('#more').addEventListener('click', () => { const at = grid.children.length; state.n += STEP; draw(); const a = grid.children[at] && $('a', grid.children[at]); if (a) a.focus({ preventScroll: true }); });
-q.addEventListener('input', () => change({ q: q.value }));
+$('#more').addEventListener('click', () => { const at = grid.querySelectorAll('.card').length; state.n += STEP; draw(); const c = grid.querySelectorAll('.card')[at], a = c && $('a', c); if (a) a.focus({ preventScroll: true }); });
+/* typing in the header searches the whole shop and shows the result from its start */
+q.addEventListener('input', () => { change(q.value.trim() ? { q: q.value, c: '', b: '', t: '' } : { q: '' }); if (q.value.trim()) scrollTo(0, 0); });
 $('.find').addEventListener('submit', (e) => { e.preventDefault(); q.blur(); scrollTo(0, 0); });
 $('#clear').addEventListener('click', () => { q.value = ''; change({ c: '', b: '', t: '', q: '', v: 'all' }); });
-$('#orgGo').addEventListener('click', () => { try { sessionStorage.setItem('azira-shop-kind', 'org'); } catch (e) { /* the choice is also in the cart */ } $(home ? '#parts' : '#products').scrollIntoView(); toast('عطرها را انتخاب کنید؛ تعداد را در سبد می‌نویسید.'); });
+$('#orgGo').addEventListener('click', () => { try { sessionStorage.setItem('azira-shop-kind', 'org'); } catch (e) { /* the choice is also in the cart */ } $(home ? '#jump' : '#products').scrollIntoView(); toast('عطرها را انتخاب کنید؛ تعداد را در سبد می‌نویسید.'); });
 let fresh = false;
 products((list) => { all = list; text = new Map(list.map((p) => [p.slug, index(p)])); fresh = true; banner(list); draw(); if (home && location.hash && scrollY < 5) { const e = document.getElementById(location.hash.slice(1)); if (e) e.scrollIntoView(); } })
   .then(() => { if (!all.length) { root.classList.add('list'); $('#none').hidden = false; $('#none p').textContent = 'فهرست عطرها نیامد. صفحه را دوباره باز کنید.'; } });

@@ -26,14 +26,14 @@ export function family(slug) { const s = [slug]; for (let i = 0; i < s.length; i
 const KEY = 'azira-shop-2';
 export async function products(show) {
   let seen = '';
-  const put = (d, live) => { const s = JSON.stringify([d.products, d.cats]); shop.shipping = d.shipping || shop.shipping; if (s !== seen) { seen = s; shop.cats = d.cats; nav(); show(d.products, live); } };
+  const put = (d, live) => { const s = JSON.stringify([d.products, d.cats]); shop.shipping = d.shipping || shop.shipping; if (s !== seen) { seen = s; shop.cats = d.cats; show(d.products, live); } };
   let kept = null; try { kept = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) { /* private mode */ }
   if (kept) put(kept, false);
   const live = api('/shop/products').then((d) => {
     try { sessionStorage.setItem(KEY, JSON.stringify({ products: d.products, cats: d.cats, shipping: d.shipping })); } catch (e) { /* private mode */ }
     contacts(d.contact); put(d, true); return true;
   }).catch(() => false);
-  if (!kept) { try { const d = await (await fetch('products.json?v=6')).json(); if (!seen) put(d, false); } catch (e) { /* the live list may still come */ } }
+  if (!kept) { try { const d = await (await fetch('products.json?v=7')).json(); if (!seen) put(d, false); } catch (e) { /* the live list may still come */ } }
   return live;
 }
 function contacts(c) {
@@ -58,19 +58,15 @@ export function badge() { const n = cart().reduce((a, i) => a + i.qty, 0), b = $
 let timer;
 export function toast(html, go) { const t = $('#toast'); t.innerHTML = `<span>${html}</span>${go ? '<a href="cart.html">رفتن به سبد</a>' : ''}`; t.classList.add('on'); clearTimeout(timer); timer = setTimeout(() => t.classList.remove('on'), 4500); }
 
-/* On a card the word "عطر" is already clear from the page, so the name starts with the perfume itself. */
-export const title = (p) => p.name.replace(/^عطر (ادکلن |زنانه |مردانه )?/, '');
 export function card(p, note) {
-  const can = inStock(p), house = p.brand === 'سایر برندها' ? p.latin : p.brand;
-  return `<li class="card${can ? '' : ' gone'}"><div class="tile"><img src="${esc(photo(p, true))}" alt="" loading="lazy" width="480" height="600">${note || ''}</div><span class="lat">${esc(house) || '&nbsp;'}</span><h3><a href="${page(p)}">${esc(title(p))}</a></h3><p class="pr">${can ? cost(p) : 'ناموجود'}</p></li>`;
+  const can = inStock(p), many = p.sizes.length > 1, price = cost(p);
+  return `<li class="card" data-slug="${esc(p.slug)}"><div class="tile"><img src="${esc(photo(p, true))}" alt="" loading="lazy" width="480" height="600">${note || ''}</div><h3><a href="${page(p)}">${esc(p.name)}</a></h3><span class="lat">${esc(p.brand)}</span><p class="pr">${price ? `<b>${price}</b>` : ''}</p>${!can ? '<button class="btn line" type="button" disabled>ناموجود</button>' : many ? `<a class="btn line" href="${page(p)}" tabindex="-1" aria-hidden="true">انتخاب حجم</a>` : `<button class="btn line" type="button" aria-label="افزودن ${esc(p.name)} به سبد">افزودن به سبد</button>`}</li>`;
 }
-export function cards(ul, list, note) { ul.innerHTML = list.map((p) => card(p, note && note(p))).join(''); }
-/* main categories in the header: "عطر زنانه" is shown as "زنانه" */
-export const roots = () => shop.cats.filter((c) => c.menu && !children(c.slug).some((x) => x.menu));
-export function nav(now) {
-  const el = $('#nav'); if (!el || !shop.cats.length) return; const t = trail(now || '').map((c) => c.slug), last = el.lastElementChild;
-  el.innerHTML = roots().map((c) => `<a href="./?c=${encodeURIComponent(c.slug)}"${t.includes(c.slug) ? ' aria-current="true"' : ''}>${esc(c.name.replace(/^عطر(های)? /, ''))}</a>`).join(''); el.append(last);
-  const me = $('[aria-current]', el); if (me && el.scrollWidth > el.clientWidth) { const b = el.getBoundingClientRect(), m = me.getBoundingClientRect(); el.scrollLeft += m.left - b.left - (b.width - m.width) / 2; }
+/* the card inside a dark panel: the whole card opens the perfume */
+export const mini = (p) => `<li class="card"><div class="tile"><img src="${esc(photo(p, true))}" alt="" loading="lazy" width="480" height="600"></div><h3><a href="${page(p)}">${esc(p.name)}</a></h3><span class="lat">${esc(p.brand)}</span><p class="pr">${inStock(p) ? `<b>${cost(p)}</b>` : 'ناموجود'}</p></li>`;
+export function cards(ul, list, note) {
+  ul.innerHTML = list.map((p) => card(p, note && note(p))).join('');
+  ul.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const p = find(list, b.closest('li').dataset.slug); add(p, first(p), 1); };
 }
 /* quantity stepper: 1 to 100000, Persian or Latin digits */
 export const stepper = (n, label) => `<div class="step"><button type="button" data-d="1" aria-label="یکی بیشتر">+</button><input inputmode="numeric" maxlength="6" value="${plain(n)}" aria-label="${esc(label)}"><button type="button" data-d="-1" aria-label="یکی کمتر">−</button></div>`;

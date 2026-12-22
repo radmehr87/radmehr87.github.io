@@ -1,7 +1,7 @@
 /* Banner: the perfume under the pointer comes forward and tells about itself.
    Wide screens: hover or focus. Phones: one perfume is always in front; swipe or tap a neighbour. */
 import { $, esc } from '../assets/js/util.js';
-import { cost, find, inStock, page, title } from './core.js?v=6';
+import { cost, find, inStock, page } from './core.js?v=7';
 
 const hero = $('#hero'), tell = $('#tell'), word = $('#word'), wide = matchMedia('(min-width:901px)');
 const all = [...hero.querySelectorAll('.b')].map((el) => ({ el, slug: el.dataset.b, hit: hero.querySelector(`.hit[data-b=${el.dataset.b}]`), x: parseFloat(el.style.getPropertyValue('--x')) }));
@@ -41,7 +41,7 @@ function hits() {
 function write() {
   const p = find(list, on); if (!p) { tell.innerHTML = ''; return; }
   const can = inStock(p), notes = [['شروع', p.top], ['میانه', p.heart], ['پایان', p.base]].filter((r) => r[1]);
-  tell.innerHTML = `<h2>${esc(title(p))}</h2><span class="lat">${esc(p.brand)}</span><p>${esc(p.blurb)}</p>${notes.length ? `<dl>${notes.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>` : ''}<div class="acts">${cost(p) ? `<b>${cost(p)}</b>` : ''}<a class="btn" href="${page(p)}">${can ? 'انتخاب حجم و خرید' : 'دیدن عطر'}</a></div>`;
+  tell.innerHTML = `<h2>${esc(p.name)}</h2><span class="lat">${esc(p.brand)}</span><p>${esc(p.blurb)}</p>${notes.length ? `<dl>${notes.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>` : ''}<div class="acts">${cost(p) ? `<b>${cost(p)}</b>` : ''}<a class="btn" href="${page(p)}">${can ? 'انتخاب حجم و خرید' : 'دیدن عطر'}</a></div>`;
 }
 function set(slug) { clearTimeout(timer); if (slug === on) return; on = slug; layout(); hits(); if (on) write(); }
 const step = (d) => { const n = items.length, at = items.findIndex((i) => i.slug === on); set(items[(at + d + n) % n].slug); };
