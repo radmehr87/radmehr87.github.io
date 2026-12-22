@@ -1,5 +1,5 @@
 import { $, api, esc, fa, latin, plain } from '../assets/js/util.js';
-import { fly, reveal } from './motion.js?v=9';
+import { fly, reveal } from './motion.js?v=14';
 
 export const GENDERS = { w: 'زنانه', m: 'مردانه', u: 'مشترک' };
 export const GRADES = { eco: 'اقتصادی', vip: 'ویژه' };
@@ -34,7 +34,7 @@ export async function products(show) {
     try { sessionStorage.setItem(KEY, JSON.stringify({ products: d.products, cats: d.cats, shipping: d.shipping })); } catch (e) { /* private mode */ }
     contacts(d.contact); put(d, true); return true;
   }).catch(() => false);
-  if (!kept) { try { const d = await (await fetch('products.json?v=9')).json(); if (!seen) put(d, false); } catch (e) { /* the live list may still come */ } }
+  if (!kept) { try { const d = await (await fetch('products.json?v=14')).json(); if (!seen) put(d, false); } catch (e) { /* the live list may still come */ } }
   return live;
 }
 function contacts(c) {
@@ -84,4 +84,6 @@ export function step(el, change) {
   return read;
 }
 export const NET = 'ارتباط با سرور برقرار نشد. اینترنت یا فیلترشکن را عوض کنید و دوباره بزنید.';
+const track = $('.ftrack'); if (track) track.addEventListener('submit', (e) => { e.preventDefault(); location.href = `track.html#${encodeURIComponent(latin($('input', track).value).trim())}`; });
+const up = $('.fup'); if (up) up.addEventListener('click', () => scrollTo(0, 0));
 badge(); addEventListener('storage', badge); addEventListener('pageshow', badge);

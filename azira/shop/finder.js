@@ -1,11 +1,11 @@
 import { $, esc, fa, latin } from '../assets/js/util.js';
-import { cards, inStock, products } from './core.js?v=9';
+import { cards, inStock, products } from './core.js?v=14';
 
 const FEEL = { sweet: 'شیرین', warm_spicy: 'گرم و ادویه‌ای', woody: 'چوبی', fresh: 'خنک و مرکباتی', floral: 'گلی', fruity: 'میوه‌ای', bitter: 'تلخ و چرمی', aquatic: 'دریایی', powdery: 'پودری', aromatic: 'سبز و معطر' };
 const f = $('#ff'), grid = $('#grid'), SEASON = ['بهار', 'تابستان', 'پاییز', 'زمستان']; let all = [], names = {}, n = 12;
 const vals = (k) => [...f.querySelectorAll(`[name=${k}]:checked`)].map((i) => i.value);
 $('#feel').innerHTML = Object.entries(FEEL).map(([k, v]) => `<label><input type="checkbox" name="f" value="${k}"><span>${v}</span></label>`).join('');
-fetch('notes.json?v=9').then((r) => r.json()).then((g) => {
+fetch('notes.json?v=14').then((r) => r.json()).then((g) => {
   g.forEach(([, l]) => l.forEach(([k, v]) => { names[k] = v; }));
   $('#notes').innerHTML = g.map(([t, l]) => `<details><summary>${esc(t)} <b></b></summary><div class="pick">${l.map(([k, v]) => `<label><input type="checkbox" name="n" value="${esc(k)}"><span>${esc(v)}</span></label>`).join('')}</div></details>`).join('');
 }).catch(() => { $('#nbox').hidden = true; });
@@ -35,6 +35,6 @@ const norm = (s) => latin(s).replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').repla
 function find(v) { const t = norm(v); let hit = 0; f.querySelectorAll('details').forEach((d) => { let any = 0; d.querySelectorAll('label').forEach((l) => { const ok = !t || norm(l.textContent).includes(t); l.hidden = !ok; if (ok) any += 1; }); d.hidden = !any; if (t) d.open = any > 0; else if (!d.querySelector('input:checked')) d.open = false; hit += any; }); $('#nn').hidden = hit > 0; }
 $('#nq').addEventListener('input', (e) => find(e.target.value));
 /* finder.html?f=sweet comes from the scent tiles of the first page */
-const ask = new URLSearchParams(location.search).get('f'), box = ask && FEEL[ask] ? f.querySelector(`[name=f][value=${ask}]`) : null; let went = false; if (box) box.checked = true;
+const ask = new URLSearchParams(location.search).get('f'), box = ask && FEEL[ask] ? f.querySelector(`[name=f][value=${ask}]`) : null; const sea = f.querySelector(`[name=s][value="${(new URLSearchParams(location.search).get('s') || '').replace(/\D/g, '') || 'x'}"]`); let went = false; if (box) box.checked = true; if (box && sea) { sea.checked = true; sea.dataset.on = 1; }
 products((l) => { all = l; draw(); if (box && !went && innerWidth < 761) { went = true; $('#res').scrollIntoView(); } });
 if ('IntersectionObserver' in window) new IntersectionObserver((e) => $('#seen').classList.toggle('there', e[0].isIntersecting), { rootMargin: '0px 0px -45% 0px' }).observe($('#res'));

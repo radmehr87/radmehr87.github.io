@@ -1,7 +1,7 @@
 import { $, api, esc, fa, latin, when } from '../assets/js/util.js';
-import { NET, products, sizeName, toman } from './core.js?v=9';
+import { NET, products, sizeName, toman } from './core.js?v=14';
 const f = $('#f'), e = $('#e'), r = $('#r'), go = $('#go');
-f.code.value = decodeURIComponent(location.hash.slice(1)); (f.code.value ? f.last4 : f.code).focus();
+const start = () => { f.code.value = decodeURIComponent(location.hash.slice(1)); (f.code.value ? f.last4 : f.code).focus(); }; start(); addEventListener('hashchange', start); // the footer form sends the code here
 f.addEventListener('submit', async (ev) => {
   ev.preventDefault(); const code = latin(f.code.value).trim(), last = latin(f.last4.value).trim(), say = (t) => { e.textContent = t; e.hidden = !t; };
   say(!code ? 'کد پیگیری را بنویسید.' : /^\d{4}$/.test(last) ? '' : 'چهار رقم آخر موبایلی را بنویسید که در سفارش داده‌اید.'); if (!e.hidden) return;

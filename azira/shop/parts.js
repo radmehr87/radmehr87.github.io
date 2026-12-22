@@ -1,17 +1,18 @@
 /* The first page in parts: one dark panel for every main category ("ردیف اصلی" in the admin), each with its own tabs. */
 import { $, esc, fa } from '../assets/js/util.js';
-import { cards, cat, children, cost, family, find, inStock, mini, page, photo, shop, viewed } from './core.js?v=9';
-import { home, play, reveal } from './motion.js?v=9';
+import { cards, cat, children, family, find, inStock, mini, page, photo, shop, viewed } from './core.js?v=14';
+import { home, play, reveal } from './motion.js?v=14';
+import { brands } from './brands.js?v=14';
+import { NOW as SEASON, ORDER as YEAR, SEASON_FA, seasons } from './season.js?v=14';
 
 const box = $('#parts'), jump = $('#jump'), MAX = 12;
 let tab = {}; try { tab = JSON.parse(sessionStorage.getItem('azira-shop-tabs')) || {}; } catch (e) { /* private mode */ }
-const SEASON = ['winter', 'spring', 'summer', 'autumn'][Math.floor(((new Date().getMonth() + 1) % 12) / 3)];
 const has = (p, slug) => family(slug).some((c) => p.cats.includes(c));
 export const shared = (p) => has(p, 'unisex');
 /* how well a perfume suits a season compared with the rest of the year */
 const fit = (p, s) => { const v = p.profile && p.profile.seasons; return v ? v[s] * 2 - v.reduce((a, b) => a + b, 0) / 4 : -1; };
 /* a perfume for everyone belongs to the unisex panel only, so the three stay apart */
-const pick = (all, root, slug) => { const l = all.filter((p) => has(p, slug) && !((root === 'women' || root === 'men') && shared(p))); const s = ['spring', 'summer', 'autumn', 'winter'].indexOf(slug); if (s >= 0) l.sort((a, b) => fit(b, s) - fit(a, s)); return l.filter(inStock).concat(l.filter((p) => !inStock(p))); };
+const pick = (all, root, slug) => { const l = all.filter((p) => has(p, slug) && !((root === 'women' || root === 'men') && shared(p))); const s = YEAR.indexOf(slug); if (s >= 0) l.sort((a, b) => fit(b, s) - fit(a, s)); return l.filter(inStock).concat(l.filter((p) => !inStock(p))); };
 /* "عطر زنانه گرم" beside "عطر زنانه خنک" is shown as "گرم" and "خنک" */
 export function short(list) {
   const w = list.map((c) => c.name.split(' ')); let k = 0; while (list.length > 1 && w.every((x) => x.length > k + 1 && x[k] === w[0][k])) k += 1; return w.map((x) => x.slice(k).join(' '));
@@ -37,16 +38,12 @@ function fill(sec, all) {
 function ends(sec) { const r = $('.row-x', sec), x = Math.abs(r.scrollLeft), max = r.scrollWidth - r.clientWidth; $('.prev', sec).disabled = x < 4; $('.next', sec).disabled = x > max - 4; }
 const ARROW = (d) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="${d}"/></svg>`;
 
-/* the scroll scene in index.html is written for Libre; name, notes and price come from the shop */
-function story(all) {
-  const s = $('#story-home'), p = find(all, 'libre'); s.hidden = !p || !inStock(p); if (s.hidden) return;
-  [['top', p.top], ['heart', p.heart], ['base', p.base]].forEach(([k, v]) => { if (v) $(`[data-n=${k}]`, s).textContent = v; }); $('[data-n=price]', s).textContent = cost(p); $('[data-n=go]', s).href = page(p);
-}
-/* a family is worth showing from 70 of 100 in the scent profile, as in the finder */
-function scents(all) { document.querySelectorAll('.fam a').forEach((a) => { const n = all.filter((p) => inStock(p) && p.profile && p.profile.feel[a.dataset.f] >= 70).length; $('small', a).textContent = n ? `${fa(n)} عطر` : ''; }); }
-function brands(all) {
-  const m = {}; all.forEach((p) => { if (p.brand && /^[A-Z]/.test(p.brand)) m[p.brand] = (m[p.brand] || 0) + 1; }); const top = Object.keys(m).sort((a, b) => m[b] - m[a]).slice(0, 16);
-  const one = (off) => top.map((b) => `<a href="./?b=${encodeURIComponent(b)}"${off ? ' tabindex="-1" aria-hidden="true"' : ''}>${esc(b)}</a>`).join(''); $('#brands .run').innerHTML = one(false) + one(true);
+/* a family is worth showing from 70 of 100 in the scent profile, as in the finder; beside it, the seasons those perfumes suit best */
+function scents(all) {
+  document.querySelectorAll('.fam a').forEach((a) => {
+    const l = all.filter((p) => inStock(p) && p.profile && p.profile.feel[a.dataset.f] >= 70), s = YEAR.map((x, i) => [i, l.reduce((n, p) => n + p.profile.seasons[i], 0)]).sort((x, y) => y[1] - x[1]).slice(0, 2).sort((x, y) => x[0] - y[0]);
+    $('small', a).textContent = l.length ? `${fa(l.length)} عطر، بیشتر ${s.map((x) => SEASON_FA[x[0]]).join(' و ')}` : '';
+  });
 }
 function recent(all) { const l = viewed().map((s) => find(all, s)).filter(Boolean).slice(0, 4); $('#recent').hidden = l.length < 2; if (l.length > 1) cards($('#recent ul'), l); }
 
@@ -72,6 +69,6 @@ export function parts(all) {
     });
     row.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => ends(sec), 80); }, { passive: true });
   });
-  story(all); scents(all); brands(all); recent(all); reveal(jump.children); play(document.querySelectorAll('.part')); home();
+  seasons(all); scents(all); brands(all); recent(all); reveal(jump.children); play(document.querySelectorAll('.part')); home();
 }
 addEventListener('resize', () => document.querySelectorAll('.part').forEach(ends));

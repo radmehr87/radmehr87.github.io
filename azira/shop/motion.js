@@ -33,13 +33,13 @@ document.addEventListener('click', (e) => {
 
 /* 4. The first page */
 const hero = $('#hero'), over = $('#over'), top = $('.top'), story = $('#story-home'), spy = $('#spy'), jump = $('#jump'), brands = $('#brands');
-let hd = 77, H = innerHeight, W = root.clientWidth, cur = -1, last = scrollY, vel = 0, on = false, bx = 0, seen = false, before = 0;
+let hd = 77, H = innerHeight, W = root.clientWidth, cur = -1, last = scrollY, on = false, seen = false;
 
-/* ingredients: step, place around the bottle (one unit = 1% of the stage), size, turn, depth, place in the last picture */
-const ING = { lavender: [1, -33, 8, 42, -10, 1.15, -25, -20, 24], mandarin: [1, 31, -20, 28, 8, 0.8, 26, 21, 19], currant: [1, 27, 27, 25, -8, 1.35, 21, 1, 13], petit: [1, -27, -31, 21, 24, 0.65, -30, 5, 14],
-  blossom: [2, -31, -13, 39, -6, 1, -22, 26, 21], jasmine: [2, 31, 15, 31, 10, 1.25, 24, -19, 19], vanilla: [3, -32, 13, 40, -4, 1.2, -9, 35, 22], cedar: [3, 32, 21, 31, 6, 1, 9, 36, 19], amber: [3, 28, -24, 19, 14, 0.7, 31, 6, 10] };
-const parts = story ? [...story.querySelectorAll('[data-i]')].map((el) => [el, ING[el.dataset.i]]) : [], says = story ? [...story.querySelectorAll('[data-s]')] : [];
-
+const LAST = 3; // four seasons, 0 to 3
+let chs = [];
+function read() {
+  chs = story ? [...story.querySelectorAll('.ch')].map((el, k) => ({ el, k, bg: $('.sg', el), word: $('.sw', el), tx: $('.tx', el), bts: [...el.querySelectorAll('.bt')].map((b) => [b, Number(b.dataset.r), $('picture', b)]), ing: [...el.querySelectorAll('[data-g]')].map((g) => [g, g.dataset.g.split(',').map(Number)]), tab: $(`[data-go="${k}"]`, story) })) : [];
+}
 function size() {
   H = innerHeight; W = root.clientWidth; hd = top ? top.offsetHeight : 0; root.style.setProperty('--hd', `${hd}px`);
   if (!hero || root.classList.contains('list')) return;
@@ -47,36 +47,42 @@ function size() {
   const p = $('.part'); root.classList.toggle('deck', !calm && wide && Boolean(p) && p.offsetHeight + hd + 90 <= H);
   if (story) story.classList.toggle('live', !calm && H >= 480);
 }
-function scene(t) {
-  const live = story.classList.contains('live'); if (!live) return;
-  const st = $('.stage', story), h = st.clientHeight, wide = W > 900, pad = wide ? hd : 0, free = h - pad, u = Math.min(W / (wide ? 150 : 86), free / (wide ? 100 : 138)), side = wide ? ease((t - 0.35) / 0.5) : 0;
-  const cx = W * (wide ? 0.42 - side * 0.09 : 0.5), cy = wide ? pad + free * 0.5 : free * 0.37, end = ease((t - 3.35) / 0.55);
-  const b = $('.sb', story), bs = 1 - 0.1 * (1 - ease(t / 0.8)) - end * 0.14;
-  b.style.transform = `translate(${cx}px,${cy + (t < 0 ? -t * 16 * u : 0)}px) translate(-50%,-50%) rotate(${(Math.sin(t * 1.5) * 3.2 * (1 - end)).toFixed(2)}deg) scale(${bs.toFixed(3)})`; b.style.height = `${66 * u}px`;
-  const word = $('.sw', story); word.style.transform = `translate(${cx + (t - 0.4) * -3.2 * u}px,${cy}px) translate(-50%,-50%)`; word.style.fontSize = `${(wide ? 36 : 25) * u}px`; word.style.opacity = (0.16 - 0.1 * side).toFixed(3);
-  parts.forEach(([el, [k, x, y, s, r, d, ex, ey, es]]) => {
-    const l = t - k, a = 1 - lim((Math.abs(l) - 0.34) / 0.3), far = 1 + Math.abs(l) * 0.55, X = x * far + (ex - x * far) * end, Y = (y - l * 62 * d) * (1 - end) + ey * end, z = s + (es - s) * end;
-    const op = Math.max(a, end); el.style.opacity = op.toFixed(3); el.style.visibility = op < 0.01 ? 'hidden' : 'visible'; el.style.width = `${s * u}px`;
-    el.style.transform = `translate(${cx + X * u}px,${cy + Y * u}px) translate(-50%,-50%) rotate(${(r + l * 26 * d * (1 - end)).toFixed(1)}deg) scale(${(z / s).toFixed(3)})`;
+/* t: 0 to 3 through the year. Each season rests for a while, then makes room for the next. */
+function scene(t, rise) {
+  if (!story.classList.contains('live')) return;
+  const h = $('.stage', story).clientHeight, wide = W > 900, pad = wide ? hd : 0, free = h - pad, u = Math.min(W / (wide ? 150 : 86), free / (wide ? 100 : 178)), cx = W * (wide ? 0.345 : 0.5), cy = wide ? pad + free * 0.47 : h * 0.362, low = wide ? '' : `${Math.round(cy + 29 * u + 78)}px`;
+  const f = Math.floor(lim(t, 0, LAST)), p = f + ease((lim(t, 0, LAST) - f - 0.33) / 0.34);
+  chs.forEach(({ el, k, bg, word, tx, bts, ing, tab }) => {
+    const l = p - k, r = t - k, a = 1 - lim((Math.abs(l) - 0.2) / 0.46), hide = a < 0.02; el.style.visibility = hide ? 'hidden' : 'visible'; el.style.pointerEvents = a > 0.6 ? 'auto' : 'none';
+    const q = lim((t + 0.5 - k)); tab.lastChild.style.transform = `scaleX(${q.toFixed(3)})`; if (Math.abs(l) < 0.5) tab.setAttribute('aria-current', 'true'); else tab.removeAttribute('aria-current');
+    bg.style.opacity = lim(1 - Math.abs(l)).toFixed(3); if (hide) return;
+    word.style.opacity = (a * 0.13).toFixed(3); word.style.fontSize = `${(wide ? 33 : 27) * u}px`; word.style.transform = `translate(${cx + r * 14 * u}px,${cy - (wide ? 6 : 14) * u}px) translate(-50%,-50%)`;
+    bts.forEach(([b, ra, im], i) => {
+      const mid = i === 1, H1 = mid ? 60 : 51, w = Math.min(H1 * ra, mid ? 27 : 25), late = l * (1 + (mid ? 0 : 0.25)), x = (i - 1) * 27 * (1 + Math.abs(l) * 0.35), y = (-late * 58 + rise * (mid ? 16 : 26)) * u;
+      im.lastElementChild.style.height = `${w / ra * u}px`; b.style.width = `${26 * u}px`; b.style.opacity = a.toFixed(3); b.style.transform = `translate(${cx + x * u}px,${cy + 29 * u + y}px) translate(-50%,-100%) rotate(${(l * (i - 1 || 0.4) * 9).toFixed(2)}deg)`;
+    });
+    ing.forEach(([g, [x, y, s, turn, d]]) => { const far = 1 + Math.abs(l) * 0.5; g.style.opacity = a.toFixed(3); g.style.width = `${s * u}px`; g.style.transform = `translate(${cx + x * far * u}px,${cy + (y * (wide ? 1 : 0.95) - l * 70 * d - r * 7 * d + rise * 30 * d) * u}px) translate(-50%,-50%) rotate(${(turn + r * 24 * d).toFixed(1)}deg)`; });
+    if (tx.style.top !== low) tx.style.top = low; tx.style.opacity = lim(1 - Math.abs(l) * 2.4).toFixed(3); tx.style.transform = `translateY(${(-l * 90).toFixed(1)}px)`;
   });
-  says.forEach((el) => { const k = Number(el.dataset.s), l = t - k, a = k === 4 ? lim((t - 3.55) / 0.3) : 1 - lim((Math.abs(k ? l : Math.max(0, l)) - 0.3) / 0.2); el.style.opacity = a.toFixed(3); el.style.visibility = a < 0.02 ? 'hidden' : 'visible'; el.style.transform = `translateY(${((k === 4 ? Math.min(0, l + 0.1) : l) * -46).toFixed(1)}px)`; });
-  story.querySelectorAll('.glow').forEach((g, i) => { g.style.opacity = lim(1.1 - Math.abs(lim(t, 1, 3) - i - 1)).toFixed(3); g.style.transform = `translate(${cx}px,${cy}px) translate(-50%,-50%)`; });
-  $('.rail b', story).style.transform = `scaleY(${lim(t / 4).toFixed(3)})`;
 }
-function frame(now) {
-  on = false; const y = scrollY, dy = y - last; last = y; vel += (dy - vel) * 0.25; let more = Math.abs(vel) > 0.1;
+if (story) story.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-go]'); if (!b) return; const k = Number(b.dataset.go), y = story.getBoundingClientRect().top + scrollY;
+  scrollTo({ top: story.classList.contains('live') ? y + (story.offsetHeight - H) * (k + 0.3) / (LAST + 0.6) : chs[k].el.getBoundingClientRect().top + scrollY - hd - 10, behavior: calm ? 'auto' : 'smooth' });
+});
+function frame() {
+  on = false; const y = scrollY, dy = y - last; last = y; let more = false;
   if (top && Math.abs(dy) > 3 && W <= 760) root.classList.toggle('down', dy > 0 && y > 260);
   if (hero && !root.classList.contains('list')) {
     if (root.classList.contains('pin')) hero.style.setProperty('--k', lim(y / hero.offsetHeight).toFixed(3));
     if (root.classList.contains('deck')) document.querySelectorAll('.stack').forEach((s) => { const p = [...s.querySelectorAll('.part')]; p.forEach((el, i) => { const n = p[i + 1], a = n ? lim(1 - (n.getBoundingClientRect().top - parseFloat(getComputedStyle(n).top)) / el.offsetHeight) : 0; el.style.setProperty('--c', a.toFixed(3)); }); });
     if (story && !story.hidden) {
-      const r = story.getBoundingClientRect(), len = r.height - H, t = r.top > 0 ? -r.top / H : lim(-r.top / len * 4.35, 0, 4); near = r.top < H && r.bottom > 0;
-      if (near) { if (cur < -0.99 || !seen) cur = t; cur += (t - cur) * 0.16; if (Math.abs(t - cur) > 0.002) more = true; else cur = t; scene(cur); } seen = near;
+      const r = story.getBoundingClientRect(), len = r.height - H, t = lim(-r.top / len) * (LAST + 0.6) - 0.3, rise = lim(r.top / H); near = r.top < H && r.bottom > 0;
+      if (near) { if (cur < -0.99 || !seen) cur = t; cur += (t - cur) * 0.16; if (Math.abs(t - cur) > 0.002) more = true; else cur = t; scene(cur, rise); } seen = near;
     }
-    if (brands && !calm) { const r = brands.getBoundingClientRect(); if (r.top < H && r.bottom > 0) { more = true; const m = $('.run', brands), half = m.scrollWidth / 2; if (!brands.matches(':hover') && !brands.contains(document.activeElement)) bx -= Math.min(48, (now - (before || now))) * 0.035 + Math.abs(vel) * 0.35; if (half) bx %= half; m.style.transform = `translateX(${bx.toFixed(1)}px)`; } }
+    if (brands && !calm) { const r = $('.bst', brands).getBoundingClientRect(); if (r.top < H && r.bottom > 0) brands.style.setProperty('--s', lim(1 - (r.top + r.height / 2) / H, -0.5, 1).toFixed(3)); }
     watch();
   }
-  before = more ? now : 0; if (more) go();
+  if (more) go();
 }
 let near = false;
 function go() { if (!on) { on = true; requestAnimationFrame(frame); } }
@@ -90,6 +96,8 @@ function watch() {
   const a = $('[aria-current]', spy), i = $('i', spy); if (a && i) { i.style.width = `${a.offsetWidth}px`; i.style.transform = `translateX(${a.offsetLeft}px)`; }
 }
 /* call after the panels are drawn */
-export function home() { size(); go(); }
+export function home() { read(); size(); cur = -1; go(); }
 addEventListener('scroll', go, { passive: true }); addEventListener('resize', () => { size(); cur = -1; go(); }); addEventListener('load', home); home();
 if (!calm) { reveal(document.querySelectorAll('.orgs .tx>*,.how>div,.fam a,.sec-h')); }
+/* footer: the name rises once, and a light follows the mouse over them */
+const mark = $('.fmark'); if (mark) { play([mark]); if (!calm) mark.addEventListener('pointermove', (e) => { const r = mark.getBoundingClientRect(); mark.style.setProperty('--x', `${e.clientX - r.left}px`); mark.style.setProperty('--y', `${e.clientY - r.top}px`); }); }
