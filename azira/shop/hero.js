@@ -1,11 +1,11 @@
 /* Banner: the perfume under the pointer comes forward and tells about itself.
    Wide screens: hover or focus. Phones: one perfume is always in front; swipe or tap a neighbour. */
-import { $, esc, plain } from '../assets/js/util.js';
-import { add, find, first, open, toman } from './core.js';
+import { $, esc } from '../assets/js/util.js';
+import { cost, find, inStock, page } from './core.js?v=3';
 
 const hero = $('#hero'), tell = $('#tell'), word = $('#word'), wide = matchMedia('(min-width:901px)');
 const all = [...hero.querySelectorAll('.b')].map((el) => ({ el, slug: el.dataset.b, hit: hero.querySelector(`.hit[data-b=${el.dataset.b}]`), x: parseFloat(el.style.getPropertyValue('--x')) }));
-const WORDS = { delina: 'DELINA', baccarat: 'BACCARAT', bleu: 'BLEU', libre: 'LIBRE', aventus: 'AVENTUS' }, MID = 34.75;
+const WORDS = { delina: 'DELINA', 'by-kilian-angels-share': 'ANGELS’ SHARE', bleu: 'BLEU', libre: 'LIBRE', aventus: 'AVENTUS' }, MID = 34.75;
 let list = [], items = all, on = '', timer;
 const put = (el, x, y, s) => { el.style.setProperty('--x', x); el.style.setProperty('--y', y); el.style.setProperty('--s', s); };
 
@@ -40,9 +40,8 @@ function hits() {
 }
 function write() {
   const p = find(list, on); if (!p) { tell.innerHTML = ''; return; }
-  const s = first(p), can = open(s), notes = [['شروع', p.top], ['میانه', p.heart], ['پایان', p.base]].filter((r) => r[1]);
-  tell.innerHTML = `<h2>${esc(p.name)}</h2><span class="lat">${esc(p.brand)}</span><p>${esc(p.blurb)}</p>${notes.length ? `<dl>${notes.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>` : ''}<div class="acts">${s.price ? `<b>${toman(s.price)}</b>` : ''}<button class="btn" type="button" ${can ? '' : 'disabled'}>${can ? 'افزودن به سبد' : 'ناموجود'}</button><a href="product.html?p=${encodeURIComponent(p.slug)}" aria-label="دیدن ${esc(p.name)}، ${plain(s.ml)} میل">دیدن عطر</a></div>`;
-  $('button', tell).addEventListener('click', () => add(p, s.ml, 1));
+  const can = inStock(p), notes = [['شروع', p.top], ['میانه', p.heart], ['پایان', p.base]].filter((r) => r[1]);
+  tell.innerHTML = `<h2>${esc(p.name)}</h2><span class="lat">${esc(p.brand)}</span><p>${esc(p.blurb)}</p>${notes.length ? `<dl>${notes.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>` : ''}<div class="acts">${cost(p) ? `<b>${cost(p)}</b>` : ''}<a class="btn" href="${page(p)}">${can ? 'انتخاب حجم و خرید' : 'دیدن عطر'}</a></div>`;
 }
 function set(slug) { clearTimeout(timer); if (slug === on) return; on = slug; layout(); hits(); if (on) write(); }
 const step = (d) => { const n = items.length, at = items.findIndex((i) => i.slug === on); set(items[(at + d + n) % n].slug); };
