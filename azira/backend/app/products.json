@@ -25,14 +25,14 @@
 "menu": true
 },
 {
-"slug": "seasonal",
-"name": "عطرهای فصلی",
+"slug": "cologne",
+"name": "ادکلن شرکتی",
 "parent": "",
 "menu": true
 },
 {
-"slug": "cologne",
-"name": "ادکلن شرکتی",
+"slug": "seasonal",
+"name": "عطرهای فصلی",
 "parent": "",
 "menu": true
 },

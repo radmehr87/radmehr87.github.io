@@ -1,5 +1,5 @@
 import { $, api, esc, fa, plain } from '../assets/js/util.js';
-import { GENDERS, GRADES, add, cards, family, find, first, inStock, open, photo, products, sizeKey, step, stepper, toman, trail } from './core.js?v=3';
+import { GENDERS, GRADES, add, cards, family, find, first, inStock, open, photo, products, sizeKey, step, stepper, toman, trail } from './core.js?v=5';
 
 const slug = new URLSearchParams(location.search).get('p'), box = $('#p'); let key = '', qty = 1, last = [], story = '';
 const SEASONS = ['بهار', 'تابستان', 'پاییز', 'زمستان'], pct = (n) => `${fa(n)}٪`;
@@ -23,7 +23,7 @@ function near(p, list) { // same feeling first, using the scent profile when bot
 }
 function draw(list) {
   last = list; const p = find(list, slug); document.body.classList.toggle('has-buy', Boolean(p));
-  if (!p) { box.innerHTML = '<div class="none"><p>این عطر پیدا نشد.</p><a class="btn" href="./#products">دیدن عطرها</a></div>'; $('#like').hidden = true; return; }
+  if (!p) { box.innerHTML = '<div class="none"><p>این عطر پیدا نشد.</p><a class="btn" href="./?v=all">دیدن عطرها</a></div>'; $('#like').hidden = true; return; }
   document.title = `${p.name} | آذیرا`;
   const at = () => p.sizes.find((x) => sizeKey(x) === key); if (!at() || !open(at())) key = sizeKey(first(p));
   const grades = [...new Set(p.sizes.map((s) => s.grade))], mls = [...new Set(p.sizes.map((s) => s.ml))].sort((a, b) => a - b);

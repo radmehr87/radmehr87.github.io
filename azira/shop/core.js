@@ -33,7 +33,7 @@ export async function products(show) {
     try { sessionStorage.setItem(KEY, JSON.stringify({ products: d.products, cats: d.cats, shipping: d.shipping })); } catch (e) { /* private mode */ }
     contacts(d.contact); put(d, true); return true;
   }).catch(() => false);
-  if (!kept) { try { const d = await (await fetch('products.json?v=3')).json(); if (!seen) put(d, false); } catch (e) { /* the live list may still come */ } }
+  if (!kept) { try { const d = await (await fetch('products.json?v=5')).json(); if (!seen) put(d, false); } catch (e) { /* the live list may still come */ } }
   return live;
 }
 function contacts(c) {
@@ -62,6 +62,8 @@ export function card(p, note) {
   const can = inStock(p), many = p.sizes.length > 1, price = cost(p);
   return `<li class="card" data-slug="${esc(p.slug)}"><div class="tile"><img src="${esc(photo(p, true))}" alt="" loading="lazy" width="480" height="600">${note || ''}</div><h3><a href="${page(p)}">${esc(p.name)}</a></h3><span class="lat">${esc(p.brand)}</span><p class="pr">${price ? `<b>${price}</b>` : ''}</p>${!can ? '<button class="btn line" type="button" disabled>ناموجود</button>' : many ? `<a class="btn line" href="${page(p)}" tabindex="-1" aria-hidden="true">انتخاب حجم</a>` : `<button class="btn line" type="button" aria-label="افزودن ${esc(p.name)} به سبد">افزودن به سبد</button>`}</li>`;
 }
+/* the card inside a dark panel: the whole card opens the perfume */
+export const mini = (p) => `<li class="card"><div class="tile"><img src="${esc(photo(p, true))}" alt="" loading="lazy" width="480" height="600"></div><h3><a href="${page(p)}">${esc(p.name)}</a></h3><span class="lat">${esc(p.brand)}</span><p class="pr">${inStock(p) ? `<b>${cost(p)}</b>` : 'ناموجود'}</p></li>`;
 export function cards(ul, list, note) {
   ul.innerHTML = list.map((p) => card(p, note && note(p))).join('');
   ul.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const p = find(list, b.closest('li').dataset.slug); add(p, first(p), 1); };

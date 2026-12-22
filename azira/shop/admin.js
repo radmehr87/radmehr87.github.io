@@ -1,5 +1,5 @@
 import { $, api, esc, fa, latin, plain, when } from '../assets/js/util.js';
-import { GENDERS, GRADES, inStock, photo, sizeKey, sizeName, toman } from './core.js?v=3';
+import { GENDERS, GRADES, inStock, photo, sizeKey, sizeName, toman } from './core.js?v=5';
 
 const app = $('#app'), tabs = $('#tabs'), KEY = 'azira-admin'; let token = sessionStorage.getItem(KEY) || '', dirty = false;
 const st = { status: '', q: '', page: 1, id: null, names: {} };
@@ -135,7 +135,7 @@ async function edit(id) {
 async function categories(msg) {
   mark('cats'); app.innerHTML = '<h1>دسته‌ها</h1><p id="ce0" role="alert"></p>'; try { const d = await call(`${A}/products`); list = d.products; cats = d.cats; } catch (err) { say($('#ce0'), err.message); return; }
   let l = cats.map((c) => ({ ...c })); dirty = false;
-  app.innerHTML = '<div class="ptop"><h1>دسته‌ها</h1><button class="btn line" type="button" id="cn">افزودن دسته</button></div><p>«ردیف اصلی» یعنی دسته بالای فهرست عطرها دیده شود. با حذف یک دسته، عطرهایش حذف نمی‌شوند.</p><form id="kf" method="post"><div id="kl"></div><div class="savebar"><button class="btn">ذخیرهٔ دسته‌ها</button><p role="status"></p></div></form>';
+  app.innerHTML = '<div class="ptop"><h1>دسته‌ها</h1><button class="btn line" type="button" id="cn">افزودن دسته</button></div><p>«ردیف اصلی» یعنی دسته در صفحهٔ اول بخش جدا داشته باشد؛ زیردسته‌هایش تب‌های همان بخش می‌شوند. با حذف یک دسته، عطرهایش حذف نمی‌شوند.</p><form id="kf" method="post"><div id="kl"></div><div class="savebar"><button class="btn">ذخیرهٔ دسته‌ها</button><p role="status"></p></div></form>';
   const f = $('#kf'), m = $('[role=status]', f), box = $('#kl'); if (msg) say(m, msg, true);
   const under = (slug) => { const s = [slug]; for (let i = 0; i < s.length; i += 1) l.filter((c) => c.parent === s[i]).forEach((c) => s.push(c.slug)); return s; };
   const paint = (focus) => {
