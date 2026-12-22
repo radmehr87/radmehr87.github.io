@@ -3,7 +3,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from .catalog import PACKS, SCENTS, STATUSES, TIMING
+from .catalog import EDITIONS, PACKS, SCENTS, STATUSES, TIMING
 
 DIGITS = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")
 
@@ -34,6 +34,7 @@ class NewRequest(Clean):
     engraving: bool = False
     sample: bool = False
     note: str = Field(default="", max_length=1500)
+    edition: Literal[tuple(EDITIONS)] = "wood"
     website: str = Field(default="", max_length=200)  # honeypot: people never see this field
 
     @field_validator("phone")

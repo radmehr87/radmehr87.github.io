@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-scent="zaferan">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/alexandria.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<title>آذیرا | عطر سازمانی به نام شما</title>
+<meta name="description" content="عطر سازمانی آذیرا: نام سازمان شما با بخار عطر نوشته می‌شود و روی شیشه می‌نشیند. چهار رایحهٔ ایرانی، سه پک هدیه و پیش‌فاکتور.">
+<meta name="theme-color" content="#f7b51b">
+<meta property="og:title" content="آذیرا | عطری به نام شما"><meta property="og:description" content="نام سازمانتان را بنویسید و روی بطری ببینید."><meta property="og:image" content="https://radmehr87.github.io/azira/atr/img/og.jpg"><meta property="og:type" content="website"><meta property="og:locale" content="fa_IR">
+<link rel="preload" href="fonts/nastaliq.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<a class="skip" href="#packs">رفتن به پک‌ها</a>
+<main>
+<div class="live" id="live">
+  <div class="stage"><canvas id="air" aria-hidden="true"></canvas><div class="flatpic" aria-hidden="true"><img src="img/bottle-flat.webp" alt="" width="900" height="1150" loading="lazy"><span id="flatName">آذیرا</span></div></div>
+  <div class="over">
+    <header class="top"><a class="brand" href="./" aria-label="آذیرا، صفحهٔ اصلی"><svg viewBox="0 0 40 48" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="20" cy="29" r="16" stroke-width="3"/><circle cx="20" cy="29" r="8.5" stroke-width="1.8"/><circle cx="20" cy="6.5" r="5" fill="currentColor" stroke="none"/></svg>آذیرا</a><nav aria-label="بخش‌های سایت"><a href="#zaferan">رایحه‌ها</a><a href="#packs">پک‌ها</a><a href="track.html">پیگیری</a><a class="keep" href="#ask">پیش‌فاکتور</a></nav></header>
+    <section class="scr hero" data-stage="hero"><div>
+      <h1>عطری به نام شما</h1>
+      <p class="lead">نام سازمانتان را بنویسید تا با بخار عطر روی صفحه بیاید.</p>
+      <form class="type" id="nameForm"><label class="vh" for="name">نام سازمان</label><input id="name" maxlength="28" placeholder="نام سازمان" autocomplete="organization" enterkeyhint="done"><button class="btn">روی بطری ببین</button></form>
+    </div></section>
+    <section class="scr side tall" id="bottle" data-stage="name"><div>
+      <h2>نامتان روی شیشه می‌نشیند</h2>
+      <p class="lead">بطری گرد آذیرا، با همان اسمی که نوشتید. تصویرش را ذخیره کنید و برای همکارانتان بفرستید.</p>
+      <div class="acts"><button class="btn" type="button" id="save">ذخیرهٔ تصویر</button><button class="btn line" type="button" id="rename">تغییر نام</button></div>
+    </div></section>
+    <section class="scr side when tall" data-stage="first"><div><h3>لحظهٔ اول</h3><p class="lead">تیز و شاداب است و زود می‌پرد. کسی که جعبه را باز می‌کند، اول همین را حس می‌کند.</p></div></section>
+    <section class="scr side when tall" data-stage="hour"><div><h3>یک ساعت بعد</h3><p class="lead">گل‌ها باز می‌شوند و عطر با گرمای پوست یکی می‌شود. شخصیت هر رایحه همین‌جاست.</p></div></section>
+    <section class="scr side when tall" data-stage="night"><div><h3>آخر شب</h3><p class="lead">بوی آرامی که روی یقهٔ لباس مانده؛ گرم و نزدیک.</p></div></section>
+    <section class="scr side scent tall" id="zaferan" data-stage="zaferan"><div><h2>زعفران</h2><p class="lead">گرم و پررنگ، با شیرینی کم. برای هدیه‌ای که قرار است به یاد بماند.</p><dl class="notes"><dt>اول</dt><dd>نارنگی، فلفل صورتی</dd><dt>بعد</dt><dd>زعفران، گل محمدی</dd><dt>آخر</dt><dd>چرم، عنبر</dd></dl><div class="acts"><a class="btn" href="#ask" data-pick="zaferan">با زعفران درخواست می‌دهم</a></div><div class="dots" role="group" aria-label="رایحه‌ها"><a href="#zaferan" style="--c:#f7b51b" aria-label="زعفران" aria-current=true></a><a href="#golab" style="--c:#f5a9bc" aria-label="گلاب"></a><a href="#naranj" style="--c:#cfe07a" aria-label="بهارنارنج"></a><a href="#yas" style="--c:#1e2a78" aria-label="یاس شب"></a></div></div></section><section class="scr side scent tall" id="golab" data-stage="golab"><div><h2>گلاب</h2><p class="lead">گل محمدی با کمی تندی. بویی که همه می‌شناسند و کمتر کسی پسش می‌زند.</p><dl class="notes"><dt>اول</dt><dd>لیچی، هل</dd><dt>بعد</dt><dd>گل محمدی، شمعدانی</dd><dt>آخر</dt><dd>مشک، عنبر</dd></dl><div class="acts"><a class="btn" href="#ask" data-pick="golab">با گلاب درخواست می‌دهم</a></div><div class="dots" role="group" aria-label="رایحه‌ها"><a href="#zaferan" style="--c:#f7b51b" aria-label="زعفران"></a><a href="#golab" style="--c:#f5a9bc" aria-label="گلاب" aria-current=true></a><a href="#naranj" style="--c:#cfe07a" aria-label="بهارنارنج"></a><a href="#yas" style="--c:#1e2a78" aria-label="یاس شب"></a></div></div></section><section class="scr side scent tall" id="naranj" data-stage="naranj"><div><h2>بهارنارنج</h2><p class="lead">کوچه‌های شیراز در اردیبهشت. سبک و تمیز، برای هر روز.</p><dl class="notes"><dt>اول</dt><dd>ترنج، برگ نارنج</dd><dt>بعد</dt><dd>بهارنارنج، چای سبز</dd><dt>آخر</dt><dd>مشک سفید</dd></dl><div class="acts"><a class="btn" href="#ask" data-pick="naranj">با بهارنارنج درخواست می‌دهم</a></div><div class="dots" role="group" aria-label="رایحه‌ها"><a href="#zaferan" style="--c:#f7b51b" aria-label="زعفران"></a><a href="#golab" style="--c:#f5a9bc" aria-label="گلاب"></a><a href="#naranj" style="--c:#cfe07a" aria-label="بهارنارنج" aria-current=true></a><a href="#yas" style="--c:#1e2a78" aria-label="یاس شب"></a></div></div></section><section class="scr side scent tall" id="yas" data-stage="yas"><div><h2>یاس شب</h2><p class="lead">گل سفیدی که بعد از تاریکی باز می‌شود. آرام و رسمی.</p><dl class="notes"><dt>اول</dt><dd>گلابی، نم باران</dd><dt>بعد</dt><dd>یاس، گل مریم</dd><dt>آخر</dt><dd>وانیل، مشک</dd></dl><div class="acts"><a class="btn" href="#ask" data-pick="yas">با یاس شب درخواست می‌دهم</a></div><div class="dots" role="group" aria-label="رایحه‌ها"><a href="#zaferan" style="--c:#f7b51b" aria-label="زعفران"></a><a href="#golab" style="--c:#f5a9bc" aria-label="گلاب"></a><a href="#naranj" style="--c:#cfe07a" aria-label="بهارنارنج"></a><a href="#yas" style="--c:#1e2a78" aria-label="یاس شب" aria-current=true></a></div></div></section>
+  </div>
+  <a class="btn float" id="float" href="#ask">درخواست پیش‌فاکتور</a>
+</div>
+
+<section class="pad" id="packs">
+  <h2>سه جور هدیه</h2>
+  <ul class="packs"><li class="p"><div><h3>همراه</h3><p>برای همهٔ همکاران</p></div><div><ul class="in"><li>عطر ۳۰ میل</li><li>جعبه به رنگ رایحه</li><li>کارت پیام با نام سازمان</li></ul><p class="price" data-price="hamrah">قیمت در پیش‌فاکتور</p></div><a class="btn line" href="#ask" data-pack="hamrah">انتخاب همراه</a></li><li class="p"><div><h3>نشان</h3><p>برای مشتری‌ها</p></div><div><ul class="in"><li>عطر ۵۰ میل</li><li>نام سازمان روی شیشه</li><li>جعبهٔ سخت به رنگ رایحه</li><li>کارت پیام</li></ul><p class="price" data-price="neshan">قیمت در پیش‌فاکتور</p></div><a class="btn line" href="#ask" data-pack="neshan">انتخاب نشان</a></li><li class="p"><div><h3>یادگار</h3><p>برای مهمان‌های ویژه</p></div><div><ul class="in"><li>عطر ۵۰ میل</li><li>نام گیرنده روی شیشه</li><li>سه نمونه از رایحه‌های دیگر</li><li>جعبهٔ سخت با آستر پارچه‌ای</li></ul><p class="price" data-price="yadegar">قیمت در پیش‌فاکتور</p></div><a class="btn line" href="#ask" data-pack="yadegar">انتخاب یادگار</a></li></ul>
+  <div class="how"><div><h3>درخواست می‌دهید</h3><p>رایحه، پک و تعداد را می‌فرستید و کد پیگیری می‌گیرید.</p></div><div><h3>بو می‌کنید</h3><p>اگر بخواهید، پیش از تصمیم نمونهٔ رایحه‌ها را برایتان می‌فرستیم.</p></div><div><h3>تحویل می‌گیرید</h3><p>بعد از تأیید پیش‌فاکتور، نام‌ها روی شیشه می‌نشیند و سفارش آماده می‌شود.</p></div></div>
+</section>
+
+<section class="pale pad" id="ask">
+  <div class="ask">
+  <aside><h2>درخواست پیش‌فاکتور</h2><p class="lead">حدود دو دقیقه وقت می‌برد و تعهدی برای خرید ندارد.</p><p class="days" id="days" hidden></p></aside>
+  <div>
+    <form class="big" id="askForm" method="post" novalidate>
+      <fieldset class="pick wide"><legend>رایحه (اگر انتخاب کرده‌اید)</legend><label style="--c:#f7b51b;--t:#35104f"><input type="radio" name="scent" value="zaferan">زعفران</label><label style="--c:#f5a9bc;--t:#4e0620"><input type="radio" name="scent" value="golab">گلاب</label><label style="--c:#cfe07a;--t:#17351f"><input type="radio" name="scent" value="naranj">بهارنارنج</label><label style="--c:#1e2a78;--t:#eef1ff"><input type="radio" name="scent" value="yas">یاس شب</label></fieldset>
+      <div class="field"><label for="pack">پک</label><select id="pack" name="pack"><option value="hamrah">همراه</option><option value="neshan" selected>نشان</option><option value="yadegar">یادگار</option></select></div>
+      <div class="field"><label for="qty">تعداد</label><input id="qty" name="qty" inputmode="numeric" maxlength="7" placeholder="۱۰۰" required aria-describedby="e-qty est"><small id="est" aria-live="polite" hidden></small><p class="err" id="e-qty"></p></div>
+      <div class="field"><label for="org">نام سازمان</label><input id="org" name="org" maxlength="80" autocomplete="organization" required aria-describedby="e-org"><p class="err" id="e-org"></p></div>
+      <div class="field"><label for="timing">زمان تحویل</label><select id="timing" name="timing"><option value="nowruz">پیش از نوروز</option><option value="month">تا یک ماه دیگر</option><option value="season">تا سه ماه دیگر</option><option value="flexible" selected>زمان مشخصی ندارم</option></select></div>
+      <div class="field"><label for="contact">نام شما</label><input id="contact" name="contact" maxlength="80" autocomplete="name" required aria-describedby="e-contact"><p class="err" id="e-contact"></p></div>
+      <div class="field"><label for="phone">شماره تماس</label><input id="phone" name="phone" type="tel" maxlength="20" autocomplete="tel" dir="ltr" style="text-align:right" placeholder="۰۹۱۲۱۲۳۴۵۶۷" required aria-describedby="e-phone"><p class="err" id="e-phone"></p></div>
+      <div class="wide"><label class="check"><input type="checkbox" name="engraving" checked><span>نام روی بطری باشد</span></label><label class="check"><input type="checkbox" name="sample"><span>اول نمونهٔ رایحه‌ها را می‌خواهم</span></label></div>
+      <div class="field wide"><label for="note">توضیح (اختیاری)</label><textarea id="note" name="note" maxlength="1500" placeholder="مناسبت هدیه، متن کارت یا شهر تحویل"></textarea></div>
+      <div class="trap" aria-hidden="true"><label>وب‌سایت<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="notice wide" id="fail" role="alert" hidden></div>
+      <div class="wide"><button class="btn" id="send">ثبت درخواست</button></div>
+    </form>
+    <div id="done" tabindex="-1" hidden></div>
+  </div></div>
+  <div class="faq">
+    <details><summary>قیمت چطور حساب می‌شود؟</summary><p>به پک، تعداد و زمان تحویل بستگی دارد. در پیش‌فاکتور قیمت هر عدد و جمع سفارش را جدا می‌نویسیم.</p></details>
+    <details><summary>می‌شود برای هر نفر اسم خودش را نوشت؟</summary><p>در پک یادگار بله. فهرست نام‌ها را بعد از تأیید پیش‌فاکتور از شما می‌گیریم.</p></details>
+    <details><summary>می‌شود چند رایحه را با هم سفارش داد؟</summary><p>بله. یکی را انتخاب کنید و تعداد بقیه را در بخش توضیح بنویسید.</p></details>
+  </div>
+</section>
+</main>
+<footer><div class="foot"><span class="brand"><svg viewBox="0 0 40 48" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="20" cy="29" r="16" stroke-width="3"/><circle cx="20" cy="29" r="8.5" stroke-width="1.8"/><circle cx="20" cy="6.5" r="5" fill="currentColor" stroke="none"/></svg>آذیرا</span><ul id="contacts"><li><a class="link" href="track.html">پیگیری درخواست</a></li></ul></div>
+<p class="fine">بطری طرح پیشنهادی محصول است و مشخصات نهایی در پیش‌فاکتور نوشته می‌شود. عکس گل زعفران از Merve Safa در Pexels است و بقیهٔ تصویرها با هوش مصنوعی ساخته شده‌اند.</p>
+<p class="credit">ساخته شده توسط رادمهر</p></footer>
+<script src="../assets/js/config.js"></script><script type="module" src="app.js"></script>
+</body></html>

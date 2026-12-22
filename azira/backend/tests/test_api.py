@@ -116,3 +116,14 @@ def test_login_limit(client, admin):
 def test_backend_files_are_not_served(client):
     for path in ("/backend/app/main.py", "/backend/data/azira.db", "/assets/../backend/app/main.py"):
         assert client.get(path).status_code == 404
+
+
+def test_color_edition_and_old_database(client, admin):
+    client.post("/api/requests", json=GOOD)
+    with db.connect() as con:
+        con.execute("ALTER TABLE requests DROP COLUMN edition")
+    db.init()
+    body = {k: v for k, v in GOOD.items() if k != "founded"} | {"edition": "color", "scent": "zaferan"}
+    assert client.post("/api/requests", json=body).status_code == 201
+    items = client.get("/api/admin/requests", headers=admin).json()["items"]
+    assert [i["edition"] for i in items] == ["color", "wood"] and items[0]["scent_label"] == "زعفران"

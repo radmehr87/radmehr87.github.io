@@ -61,9 +61,9 @@ async function open(id) {
   try { const r = await call('/requests/' + id); if (state.id === id && $('#pane')) pane(r); } catch (err) { if ($('#pane')) $('#pane').innerHTML = `<p class="err">${esc(err.message)}</p>`; }
 }
 function pane(r, saved) {
-  const rows = [['کد', r.code], ['رابط', r.contact], ['تلفن', r.phone, `tel:${r.phone}`], ['ایمیل', r.email, r.email && `mailto:${r.email}`], ['شهر', r.city], ['پک', r.pack_label], ['رایحه', r.scent_label], ['تعداد', fa(r.qty)], ['زمان', r.timing_label],
-    ['قیمت واحد', r.unit_price && `${fa(r.unit_price)} تومان`], ['نشان حلقه', r.engraving ? 'می‌خواهد' : ''], ['نمونه', r.sample ? 'می‌خواهد' : ''], ['سال تأسیس', r.founded && plain(r.founded)], ['توضیح', r.note]].filter((x) => x[1]);
-  $('#pane').innerHTML = `<div class="pane"><div class="head"><h2 style="font-size:2.4rem;overflow-wrap:anywhere">${esc(r.org)}</h2>${r.engraving && r.founded ? sealSvg(r.org, Math.max(1, jalaliYear() - r.founded)) : ''}</div>
+  const rows = [['کد', r.code], ['سایت', r.edition_label], ['رابط', r.contact], ['تلفن', r.phone, `tel:${r.phone}`], ['ایمیل', r.email, r.email && `mailto:${r.email}`], ['شهر', r.city], ['پک', r.pack_label], ['رایحه', r.scent_label], ['تعداد', fa(r.qty)], ['زمان', r.timing_label],
+    ['قیمت واحد', r.unit_price && `${fa(r.unit_price)} تومان`], [r.edition === 'color' ? 'نام روی بطری' : 'نشان حلقه', r.engraving ? 'می‌خواهد' : ''], ['نمونه', r.sample ? 'می‌خواهد' : ''], ['سال تأسیس', r.founded && plain(r.founded)], ['توضیح', r.note]].filter((x) => x[1]);
+  $('#pane').innerHTML = `<div class="pane"><div class="head"><h2 style="font-size:2.4rem;overflow-wrap:anywhere">${esc(r.org)}</h2>${r.engraving && r.founded && r.edition !== 'color' ? sealSvg(r.org, Math.max(1, jalaliYear() - r.founded)) : ''}</div>
     <dl>${rows.map(([k, v, h]) => `<dt>${k}</dt><dd>${h ? `<a href="${esc(h)}" dir="ltr">${esc(v)}</a>` : esc(v)}</dd>`).join('')}</dl>
     <form method="post"><div class="field"><label for="ns">وضعیت</label><select id="ns">${Object.entries(state.statuses || { [r.status]: r.status_label }).map(([k, v]) => `<option value="${k}" ${k === r.status ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
     <div class="field"><label for="ms">پیام برای مشتری (اختیاری)</label><textarea id="ms" maxlength="600" aria-describedby="msh"></textarea><small id="msh">در صفحهٔ پیگیری مشتری دیده می‌شود.</small></div>

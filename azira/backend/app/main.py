@@ -12,7 +12,7 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 from . import config, db, security
-from .catalog import PACKS, SCENTS, STATUSES, TIMING
+from .catalog import EDITIONS, PACKS, SCENTS, STATUSES, TIMING
 from .schemas import Login, NewPassword, NewRequest, RequestPatch, Settings, TrackQuery
 
 ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ"  # no look-alike characters
@@ -140,7 +140,8 @@ def set_password(body: NewPassword, x_admin_token: str = Header(default=""), x_s
 
 def _label(row) -> dict:
     return {**dict(row), "status_label": STATUSES[row["status"]], "pack_label": PACKS[row["pack"]],
-            "scent_label": SCENTS[row["scent"]], "timing_label": TIMING[row["timing"]]}
+            "scent_label": SCENTS[row["scent"]], "timing_label": TIMING[row["timing"]],
+            "edition_label": EDITIONS[row["edition"]]}
 
 
 @app.get("/api/admin/requests", dependencies=[Depends(security.require_admin)])
@@ -192,10 +193,10 @@ def update_request(rid: int, body: RequestPatch):
 
 @app.get("/api/admin/export.csv", dependencies=[Depends(security.require_admin)])
 def export_csv():
-    cols = ["code", "created_at", "status_label", "org", "founded", "contact", "phone", "email", "city", "pack_label",
+    cols = ["code", "edition_label", "created_at", "status_label", "org", "founded", "contact", "phone", "email", "city", "pack_label",
             "scent_label", "qty", "timing_label", "engraving", "sample", "unit_price", "note", "internal_note"]
-    heads = ["کد", "تاریخ ثبت (UTC)", "وضعیت", "سازمان", "سال تأسیس", "رابط", "تلفن", "ایمیل", "شهر", "پک", "رایحه",
-             "تعداد", "زمان", "نشان حلقه", "نمونه", "قیمت واحد", "توضیح مشتری", "یادداشت داخلی"]
+    heads = ["کد", "سایت", "تاریخ ثبت (UTC)", "وضعیت", "سازمان", "سال تأسیس", "رابط", "تلفن", "ایمیل", "شهر", "پک", "رایحه",
+             "تعداد", "زمان", "نشان یا نام", "نمونه", "قیمت واحد", "توضیح مشتری", "یادداشت داخلی"]
     out = io.StringIO()
     writer = csv.writer(out)
     writer.writerow(heads)
@@ -232,6 +233,8 @@ def _page(name: str):
 
 if (config.SITE_DIR / "index.html").exists():
     for path, name in {"/": "index.html", "/index.html": "index.html", "/track.html": "track.html",
-                       "/admin.html": "admin.html"}.items():
+                       "/admin.html": "admin.html", "/atr/": "atr/index.html"}.items():
         app.add_api_route(path, _page(name), include_in_schema=False)
+    if (config.SITE_DIR / "atr").exists():
+        app.mount("/atr", StaticFiles(directory=config.SITE_DIR / "atr"), name="atr")
     app.mount("/assets", StaticFiles(directory=config.SITE_DIR / "assets"), name="assets")

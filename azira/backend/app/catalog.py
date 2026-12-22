@@ -4,8 +4,13 @@ SCENTS = {
     "gerdu": "گردوی دودی",
     "sandal": "صندلِ آرام",
     "balut": "بلوطِ باران",
+    "zaferan": "زعفران",
+    "golab": "گلاب",
+    "naranj": "بهارنارنج",
+    "yas": "یاس شب",
     "undecided": "هنوز انتخاب نکرده‌ام",
 }
+EDITIONS = {"wood": "نسخهٔ چوبی", "color": "نسخهٔ رنگی"}
 PACKS = {"hamrah": "همراه", "neshan": "نشان", "yadegar": "یادگار"}
 TIMING = {
     "nowruz": "پیش از نوروز",

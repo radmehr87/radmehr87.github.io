@@ -2,7 +2,8 @@
 
 سایت هدیهٔ سازمانی با عطرهای چوبی. فرانت بدون مرحلهٔ build (HTML، CSS و JavaScript) و بک‌اند FastAPI با SQLite.
 
-- نسخهٔ زنده: https://radmehr87.github.io/azira/
+- نسخهٔ چوبی: https://radmehr87.github.io/azira/
+- نسخهٔ رنگی: https://radmehr87.github.io/azira/atr/ (پوشهٔ `atr`)
 - پیگیری درخواست: `track.html`
 - پنل مدیریت: `admin.html`
 
@@ -49,4 +50,4 @@ docker exec -it azira python -m app.set_password
 cd azira/backend && pip install -r requirements-dev.txt && pytest
 ```
 
-فونت‌ها: Markazi Text و Vazirmatn، هر دو با مجوز SIL OFL. عکس برش تنهٔ درخت (`log*.webp`) اثر Benhur Emmanuel از [Pexels](https://www.pexels.com/photo/top-view-of-a-cut-down-tree-11714202/) است (استفادهٔ تجاری آزاد؛ رنگ و پس‌زمینه‌اش تنظیم شده). بقیهٔ تصویرها با هوش مصنوعی ساخته شده‌اند.
+فونت‌ها: Markazi Text، Vazirmatn، Alexandria و Noto Nastaliq Urdu، همه با مجوز SIL OFL. در نسخهٔ رنگی عکس گل زعفران اثر Merve Safa از [Pexels](https://www.pexels.com/photo/saffron-flowers-crocus-sativus-14411011/) است. عکس برش تنهٔ درخت (`log*.webp`) اثر Benhur Emmanuel از [Pexels](https://www.pexels.com/photo/top-view-of-a-cut-down-tree-11714202/) است (استفادهٔ تجاری آزاد؛ رنگ و پس‌زمینه‌اش تنظیم شده). بقیهٔ تصویرها با هوش مصنوعی ساخته شده‌اند.

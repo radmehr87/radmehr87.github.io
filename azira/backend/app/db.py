@@ -26,7 +26,8 @@ CREATE TABLE IF NOT EXISTS requests (
   sample INTEGER NOT NULL DEFAULT 0,
   note TEXT NOT NULL DEFAULT '',
   unit_price INTEGER,
-  internal_note TEXT NOT NULL DEFAULT ''
+  internal_note TEXT NOT NULL DEFAULT '',
+  edition TEXT NOT NULL DEFAULT 'wood'
 );
 CREATE INDEX IF NOT EXISTS ix_requests_status ON requests(status, id);
 CREATE TABLE IF NOT EXISTS events (
@@ -60,6 +61,8 @@ def init():
     with connect() as con:
         con.execute("PRAGMA journal_mode=WAL")
         con.executescript(SCHEMA)
+        if "edition" not in {c["name"] for c in con.execute("PRAGMA table_info(requests)")}:
+            con.execute("ALTER TABLE requests ADD COLUMN edition TEXT NOT NULL DEFAULT 'wood'")
 
 
 def get_setting(con, key):
