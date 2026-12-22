@@ -1,0 +1,304 @@
+[
+ {
+  "slug": "delina",
+  "name": "مارلی دلینا",
+  "latin": "Delina",
+  "brand": "Parfums de Marly",
+  "gender": "w",
+  "family": "floral",
+  "type": "ادو پرفیوم",
+  "blurb": "گل رز با لیچی و ریواس؛ شاد، زنانه و خوش‌پخش. برای مهمانی و روزهای بهار خیلی خوب است.",
+  "top": "لیچی، ریواس، ترنج",
+  "heart": "رز ترکی، گل صدتومانی",
+  "base": "وانیل، مشک، سدر",
+  "image": "delina",
+  "sizes": [
+   {
+    "ml": 75,
+    "price": null,
+    "stock": null
+   }
+  ]
+ },
+ {
+  "slug": "aventus",
+  "name": "کرید اونتوس",
+  "latin": "Aventus",
+  "brand": "Creed",
+  "gender": "m",
+  "family": "woody",
+  "type": "ادو پرفیوم",
+  "blurb": "آناناس تازه روی چوب توسِ دودی. رسمی و مطمئن؛ هم برای محل کار، هم برای شب.",
+  "top": "آناناس، ترنج، انگور فرنگی سیاه",
+  "heart": "توس، پچولی، یاس",
+  "base": "مشک، خزهٔ بلوط، عنبر",
+  "image": "aventus",
+  "sizes": [
+   {
+    "ml": 50,
+    "price": null,
+    "stock": null
+   },
+   {
+    "ml": 100,
+    "price": null,
+    "stock": null
+   }
+  ]
+ },
+ {
+  "slug": "baccarat",
+  "name": "باکارات روژ ۵۴۰",
+  "latin": "Baccarat Rouge 540",
+  "brand": "Maison Francis Kurkdjian",
+  "gender": "u",
+  "family": "warm",
+  "type": "ادو پرفیوم",
+  "blurb": "شیرینیِ ملایمِ شکر سوخته با عنبر و سدر. پخش بوی زیادی دارد و کم زدنش کافی است.",
+  "top": "زعفران، یاس",
+  "heart": "عنبر، چوب کهربایی",
+  "base": "صمغ صنوبر، سدر",
+  "image": "baccarat",
+  "sizes": [
+   {
+    "ml": 70,
+    "price": null,
+    "stock": null
+   }
+  ]
+ },
+ {
+  "slug": "bleu",
+  "name": "بلو د شنل",
+  "latin": "Bleu de Chanel",
+  "brand": "Chanel",
+  "gender": "m",
+  "family": "woody",
+  "type": "ادو تویلت",
+  "blurb": "مرکبات تازه و چوب تمیز. اگر برای هدیه سلیقهٔ طرف را نمی‌دانید، انتخاب کم‌ریسکی است.",
+  "top": "گریپ‌فروت، لیمو، نعناع",
+  "heart": "زنجبیل، جوز هندی، یاس",
+  "base": "سدر، صندل، بخور",
+  "image": "bleu",
+  "sizes": [
+   {
+    "ml": 50,
+    "price": null,
+    "stock": null
+   },
+   {
+    "ml": 100,
+    "price": null,
+    "stock": null
+   }
+  ]
+ },
+ {
+  "slug": "coco",
+  "name": "کوکو مادمازل",
+  "latin": "Coco Mademoiselle",
+  "brand": "Chanel",
+  "gender": "w",
+  "family": "floral",
+  "type": "ادو پرفیوم",
+  "blurb": "پرتقال و رز با کمی پچولی. شیک و مرتب، مناسب محل کار و قرارهای رسمی.",
+  "top": "پرتقال، ترنج، نارنگی",
+  "heart": "رز، یاس، لیچی",
+  "base": "پچولی، وانیل، مشک سفید",
+  "image": "coco",
+  "sizes": [
+   {
+    "ml": 50,
+    "price": null,
+    "stock": null
+   },
+   {
+    "ml": 100,
+    "price": null,
+    "stock": null
+   }
+  ]
+ },
+ {
+  "slug": "sauvage",
+  "name": "دیور ساواج",
+  "latin": "Sauvage",
+  "brand": "Dior",
+  "gender": "m",
+  "family": "fresh",
+  "type": "ادو تویلت",
+  "blurb": "ترنج و فلفل، تیز و تازه. برای هر روز و هوای گرم؛ پخش بوی خوبی دارد.",
+  "top": "ترنج، فلفل",
+  "heart": "اسطوخودوس، شمعدانی، فلفل سیچوان",
+  "base": "آمبروکسان، سدر",
+  "image": "sauvage",
+  "sizes": [
+   {
+    "ml": 60,
+    "price": null,
+    "stock": null
+   },
+   {
+    "ml": 100,
+    "price": null,
+    "stock": null
+   }
+  ]
+ },
+ {
+  "slug": "libre",
+  "name": "ایو سن لوران لیبره",
+  "latin": "Libre",
+  "brand": "Yves Saint Laurent",
+  "gender": "w",
+  "family": "floral",
+  "type": "ادو پرفیوم",
+  "blurb": "اسطوخودوس کنار بهارنارنج و وانیل. گرم و مدرن، برای پاییز و شب.",
+  "top": "اسطوخودوس، نارنگی",
+  "heart": "بهارنارنج، یاس",
+  "base": "وانیل، سدر، مشک",
+  "image": "libre",
+  "sizes": [
+   {
+    "ml": 50,
+    "price": null,
+    "stock": null
+   },
+   {
+    "ml": 90,
+    "price": null,
+    "stock": null
+   }
+  ]
+ },
+ {
+  "slug": "tobacco",
+  "name": "تام فورد توباکو وانیل",
+  "latin": "Tobacco Vanille",
+  "brand": "Tom Ford",
+  "gender": "u",
+  "family": "warm",
+  "type": "ادو پرفیوم",
+  "blurb": "برگ تنباکو، وانیل و کاکائو. غلیظ و گرم؛ عطر زمستان و شب است.",
+  "top": "برگ تنباکو، ادویه",
+  "heart": "وانیل، کاکائو، تونکا",
+  "base": "میوهٔ خشک، چوب",
+  "image": "tobacco",
+  "sizes": [
+   {
+    "ml": 50,
+    "price": null,
+    "stock": null
+   },
+   {
+    "ml": 100,
+    "price": null,
+    "stock": null
+   }
+  ]
+ },
+ {
+  "slug": "opium",
+  "name": "بلک اوپیوم",
+  "latin": "Black Opium",
+  "brand": "Yves Saint Laurent",
+  "gender": "w",
+  "family": "warm",
+  "type": "ادو پرفیوم",
+  "blurb": "قهوه، وانیل و گل‌های سفید. شیرین و پرانرژی، بیشتر برای شب.",
+  "top": "گلابی، فلفل صورتی، بهارنارنج",
+  "heart": "قهوه، یاس، بادام تلخ",
+  "base": "وانیل، پچولی، سدر",
+  "image": "opium",
+  "sizes": [
+   {
+    "ml": 50,
+    "price": null,
+    "stock": null
+   },
+   {
+    "ml": 90,
+    "price": null,
+    "stock": null
+   }
+  ]
+ },
+ {
+  "slug": "terre",
+  "name": "تق د هرمس",
+  "latin": "Terre d’Hermès",
+  "brand": "Hermès",
+  "gender": "m",
+  "family": "fresh",
+  "type": "ادو تویلت",
+  "blurb": "پرتقال روی خاک و چوبِ خشک. جدی و باوقار، بدون شیرینی.",
+  "top": "پرتقال، گریپ‌فروت",
+  "heart": "فلفل، شمعدانی، سنگ چخماق",
+  "base": "وتیور، سدر، بنزوئین",
+  "image": "terre",
+  "sizes": [
+   {
+    "ml": 50,
+    "price": null,
+    "stock": null
+   },
+   {
+    "ml": 100,
+    "price": null,
+    "stock": null
+   }
+  ]
+ },
+ {
+  "slug": "oudwood",
+  "name": "تام فورد عود وود",
+  "latin": "Oud Wood",
+  "brand": "Tom Ford",
+  "gender": "u",
+  "family": "woody",
+  "type": "ادو پرفیوم",
+  "blurb": "عودِ نرم و ملایم با هل و صندل. سنگین نیست و هر روز می‌شود زدش.",
+  "top": "چوب رز، هل، فلفل",
+  "heart": "عود، صندل، وتیور",
+  "base": "تونکا، وانیل، عنبر",
+  "image": "oudwood",
+  "sizes": [
+   {
+    "ml": 50,
+    "price": null,
+    "stock": null
+   },
+   {
+    "ml": 100,
+    "price": null,
+    "stock": null
+   }
+  ]
+ },
+ {
+  "slug": "layton",
+  "name": "مارلی لیتون",
+  "latin": "Layton",
+  "brand": "Parfums de Marly",
+  "gender": "u",
+  "family": "warm",
+  "type": "ادو پرفیوم",
+  "blurb": "سیب و اسطوخودوس روی وانیل گرم. خوش‌بو برای همه، بیشتر در هوای خنک.",
+  "top": "سیب، اسطوخودوس، ترنج",
+  "heart": "شمعدانی، بنفشه، یاس",
+  "base": "وانیل، هل، صندل",
+  "image": "layton",
+  "sizes": [
+   {
+    "ml": 75,
+    "price": null,
+    "stock": null
+   },
+   {
+    "ml": 125,
+    "price": null,
+    "stock": null
+   }
+  ]
+ }
+]

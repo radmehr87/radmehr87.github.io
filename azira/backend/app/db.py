@@ -66,6 +66,8 @@ def init():
         for name, default in {"edition": "wood", "items": ""}.items():
             if name not in have:
                 con.execute(f"ALTER TABLE requests ADD COLUMN {name} TEXT NOT NULL DEFAULT '{default}'")
+        from . import shop
+        shop.init(con)
 
 
 def get_setting(con, key):

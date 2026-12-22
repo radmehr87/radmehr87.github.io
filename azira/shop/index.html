@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آذیرا | فروشگاه عطر</title>
+<meta name="description" content="خرید سادهٔ عطرهای Creed، Chanel، Dior، Tom Ford و برندهای دیگر برای خودتان، هدیه یا سازمان.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/kufi.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<meta property="og:title" content="آذیرا، فروشگاه عطر"><meta property="og:image" content="https://radmehr87.github.io/azira/shop/img/hero-s.jpg"><meta property="og:type" content="website"><meta property="og:locale" content="fa_IR">
+</head>
+<body>
+<a class="skip" href="#main">رفتن به محتوا</a>
+<header class="top"><div class="in"><a class="brand" href="./"><svg viewBox="0 0 34 40" aria-hidden="true" fill="currentColor"><path d="M1 6 14 0v40L1 34zM33 6 20 0v40l13-6z"/></svg><span>آذیرا</span></a>
+<form class="find" action="./" role="search"><label class="vh" for="q">جست‌وجوی عطر</label><input id="q" name="q" type="search" placeholder="نام عطر یا برند" autocomplete="off" enterkeyhint="search"><button aria-label="جست‌وجو"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.500 4.5"/></svg></button></form>
+<nav aria-label="اصلی"><a href="track.html">پیگیری سفارش</a><a class="bag" href="cart.html">سبد خرید <b data-count hidden>۰</b></a></nav></div></header>
+<main id="main">
+<section class="hero"><picture><source media="(max-width:760px)" srcset="img/hero-m.jpg"><img src="img/hero-s.jpg" srcset="img/hero-s.jpg 1536w, img/hero.jpg 2560w" sizes="100vw" alt="پنج بطری عطر روی سنگ روشن، کنار نور پنجره"></picture>
+<div class="in"><div class="say"><h1>عطرهای <br>محبوب دنیا</h1><p>انتخاب کنید، نشانی بدهید و تحویل بگیرید.</p><a class="btn" href="#products">دیدن عطرها</a></div></div></section>
+<section class="in" id="products" aria-label="عطرها">
+<div class="bar"><div class="chips" role="group" aria-label="برای چه کسی" data-f="g"><button type="button" data-v="">همه</button><button type="button" data-v="w">زنانه</button><button type="button" data-v="m">مردانه</button><button type="button" data-v="u">مشترک</button></div>
+<div class="chips" role="group" aria-label="چه بویی" data-f="f"><button type="button" data-v="floral">گلی</button><button type="button" data-v="warm">گرم و شیرین</button><button type="button" data-v="fresh">خنک و تازه</button><button type="button" data-v="woody">چوبی</button></div>
+<p class="found" id="found" role="status"></p></div>
+<ul class="grid" id="grid"></ul>
+<div class="none" id="none" hidden><p>عطری با این مشخصات نداریم.</p><button class="btn line" type="button" id="clear">نمایش همهٔ عطرها</button></div>
+</section>
+<section class="orgs" id="org"><div class="in"><div class="pic"><img src="img/box.jpg" alt="جعبهٔ مشکی لاکی هدیه" loading="lazy" width="1800" height="1005"></div><div class="tx"><h2>هدیه برای سازمان</h2><p>هر چند عطر که لازم دارید در همین سبد بگذارید. نام سازمان روی جعبه می‌آید و پیش از پرداخت، پیش‌فاکتور می‌گیرید.</p><button class="btn" type="button" id="orgGo">شروع خرید سازمانی</button></div></div></section>
+<section class="in how" aria-label="روش خرید"><div><h3>سفارش می‌دهید</h3><p>عطر و حجم را انتخاب می‌کنید و نشانی را می‌نویسید. ثبت‌نام لازم نیست.</p></div><div><h3>تماس می‌گیریم</h3><p>موجودی، مبلغ نهایی و هزینهٔ ارسال را با شما قطعی می‌کنیم. بعد پرداخت می‌کنید.</p></div><div><h3>می‌فرستیم</h3><p>با کد پیگیری می‌بینید سفارشتان به کجا رسیده است.</p></div></section>
+</main>
+<footer><div class="in"><div class="fcols"><div><b class="fb">آذیرا</b><p>فروشگاه عطر، برای خودتان و برای سازمان‌ها</p></div><ul id="contacts"><li><a href="./#products">عطرها</a></li><li><a href="track.html">پیگیری سفارش</a></li></ul></div>
+<p class="fine">آذیرا نمایندهٔ رسمی این برندها نیست و نام و نشان هر برند متعلق به صاحب آن است. تصویرها با هوش مصنوعی از روی شکل محصول ساخته شده‌اند و ممکن است در جزئیات فرق داشته باشند.</p>
+<p class="credit">ساخته شده توسط رادمهر</p></div></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="../assets/js/config.js"></script><script type="module" src="home.js"></script>
+</body></html>

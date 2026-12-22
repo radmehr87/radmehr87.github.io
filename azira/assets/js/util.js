@@ -2,7 +2,7 @@ export const $ = (s, root = document) => root.querySelector(s);
 export const fa = (n) => Number(n).toLocaleString('fa-IR');
 export const plain = (n) => Number(n).toLocaleString('fa-IR', { useGrouping: false });
 export const latin = (s) => String(s).replace(/[۰-۹]/g, (d) => d.charCodeAt(0) - 1776).replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 1632);
-export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+export const esc = (s) => String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 export const when = (sec) => new Intl.DateTimeFormat('fa-IR-u-ca-persian', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Tehran' }).format(new Date(sec * 1000));
 export const jalaliYear = () => Number(latin(new Intl.DateTimeFormat('fa-IR-u-ca-persian', { year: 'numeric', timeZone: 'Asia/Tehran' }).format(new Date())).replace(/\D/g, ''));
 

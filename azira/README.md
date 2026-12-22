@@ -1,7 +1,8 @@
 # آذیرا
 
-سایت هدیهٔ سازمانی با عطرهای چوبی. فرانت بدون مرحلهٔ build (HTML، CSS و JavaScript) و بک‌اند FastAPI با SQLite.
+فروشگاه عطر آذیرا و دو نسخهٔ آزمایشی قبلی. فرانت بدون مرحلهٔ build (HTML، CSS و JavaScript) و بک‌اند FastAPI با SQLite.
 
+- **فروشگاه: https://radmehr87.github.io/azira/shop/** (پوشهٔ `shop`، پنل: `shop/admin.html`)
 - نسخهٔ چوبی: https://radmehr87.github.io/azira/
 - تالار عطرهای خارجی: https://radmehr87.github.io/azira/atr/ (پوشهٔ `atr`)
 - پیگیری درخواست: `track.html`
@@ -42,7 +43,7 @@ docker exec -it azira python -m app.set_password
 | `AZIRA_ORIGINS` | دامنه‌هایی که از بیرون به API وصل می‌شوند، با ویرگول |
 | `AZIRA_OWNER_UID` | فقط پشت دروازه‌ای که `X-Sender-Uid` را خودش تأیید می‌کند؛ در غیر این صورت خالی بماند |
 
-قیمت، حداقل تعداد و اطلاعات تماس از پنل مدیریت عوض می‌شود.
+قیمت، موجودی، عکس محصول‌ها و اطلاعات تماس از پنل عوض می‌شود. عکس‌هایی که از پنل می‌فرستید کنار پایگاه داده در پوشهٔ `media` می‌مانند؛ از آن هم پشتیبان بگیرید.
 
 ## تست
 
@@ -50,4 +51,4 @@ docker exec -it azira python -m app.set_password
 cd azira/backend && pip install -r requirements-dev.txt && pytest
 ```
 
-فونت‌ها: Markazi Text، Vazirmatn، Noto Kufi Arabic و Marcellus، همه با مجوز SIL OFL. صحنه‌های تالار با هوش مصنوعی از روی شکل بطری‌های واقعی بازسازی شده‌اند؛ نام و نشان برندها متعلق به صاحبانشان است. عکس برش تنهٔ درخت (`log*.webp`) اثر Benhur Emmanuel از [Pexels](https://www.pexels.com/photo/top-view-of-a-cut-down-tree-11714202/) است (استفادهٔ تجاری آزاد؛ رنگ و پس‌زمینه‌اش تنظیم شده). بقیهٔ تصویرها با هوش مصنوعی ساخته شده‌اند.
+فونت‌ها: Markazi Text، Vazirmatn، Noto Kufi Arabic و Marcellus، همه با مجوز SIL OFL. عکس محصول‌های فروشگاه و صحنه‌های تالار با هوش مصنوعی از روی شکل بطری‌های واقعی بازسازی شده‌اند؛ نام و نشان برندها متعلق به صاحبانشان است. عکس برش تنهٔ درخت (`log*.webp`) اثر Benhur Emmanuel از [Pexels](https://www.pexels.com/photo/top-view-of-a-cut-down-tree-11714202/) است (استفادهٔ تجاری آزاد؛ رنگ و پس‌زمینه‌اش تنظیم شده). بقیهٔ تصویرها با هوش مصنوعی ساخته شده‌اند.

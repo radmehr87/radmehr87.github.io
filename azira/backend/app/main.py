@@ -12,7 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
-from . import config, db, security
+from . import config, db, security, shop
 from .catalog import EDITIONS, PACKS, SCENTS, STATUSES, TIMING
 from .schemas import Login, NewPassword, NewRequest, RequestPatch, Settings, TrackQuery
 
@@ -28,7 +28,7 @@ async def lifespan(_: FastAPI):
 
 app = FastAPI(title="Azira API", version="1.0.0", lifespan=lifespan, docs_url="/api/docs",
               redoc_url=None, openapi_url="/api/openapi.json")
-app.add_middleware(CORSMiddleware, allow_origins=config.ORIGINS, allow_methods=["GET", "POST", "PUT"],
+app.add_middleware(CORSMiddleware, allow_origins=config.ORIGINS, allow_methods=["GET", "POST", "PUT", "DELETE"],
                    allow_headers=["Content-Type", "X-Admin-Token", "Authorization"])
 
 
@@ -38,7 +38,8 @@ async def headers(request: Request, call_next):
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["Referrer-Policy"] = "same-origin"
     if request.url.path.startswith("/api/"):
-        response.headers["Cache-Control"] = "no-store"
+        media = request.url.path.startswith("/api/shop/media/") and response.status_code == 200
+        response.headers["Cache-Control"] = "public, max-age=31536000, immutable" if media else "no-store"
     return response
 
 
@@ -236,6 +237,10 @@ def write_settings(body: Settings):
     return catalog()
 
 
+app.include_router(shop.public)
+app.include_router(shop.admin)
+
+
 # ---------- site ----------
 # Only these files are served; the backend folder and the database are never reachable.
 def _page(name: str):
@@ -248,4 +253,6 @@ if (config.SITE_DIR / "index.html").exists():
         app.add_api_route(path, _page(name), include_in_schema=False)
     if (config.SITE_DIR / "atr").exists():
         app.mount("/atr", StaticFiles(directory=config.SITE_DIR / "atr"), name="atr")
+    if (config.SITE_DIR / "shop").exists():
+        app.mount("/shop", StaticFiles(directory=config.SITE_DIR / "shop", html=True), name="shop")
     app.mount("/assets", StaticFiles(directory=config.SITE_DIR / "assets"), name="assets")
