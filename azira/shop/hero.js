@@ -1,7 +1,7 @@
 /* Banner: the perfume under the pointer comes forward and tells about itself.
    Wide screens: hover or focus. Phones: one perfume is always in front; swipe or tap a neighbour. */
 import { $, esc } from '../assets/js/util.js';
-import { cost, find, inStock, page } from './core.js?v=7';
+import { cost, find, inStock, page } from './core.js?v=9';
 
 const hero = $('#hero'), tell = $('#tell'), word = $('#word'), wide = matchMedia('(min-width:901px)');
 const all = [...hero.querySelectorAll('.b')].map((el) => ({ el, slug: el.dataset.b, hit: hero.querySelector(`.hit[data-b=${el.dataset.b}]`), x: parseFloat(el.style.getPropertyValue('--x')) }));

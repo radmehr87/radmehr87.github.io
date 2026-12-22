@@ -1,7 +1,7 @@
 import { $, esc, fa, latin } from '../assets/js/util.js';
-import { banner } from './hero.js?v=7';
-import { banner as strip, banners, parts, shared, short } from './parts.js?v=7';
-import { GENDERS, cards, cat, children, family, from, inStock, products, shop, toast, trail } from './core.js?v=7';
+import { banner } from './hero.js?v=9';
+import { banner as strip, banners, parts, shared, short } from './parts.js?v=9';
+import { GENDERS, cards, cat, children, family, from, inStock, products, shop, toast, trail } from './core.js?v=9';
 
 /* Without a filter the page shows the panels of parts.js; with one, or with v=all, the list with its filters.
    The address keeps the state: v whole list, c category, b brand, t tag, s order, q search, n how many are shown. */
@@ -42,7 +42,7 @@ function lister() {
   const list = all.filter((p) => fits(p)); if (ORDER[state.s]) list.sort(ORDER[state.s]); const half = /^(wo)?men\b/.test(state.c), rank = (p) => (inStock(p) ? 0 : 2) + (half && !state.s && shared(p) ? 1 : 0), ready = [0, 1, 2, 3].reduce((a, r) => a.concat(list.filter((p) => rank(p) === r)), []);
   const shown = ready.slice(0, state.n), ads = banners().filter((b) => b[1] !== `./?c=${state.c}`); grid.innerHTML = '';
   for (let i = 0; i < shown.length; i += 12) { // 12 fills whole rows of 4, 3 and 2
-    if (i) grid.insertAdjacentHTML('beforeend', strip(ads[(i / 12 - 1) % ads.length]));
+    if (i % 24 === 12) grid.insertAdjacentHTML('beforeend', strip(ads[((i - 12) / 24) % ads.length])); // one banner in every 24
     const ul = document.createElement('ul'); ul.className = 'grid'; grid.append(ul); cards(ul, shown.slice(i, i + 12), half && ((p) => (shared(p) ? '<span class="both">مشترک</span>' : '')));
   } const left = ready.length - state.n;
   $('#more').hidden = left <= 0; $('#more').textContent = `نمایش ${fa(Math.min(STEP, left))} عطر دیگر`;

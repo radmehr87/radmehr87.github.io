@@ -1,5 +1,6 @@
 import { $, api, esc, fa, plain } from '../assets/js/util.js';
-import { GENDERS, GRADES, add, cards, family, find, first, inStock, open, photo, products, sizeKey, step, stepper, toman, trail } from './core.js?v=7';
+import { fly, play } from './motion.js?v=9';
+import { GENDERS, GRADES, add, cards, family, find, first, inStock, open, photo, products, sizeKey, step, stepper, toman, trail, viewed } from './core.js?v=9';
 
 const slug = new URLSearchParams(location.search).get('p'), box = $('#p'); let key = '', qty = 1, last = [], story = '';
 const SEASONS = ['بهار', 'تابستان', 'پاییز', 'زمستان'], pct = (n) => `${fa(n)}٪`;
@@ -53,8 +54,8 @@ function draw(list) {
     if (!['grade', 'ml'].includes(e.target.name)) return; const g = $('[name=grade]:checked', box), m = Number($('[name=ml]:checked', box).value), grade = g ? g.value : at().grade;
     const s = p.sizes.find((x) => x.grade === grade && x.ml === m) || p.sizes.find((x) => x.grade === grade && open(x)) || p.sizes.find((x) => x.grade === grade); key = sizeKey(s); const r = $(`[name=ml][value="${s.ml}"]`, box); r.checked = true; paint();
   };
-  $('#add').addEventListener('click', () => add(p, at(), read()));
-  const like = near(p, list); $('#like').hidden = !like.length; cards($('#near'), like); tell();
+  $('#add').addEventListener('click', () => { add(p, at(), read()); fly($('.tile img', box)); });
+  const like = near(p, list); $('#like').hidden = !like.length; cards($('#near'), like); tell(); play(box.querySelectorAll('.traits')); viewed(p.slug);
 }
 api(`/shop/products/${encodeURIComponent(slug)}/about`).then((d) => { story = d.about; tell(); }).catch(() => {});
 products(draw).then(() => { if (!last.length) draw([]); });

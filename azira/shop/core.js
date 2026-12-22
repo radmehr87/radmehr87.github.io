@@ -1,4 +1,5 @@
 import { $, api, esc, fa, latin, plain } from '../assets/js/util.js';
+import { fly, reveal } from './motion.js?v=9';
 
 export const GENDERS = { w: 'زنانه', m: 'مردانه', u: 'مشترک' };
 export const GRADES = { eco: 'اقتصادی', vip: 'ویژه' };
@@ -33,7 +34,7 @@ export async function products(show) {
     try { sessionStorage.setItem(KEY, JSON.stringify({ products: d.products, cats: d.cats, shipping: d.shipping })); } catch (e) { /* private mode */ }
     contacts(d.contact); put(d, true); return true;
   }).catch(() => false);
-  if (!kept) { try { const d = await (await fetch('products.json?v=7')).json(); if (!seen) put(d, false); } catch (e) { /* the live list may still come */ } }
+  if (!kept) { try { const d = await (await fetch('products.json?v=9')).json(); if (!seen) put(d, false); } catch (e) { /* the live list may still come */ } }
   return live;
 }
 function contacts(c) {
@@ -58,15 +59,21 @@ export function badge() { const n = cart().reduce((a, i) => a + i.qty, 0), b = $
 let timer;
 export function toast(html, go) { const t = $('#toast'); t.innerHTML = `<span>${html}</span>${go ? '<a href="cart.html">رفتن به سبد</a>' : ''}`; t.classList.add('on'); clearTimeout(timer); timer = setTimeout(() => t.classList.remove('on'), 4500); }
 
+/* perfumes opened in this browser, newest first */
+const SEEN = 'azira-shop-seen';
+export function viewed(slug) { let l = []; try { l = JSON.parse(localStorage.getItem(SEEN)) || []; if (slug) { l = [slug, ...l.filter((s) => s !== slug)].slice(0, 8); localStorage.setItem(SEEN, JSON.stringify(l)); } } catch (e) { /* private mode */ } return l; }
+/* with a mouse, the scent of the perfume opens over its photo */
+const scent = (p) => { const r = [['شروع', p.top], ['میانه', p.heart], ['پایان', p.base]].filter((x) => x[1]); return r.length ? `<span class="nt" aria-hidden="true">${r.map(([a, b]) => `<span><b>${a}</b>${esc(b.split('،').slice(0, 2).join('،'))}</span>`).join('')}</span>` : ''; };
 export function card(p, note) {
   const can = inStock(p), many = p.sizes.length > 1, price = cost(p);
-  return `<li class="card" data-slug="${esc(p.slug)}"><div class="tile"><img src="${esc(photo(p, true))}" alt="" loading="lazy" width="480" height="600">${note || ''}</div><h3><a href="${page(p)}">${esc(p.name)}</a></h3><span class="lat">${esc(p.brand)}</span><p class="pr">${price ? `<b>${price}</b>` : ''}</p>${!can ? '<button class="btn line" type="button" disabled>ناموجود</button>' : many ? `<a class="btn line" href="${page(p)}" tabindex="-1" aria-hidden="true">انتخاب حجم</a>` : `<button class="btn line" type="button" aria-label="افزودن ${esc(p.name)} به سبد">افزودن به سبد</button>`}</li>`;
+  return `<li class="card" data-slug="${esc(p.slug)}"><div class="tile"><img src="${esc(photo(p, true))}" alt="" loading="lazy" width="480" height="600">${scent(p)}${note || ''}</div><h3><a href="${page(p)}">${esc(p.name)}</a></h3><span class="lat">${esc(p.brand)}</span><p class="pr">${price ? `<b>${price}</b>` : ''}</p>${!can ? '<button class="btn line" type="button" disabled>ناموجود</button>' : many ? `<a class="btn line" href="${page(p)}" tabindex="-1" aria-hidden="true">انتخاب حجم</a>` : `<button class="btn line" type="button" aria-label="افزودن ${esc(p.name)} به سبد">افزودن به سبد</button>`}</li>`;
 }
 /* the card inside a dark panel: the whole card opens the perfume */
-export const mini = (p) => `<li class="card"><div class="tile"><img src="${esc(photo(p, true))}" alt="" loading="lazy" width="480" height="600"></div><h3><a href="${page(p)}">${esc(p.name)}</a></h3><span class="lat">${esc(p.brand)}</span><p class="pr">${inStock(p) ? `<b>${cost(p)}</b>` : 'ناموجود'}</p></li>`;
+export const mini = (p) => `<li class="card"><div class="tile"><img src="${esc(photo(p, true))}" alt="" loading="lazy" width="480" height="600">${scent(p)}</div><h3><a href="${page(p)}">${esc(p.name)}</a></h3><span class="lat">${esc(p.brand)}</span><p class="pr">${inStock(p) ? `<b>${cost(p)}</b>` : 'ناموجود'}</p></li>`;
 export function cards(ul, list, note) {
   ul.innerHTML = list.map((p) => card(p, note && note(p))).join('');
-  ul.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const p = find(list, b.closest('li').dataset.slug); add(p, first(p), 1); };
+  ul.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const p = find(list, b.closest('li').dataset.slug); add(p, first(p), 1); fly($('.tile img', b.closest('li'))); };
+  reveal(ul.children);
 }
 /* quantity stepper: 1 to 100000, Persian or Latin digits */
 export const stepper = (n, label) => `<div class="step"><button type="button" data-d="1" aria-label="یکی بیشتر">+</button><input inputmode="numeric" maxlength="6" value="${plain(n)}" aria-label="${esc(label)}"><button type="button" data-d="-1" aria-label="یکی کمتر">−</button></div>`;
