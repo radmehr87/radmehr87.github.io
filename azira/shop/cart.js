@@ -1,5 +1,5 @@
 import { $, api, copy, esc, fa, latin, plain } from '../assets/js/util.js';
-import { NET, cart, find, open, page, photo, products, save, shop, sizeKey, sizeName, step, stepper, toman } from './core.js?v=19';
+import { NET, cart, find, open, page, photo, products, save, shop, sizeKey, sizeName, step, stepper, toman } from './core.js?v=20';
 
 const f = $('#f'), lines = $('#lines'); let list = [], sent = false;
 const sizeOf = (i) => { const p = find(list, i.slug); return p && p.sizes.find((s) => sizeKey(s) === sizeKey(i)); };
