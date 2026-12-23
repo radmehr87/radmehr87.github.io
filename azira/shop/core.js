@@ -1,5 +1,5 @@
 import { $, api, esc, fa, latin, plain } from '../assets/js/util.js';
-import { fly, reveal } from './motion.js?v=22';
+import { fly, reveal } from './motion.js?v=24';
 
 export const GENDERS = { w: 'زنانه', m: 'مردانه', u: 'مشترک' };
 export const GRADES = { eco: 'اقتصادی', vip: 'ویژه' };
@@ -29,20 +29,26 @@ export async function products(show) {
   let seen = '';
   const put = (d, live) => { const s = JSON.stringify([d.products, d.cats]); shop.shipping = d.shipping || shop.shipping; if (s !== seen) { seen = s; shop.cats = d.cats; show(d.products, live); } };
   let kept = null; try { kept = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) { /* private mode */ }
-  if (kept) put(kept, false);
+  if (kept) { contacts(kept.contact); put(kept, false); }
   const live = api('/shop/products').then((d) => {
-    try { sessionStorage.setItem(KEY, JSON.stringify({ products: d.products, cats: d.cats, shipping: d.shipping })); } catch (e) { /* private mode */ }
+    try { sessionStorage.setItem(KEY, JSON.stringify({ products: d.products, cats: d.cats, shipping: d.shipping, contact: d.contact })); } catch (e) { /* private mode */ }
     contacts(d.contact); put(d, true); return true;
   }).catch(() => false);
-  if (!kept) { try { const d = await (await fetch('products.json?v=22')).json(); if (!seen) put(d, false); } catch (e) { /* the live list may still come */ } }
+  if (!kept) { try { const d = await (await fetch('products.json?v=24')).json(); if (!seen) put(d, false); } catch (e) { /* the live list may still come */ } }
   return live;
 }
+/* Contact lines of the footer, as written in the admin panel: an icon, what it is, and the value. Nothing written, nothing shown. */
+const ICON = (d) => `<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const CALL = ICON('<path d="M6.500 3.500h3l1.500 4.200-2 1.500a12 12 0 0 0 5.800 5.800l1.500-2 4.200 1.500v3a2 2 0 0 1-2.200 2A16.500 16.500 0 0 1 4.500 5.700a2 2 0 0 1 2-2.200z"/>'), MAIL = ICON('<rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="m4.500 7.500 7.500 5.500 7.500-5.500"/>'), PLACE = ICON('<path d="M12 21s6.800-5.800 6.800-11.200a6.800 6.800 0 0 0-13.600 0C5.200 15.200 12 21 12 21z"/><circle cx="12" cy="9.800" r="2.400"/>');
+/* one or more numbers, separated by a comma, a slash or a new line */
+export const numbers = (s) => latin(s || '').split(/[،,\/\n]+/).map((x) => x.replace(/[^\d+]/g, '').replace(/^(\+98|0098)/, '0')).filter(Boolean);
+const spaced = (n) => (/^09\d{9}$/.test(n) ? n.replace(/^(\d{4})(\d{3})(\d{4})$/, '$1 $2 $3') : /^0\d{10}$/.test(n) ? n.replace(/^(\d{3})(\d{4})(\d{4})$/, '$1 $2 $3') : n).replace(/\d/g, (d) => plain(d));
 function contacts(c) {
-  const li = [];
-  if (c.phone) li.push(`<li><a href="tel:${esc(latin(c.phone).replace(/[^\d+]/g, ''))}">${esc(c.phone)}</a></li>`);
-  if (c.email) li.push(`<li><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></li>`);
-  if (c.address) li.push(`<li><span>${esc(c.address)}</span></li>`);
-  const u = $('#contacts'); if (u && !u.dataset.done) { u.dataset.done = 1; u.insertAdjacentHTML('beforeend', li.join('')); }
+  const u = $('#contacts'); if (!u || !c) return; const li = [], row = (icon, name, value) => li.push(`<li>${icon}<div><small>${name}</small>${value}</div></li>`);
+  const tel = numbers(c.phone); if (tel.length) row(CALL, 'تلفن', tel.map((n) => `<a href="tel:${esc(n)}" dir="ltr">${spaced(n)}</a>`).join(''));
+  if (c.email) row(MAIL, 'ایمیل', `<a href="mailto:${esc(c.email)}" dir="ltr">${esc(c.email)}</a>`);
+  if (c.address) row(PLACE, 'نشانی', `<span>${esc(c.address)}</span>`);
+  u.innerHTML = li.length ? `<b>تماس با ما</b><ul>${li.join('')}</ul>` : ''; u.hidden = !li.length;
 }
 
 /* Cart: [{slug, ml, grade, qty}] in this browser */
