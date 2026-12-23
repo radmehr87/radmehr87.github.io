@@ -1,7 +1,8 @@
 /* The brand rail of the first page: every house has a banner with its name right under it, and the two move as one piece. */
 import { $, esc, fa } from '../assets/js/util.js';
-import { cost, from, inStock, page, photo, toman } from './core.js?v=20';
-import { FEEL, SEASON_FA, call, cut, ratio } from './season.js?v=20';
+import { arrows } from './motion.js?v=21';
+import { cost, from, inStock, page, photo, toman } from './core.js?v=21';
+import { FEEL, SEASON_FA, call, cut, ratio } from './season.js?v=21';
 
 const FA = {
   "Parfums de Marly": "پارفومز د مارلی", "Xerjoff": "زرجوف", "Tom Ford": "تام فورد", "Giorgio Armani": "جورجیو آرمانی", "Lattafa": "لطافه", "Louis Vuitton": "لویی ویتون", "Yves Saint Laurent": "ایو سن لورن", "Versace": "ورساچه", "Jean Paul Gaultier": "ژان پل گوتیه", "Lancôme": "لانکوم", "Burberry": "باربری", "Chanel": "شنل", "Kilian Paris": "بای کیلیان", "Amouage": "آمواج", "Carolina Herrera": "کارولینا هررا", "Creed": "کرید", "Nasomatto": "ناسوماتو", "Victoria's Secret": "ویکتوریا سکرت", "Narciso Rodriguez": "نارسیسو رودریگز", "Hermès": "هرمس", "Tiziana Terenzi": "تیزیانا ترنزی", "Bvlgari": "بولگاری", "Dior": "دیور", "Alfred Dunhill": "دانهیل", "Paco Rabanne": "پاکو رابان", "Gucci": "گوچی", "Ariana Grande": "آریانا گرانده", "Kayali": "کایالی", "Memo Paris": "ممو پاریس", "Lalique": "لالیک", "Azzaro": "آزارو", "Ex Nihilo": "اکس نیهیلو", "Shiseido": "شیسیدو", "Tommy Hilfiger": "تامی هیلفیگر", "Penhaligon's": "پنهالیگونز", "Playboy": "پلی‌بوی", "Captain Black": "کاپیتان بلک", "Aurora Scents": "آرورا سنتس", "Escentric Molecules": "اسنتریک مولکولز", "Armaf": "آرماف", "Marc-Antoine Barrois": "مارک آنتوان باروا", "Cartier": "کارتیه", "Le Labo": "لی لابو", "Jacques Bogart": "ژاک بوگارت", "Nikos": "نیکوس", "Jesus Del Pozo": "خسوس دل پوزو", "Lacoste": "لاگوست", "Evaflor": "اوافلور", "Sospiro": "سوسپیرو", "Calvin Klein": "کالوین کلاین", "Orto Parisi": "اورتو پاریسی", "Davidoff": "دیویدف", "Hugo Boss": "هوگو باس"};
@@ -67,19 +68,16 @@ function pull(el, on, move, end) {
   el.addEventListener('mousedown', (e) => { if (e.button === 0) down(e.clientX, e.clientY); }); addEventListener('mousemove', (e) => go(e.clientX, e.clientY, e)); addEventListener('mouseup', up);
   el.addEventListener('dragstart', (e) => e.preventDefault()); el.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
 }
-/* the arrows at both sides show while the rail is used and fade away after it */
-let fade; function hint() { if (!box.classList.contains('hint')) box.classList.add('hint'); clearTimeout(fade); fade = setTimeout(() => box.classList.remove('hint'), 2600); }
+const hint = arrows(box);
 const to = (i) => { goal = off - place(i); vel = 0; };
 const move = (n) => { if (calm) { rail.scrollLeft -= n * rail.clientWidth * 0.8; return; } const base = goal === null ? off : goal; goal = Math.round(base / step + n) * step; vel = 0; };
 if (!calm) {
-  box.classList.add('moving');
   pull(rail, () => { held = true; goal = null; }, (dx) => { off += dx; }, (v) => { held = false; vel = 0; goal = Math.round((off + v * 0.45) / step) * step; });
-  if (matchMedia('(hover:hover)').matches) { view.addEventListener('mouseenter', () => { over = true; }); view.addEventListener('mouseleave', () => { over = false; }); view.addEventListener('mousemove', hint, { passive: true }); }
-  ['touchstart', 'touchend', 'touchcancel'].forEach((k) => view.addEventListener(k, hint, { passive: true }));
+  if (matchMedia('(hover:hover)').matches) { view.addEventListener('mouseenter', () => { over = true; }); view.addEventListener('mouseleave', () => { over = false; }); }
   /* a banner of which only an edge is in view comes to the middle first */
   rail.addEventListener('click', (e) => { const el = e.target.closest('.ru'); if (!el || !e.detail) return; const r = el.getBoundingClientRect(); if (Math.min(r.right, W) - Math.max(r.left, 0) < r.width / 2) { e.preventDefault(); to(bs.indexOf(el)); } });
   rail.addEventListener('focusin', (e) => { const i = bs.indexOf(e.target); if (i >= 0 && e.target.matches(':focus-visible')) { over = true; to(i); } rail.scrollLeft = 0; }); rail.addEventListener('focusout', () => { over = false; });
-  if ('IntersectionObserver' in window) new IntersectionObserver((l) => { const now = l[l.length - 1].isIntersecting; if (now && !seen) hint(); seen = now; wake(); }, { rootMargin: '60px 0px' }).observe(box); else seen = true;
+  if ('IntersectionObserver' in window) new IntersectionObserver((l) => { seen = l[l.length - 1].isIntersecting; wake(); }, { rootMargin: '60px 0px' }).observe(box); else seen = true;
   addEventListener('resize', () => { const k = step ? off / step : 0; measure(); off = k * step; if (bs.length) paint(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
 }

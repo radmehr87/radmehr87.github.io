@@ -1,9 +1,9 @@
 /* The first page in parts: one dark panel for every main category ("ردیف اصلی" in the admin), each with its own tabs. */
 import { $, esc, fa } from '../assets/js/util.js';
-import { cards, cat, children, family, find, inStock, mini, page, photo, shop, viewed } from './core.js?v=20';
-import { home, play, reveal } from './motion.js?v=20';
-import { brands } from './brands.js?v=20';
-import { NOW as SEASON, ORDER as YEAR, SEASON_FA, seasons } from './season.js?v=20';
+import { cards, cat, children, family, find, inStock, mini, page, photo, shop, viewed } from './core.js?v=21';
+import { arrows, home, play, reveal } from './motion.js?v=21';
+import { brands } from './brands.js?v=21';
+import { NOW as SEASON, ORDER as YEAR, SEASON_FA, seasons } from './season.js?v=21';
 
 const box = $('#parts'), jump = $('#jump'), MAX = 12;
 let tab = {}; try { tab = JSON.parse(sessionStorage.getItem('azira-shop-tabs')) || {}; } catch (e) { /* private mode */ }
@@ -35,7 +35,8 @@ function fill(sec, all) {
   row.innerHTML = pick(all, root, on).slice(0, MAX).map(mini).join(''); [...row.children].forEach((li, i) => li.style.setProperty('--i', Math.min(i, 4))); row.scrollLeft = 0; ends(sec);
   const a = $('.all', sec); a.href = `./?c=${encodeURIComponent(on)}`; a.setAttribute('aria-label', `دیدن همهٔ ${cat(on).name}`);
 }
-function ends(sec) { const r = $('.row-x', sec), x = Math.abs(r.scrollLeft), max = r.scrollWidth - r.clientWidth; $('.prev', sec).disabled = x < 4; $('.next', sec).disabled = x > max - 4; }
+/* the arrows stand beside the middle of the photos; a row that fits needs none */
+function ends(sec) { const r = $('.row-x', sec), pic = $('.tile', r), all = r.scrollWidth - r.clientWidth < 5; if (pic) r.parentElement.style.setProperty('--ty', `${Math.round(pic.offsetHeight / 2)}px`); sec.querySelectorAll('.rs').forEach((b) => { b.hidden = all; }); }
 const ARROW = (d) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="${d}"/></svg>`;
 
 /* a family is worth showing from 70 of 100 in the scent profile, as in the finder; beside it, the seasons those perfumes suit best */
@@ -57,17 +58,19 @@ export function parts(all) {
     const at = n < 2 ? n : n - 2; // place in its own stack
     return `<span class="anch" id="part-${esc(c.slug)}" style="--at:${at}"></span><section class="part${at % 2 ? ' alt' : ''}" style="--at:${at}" data-part="${esc(c.slug)}" aria-labelledby="h-${esc(c.slug)}"><div class="ph"><h2 id="h-${esc(c.slug)}">${esc(c.name)}</h2>
       ${kids.length ? `<div class="tabs" role="group" aria-label="بوی ${esc(c.name)}"><button type="button" data-t="${esc(c.slug)}">همه</button>${kids.map((k, i) => `<button type="button" data-t="${esc(k.slug)}">${esc(names[i])}</button>`).join('')}</div>` : ''}
-      <div class="go"><button type="button" class="prev" aria-label="قبلی">${ARROW('m9 5 7 7-7 7')}</button><button type="button" class="next" aria-label="بعدی">${ARROW('m15 5-7 7 7 7')}</button><a class="all">دیدن همه</a></div></div><ul class="row-x"></ul></section>`;
+      <a class="all">دیدن همه</a></div><div class="rx"><button type="button" class="rs rp0" aria-label="عطرهای قبلی">${ARROW('m9 5 7 7-7 7')}</button><ul class="row-x"></ul><button type="button" class="rs rn" aria-label="عطرهای بعدی">${ARROW('m15 5-7 7 7 7')}</button></div></section>`;
   });
   box.innerHTML = html.slice(0, 2).join(''); $('#parts2').innerHTML = html.slice(2).join('');
   $('#spy').innerHTML = `<i aria-hidden="true"></i>${list.map(([c], n) => `${n === 2 ? '<a href="#scents">با بو</a>' : ''}<a href="#part-${esc(c.slug)}">${esc(c.name.replace(/^عطر(های)? /, ''))}</a>`).join('')}`;
   document.querySelectorAll('.part').forEach((sec) => {
-    const row = $('.row-x', sec); let t; fill(sec, all);
+    const row = $('.row-x', sec), show = arrows(sec); let t, aim = null; fill(sec, all);
     sec.addEventListener('click', (e) => {
       const b = e.target.closest('button'); if (!b) return;
-      if (b.dataset.t) { tab[sec.dataset.part] = b.dataset.t; try { sessionStorage.setItem('azira-shop-tabs', JSON.stringify(tab)); } catch (x) { /* private mode */ } fill(sec, all); } else row.scrollLeft += (b.classList.contains('next') ? -1 : 1) * row.clientWidth; // right to left
+      if (b.dataset.t) { tab[sec.dataset.part] = b.dataset.t; try { sessionStorage.setItem('azira-shop-tabs', JSON.stringify(tab)); } catch (x) { /* private mode */ } fill(sec, all); } else { // one screen of cards; after the last ones it starts again
+        const max = row.scrollWidth - row.clientWidth, x = aim === null ? Math.abs(row.scrollLeft) : aim; aim = b.classList.contains('rn') ? (x > max - 5 ? 0 : Math.min(max, x + row.clientWidth)) : x < 5 ? max : Math.max(0, x - row.clientWidth); row.scrollLeft = -aim; // right to left
+      } show();
     });
-    row.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => ends(sec), 80); }, { passive: true });
+    row.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => { aim = null; }, 140); }, { passive: true });
   });
   seasons(all); scents(all); brands(all); recent(all); reveal(jump.children); play(document.querySelectorAll('.part')); home();
 }

@@ -13,6 +13,15 @@ export function reveal(els) { if (io) [...els].forEach((el) => { if (el.getBound
 const once = !calm && 'IntersectionObserver' in window ? new IntersectionObserver((l) => l.forEach((e) => { if (e.isIntersecting) { e.target.classList.remove('hold'); once.unobserve(e.target); } }), { threshold: 0.18 }) : null;
 export function play(els) { if (once) [...els].forEach((el) => { if (el.getBoundingClientRect().top > innerHeight * 0.9) { el.classList.add('hold'); once.observe(el); } }); }
 
+/* arrows at both sides of a row (.rs): they show while the row is used and fade away after it */
+export function arrows(el) {
+  let t; const show = () => { if (!el.classList.contains('hint')) el.classList.add('hint'); clearTimeout(t); t = setTimeout(() => el.classList.remove('hint'), 2600); };
+  if (calm) return () => {}; el.classList.add('moving');
+  ['mousemove', 'touchstart', 'touchend', 'touchcancel'].forEach((k) => el.addEventListener(k, show, { passive: true }));
+  if ('IntersectionObserver' in window) { let was = false; new IntersectionObserver((l) => { const now = l[l.length - 1].isIntersecting; if (now && !was) show(); was = now; }, { threshold: 0.35 }).observe(el); }
+  return show;
+}
+
 /* 2. The bottle flies to the cart */
 export function fly(img) {
   const bag = $('.bag'); if (calm || !img || !bag || !img.animate) return;
