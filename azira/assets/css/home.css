@@ -109,7 +109,7 @@ details p{padding-bottom:22px;max-width:44em}
 footer{padding:clamp(80px,8vw,110px) var(--gut) 0}
 .foot{display:flex;flex-wrap:wrap;gap:24px 60px;align-items:flex-end;justify-content:space-between;padding-bottom:40px;border-bottom:1px solid var(--walnut-line)}
 .foot .brand{font-size:clamp(4rem,9vw,7.4rem)}
-.foot .brand svg{width:.67em;height:1em}
+.foot .brand svg{width:.92em;height:.92em}
 .foot ul{display:flex;flex-wrap:wrap;gap:4px 28px}
 .fine{font-size:.86rem;padding-top:20px;max-width:60em}
 

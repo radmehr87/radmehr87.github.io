@@ -60,7 +60,7 @@ input::placeholder,textarea::placeholder{color:#806b52;opacity:1}
 .notice{border-right:4px solid var(--bad);background:#f4dfcf;color:#4b1c11;padding:14px 18px;line-height:1.9}
 
 .brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;font:700 2.1rem/1 var(--display)}
-.brand svg{width:26px;height:38px}
+.brand svg{width:36px;height:36px}
 /* Dovetail: the next board locks into the one above it. */
 .joint{position:relative}
 .joint::before{content:"";position:absolute;z-index:3;inset:-31px 0 auto;height:32px;background:inherit;pointer-events:none;

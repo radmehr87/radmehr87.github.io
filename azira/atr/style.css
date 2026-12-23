@@ -27,7 +27,7 @@ h2{font-size:clamp(1.8rem,3.3vw,3rem)}
 .stage canvas,#still{position:absolute;inset:0;width:100%;height:100%}#still{object-fit:cover;object-position:22% 50%}
 .ui{position:relative;height:100vh;height:100svh}
 .top{position:absolute;inset:0 0 auto;z-index:3;display:flex;align-items:center;gap:20px;padding:16px var(--gut)}
-.brand{display:inline-flex;align-items:center;gap:12px;font:500 1.35rem/1.6 var(--head);text-decoration:none}.brand svg{width:22px;height:33px}
+.brand{display:inline-flex;align-items:center;gap:12px;font:500 1.35rem/1.6 var(--head);text-decoration:none}.brand svg{width:22px;height:26px}
 .top nav{display:flex;gap:clamp(16px,2.4vw,34px);margin-inline-start:auto;align-items:center;font-size:.95rem}
 .top nav a,.top nav button{min-height:44px;display:inline-flex;align-items:center;gap:9px;text-decoration:none}.top nav a:hover,.top nav button:hover{text-decoration:underline}
 .cart b{min-width:30px;height:28px;padding:0 7px;display:grid;place-items:center;background:var(--fg);color:#090a0c;font-weight:600;line-height:1}
