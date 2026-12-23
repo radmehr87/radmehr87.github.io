@@ -1,5 +1,5 @@
 import { $, api, esc, fa, latin, plain, when } from '../assets/js/util.js';
-import { GENDERS, GRADES, inStock, photo, sizeKey, sizeName, toman } from './core.js?v=14';
+import { GENDERS, GRADES, inStock, photo, sizeKey, sizeName, toman } from './core.js?v=18';
 
 const app = $('#app'), tabs = $('#tabs'), KEY = 'azira-admin'; let token = sessionStorage.getItem(KEY) || '', dirty = false;
 const st = { status: '', q: '', page: 1, id: null, names: {} };

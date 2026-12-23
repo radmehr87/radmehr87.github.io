@@ -6,7 +6,7 @@ const lim = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), ease = (v) => { co
 
 /* 1. Things below the fold rise when they come into view */
 const io = !calm && 'IntersectionObserver' in window ? new IntersectionObserver((list) => {
-  let n = 0; list.forEach((e) => { if (!e.isIntersecting) return; io.unobserve(e.target); e.target.style.transitionDelay = `${Math.min(n, 5) * 80}ms`; n += 1; e.target.classList.add('in'); setTimeout(() => { e.target.classList.remove('wait', 'in'); e.target.style.transitionDelay = ''; }, 1500); });
+  let n = 0; list.forEach((e) => { if (!e.isIntersecting) return; io.unobserve(e.target); e.target.style.transitionDelay = `${Math.min(n, 5) * 80}ms`; n += 1; e.target.classList.add('rose'); setTimeout(() => { e.target.classList.remove('wait', 'rose'); e.target.style.transitionDelay = ''; }, 1500); });
 }, { rootMargin: '0px 0px -8% 0px' }) : null;
 export function reveal(els) { if (io) [...els].forEach((el) => { if (el.getBoundingClientRect().top > innerHeight * 0.96) { el.classList.add('wait'); io.observe(el); } }); }
 /* a panel or a chart that plays once when it is reached */
@@ -32,8 +32,8 @@ document.addEventListener('click', (e) => {
 });
 
 /* 4. The first page */
-const hero = $('#hero'), over = $('#over'), top = $('.top'), story = $('#story-home'), spy = $('#spy'), jump = $('#jump'), brands = $('#brands');
-let hd = 77, H = innerHeight, W = root.clientWidth, cur = -1, last = scrollY, on = false, seen = false;
+const hero = $('#hero'), over = $('#over'), top = $('.top'), story = $('#story-home'), spy = $('#spy'), jump = $('#jump');
+let hd = 77, tp = 77, H = innerHeight, W = root.clientWidth, cur = -1, last = scrollY, on = false, seen = false;
 
 const LAST = 3; // four seasons, 0 to 3
 let chs = [];
@@ -41,16 +41,16 @@ function read() {
   chs = story ? [...story.querySelectorAll('.ch')].map((el, k) => ({ el, k, bg: $('.sg', el), word: $('.sw', el), tx: $('.tx', el), bts: [...el.querySelectorAll('.bt')].map((b) => [b, Number(b.dataset.r), $('picture', b)]), ing: [...el.querySelectorAll('[data-g]')].map((g) => [g, g.dataset.g.split(',').map(Number)]), tab: $(`[data-go="${k}"]`, story) })) : [];
 }
 function size() {
-  H = innerHeight; W = root.clientWidth; hd = top ? top.offsetHeight : 0; root.style.setProperty('--hd', `${hd}px`);
+  H = innerHeight; W = root.clientWidth; hd = top ? top.offsetHeight : 0; tp = W <= 760 ? hd - 57 : hd; root.style.setProperty('--hd', `${hd}px`); root.style.setProperty('--tp', `${tp}px`); // on phones the search row folds away while scrolling down
   if (!hero || root.classList.contains('list')) return;
-  const wide = W > 900; root.classList.toggle('pin', !calm && wide && hero.offsetHeight + hd <= H + 4);
-  const p = $('.part'); root.classList.toggle('deck', !calm && wide && Boolean(p) && p.offsetHeight + hd + 90 <= H);
+  root.classList.toggle('pin', !calm && hero.offsetHeight + hd <= H + 4);
+  const p = $('.part'); root.classList.toggle('deck', !calm && Boolean(p) && p.offsetHeight + tp + (W <= 760 ? 80 : 90) <= H);
   if (story) story.classList.toggle('live', !calm && H >= 480);
 }
 /* t: 0 to 3 through the year. Each season rests for a while, then makes room for the next. */
 function scene(t, rise) {
   if (!story.classList.contains('live')) return;
-  const h = $('.stage', story).clientHeight, wide = W > 900, pad = wide ? hd : 0, free = h - pad, u = Math.min(W / (wide ? 150 : 86), free / (wide ? 100 : 178)), cx = W * (wide ? 0.345 : 0.5), cy = wide ? pad + free * 0.47 : h * 0.362, low = wide ? '' : `${Math.round(cy + 29 * u + 78)}px`;
+  const h = $('.stage', story).clientHeight, wide = W > 900, pad = wide ? hd : tp, free = h - pad, text = h >= 700 ? 272 : h > 620 ? 240 : 184, u = wide ? Math.min(W / 150, free / 100) : Math.min(W / 86, (free - 186 - text) / 60), cx = W * (wide ? 0.345 : 0.5), cy = wide ? pad + free * 0.47 : pad + 112 + 31 * u + Math.max(0, free - 186 - text - 60 * u) * 0.35, gap = wide ? 27 * u : Math.max(27 * u, W * 0.3), low = wide ? '' : `${Math.round(cy + 29 * u + 78)}px`;
   const f = Math.floor(lim(t, 0, LAST)), p = f + ease((lim(t, 0, LAST) - f - 0.33) / 0.34);
   chs.forEach(({ el, k, bg, word, tx, bts, ing, tab }) => {
     const l = p - k, r = t - k, a = 1 - lim((Math.abs(l) - 0.2) / 0.46), hide = a < 0.02; el.style.visibility = hide ? 'hidden' : 'visible'; el.style.pointerEvents = a > 0.6 ? 'auto' : 'none';
@@ -58,10 +58,10 @@ function scene(t, rise) {
     bg.style.opacity = lim(1 - Math.abs(l)).toFixed(3); if (hide) return;
     word.style.opacity = (a * 0.13).toFixed(3); word.style.fontSize = `${(wide ? 33 : 27) * u}px`; word.style.transform = `translate(${cx + r * 14 * u}px,${cy - (wide ? 6 : 14) * u}px) translate(-50%,-50%)`;
     bts.forEach(([b, ra, im], i) => {
-      const mid = i === 1, H1 = mid ? 60 : 51, w = Math.min(H1 * ra, mid ? 27 : 25), late = l * (1 + (mid ? 0 : 0.25)), x = (i - 1) * 27 * (1 + Math.abs(l) * 0.35), y = (-late * 58 + rise * (mid ? 16 : 26)) * u;
-      im.lastElementChild.style.height = `${w / ra * u}px`; b.style.width = `${26 * u}px`; b.style.opacity = a.toFixed(3); b.style.transform = `translate(${cx + x * u}px,${cy + 29 * u + y}px) translate(-50%,-100%) rotate(${(l * (i - 1 || 0.4) * 9).toFixed(2)}deg)`;
+      const mid = i === 1, H1 = mid ? 60 : 51, w = Math.min(H1 * ra, mid ? 27 : 25), late = l * (1 + (mid ? 0 : 0.25)), x = (i - 1) * gap / u * (1 + Math.abs(l) * 0.35), y = (-late * 58 + rise * (mid ? 16 : 26)) * u;
+      im.lastElementChild.style.height = `${w / ra * u}px`; b.style.width = `${gap - u}px`; b.style.opacity = a.toFixed(3); b.style.transform = `translate(${cx + x * u}px,${cy + 29 * u + y}px) translate(-50%,-100%) rotate(${(l * (i - 1 || 0.4) * 9).toFixed(2)}deg)`;
     });
-    ing.forEach(([g, [x, y, s, turn, d]]) => { const far = 1 + Math.abs(l) * 0.5; g.style.opacity = a.toFixed(3); g.style.width = `${s * u}px`; g.style.transform = `translate(${cx + x * far * u}px,${cy + (y * (wide ? 1 : 0.95) - l * 70 * d - r * 7 * d + rise * 30 * d) * u}px) translate(-50%,-50%) rotate(${(turn + r * 24 * d).toFixed(1)}deg)`; });
+    ing.forEach(([g, [x, y, s, turn, d]]) => { const far = 1 + Math.abs(l) * 0.5; g.style.opacity = a.toFixed(3); g.style.width = `${s * u}px`; g.style.transform = `translate(${cx + x * far * u}px,${cy + (y * (wide ? 1 : y < 0 ? 0.68 : 0.95) - l * 70 * d - r * 7 * d + rise * 30 * d) * u}px) translate(-50%,-50%) rotate(${(turn + r * 24 * d).toFixed(1)}deg)`; });
     if (tx.style.top !== low) tx.style.top = low; tx.style.opacity = lim(1 - Math.abs(l) * 2.4).toFixed(3); tx.style.transform = `translateY(${(-l * 90).toFixed(1)}px)`;
   });
 }
@@ -71,7 +71,7 @@ if (story) story.addEventListener('click', (e) => {
 });
 function frame() {
   on = false; const y = scrollY, dy = y - last; last = y; let more = false;
-  if (top && Math.abs(dy) > 3 && W <= 760) root.classList.toggle('down', dy > 0 && y > 260);
+  if (top && Math.abs(dy) > 3 && W <= 760) root.classList.toggle('down', dy > 0 && y > (hero && !root.classList.contains('list') ? hero.offsetHeight - 40 : 160));
   if (hero && !root.classList.contains('list')) {
     if (root.classList.contains('pin')) hero.style.setProperty('--k', lim(y / hero.offsetHeight).toFixed(3));
     if (root.classList.contains('deck')) document.querySelectorAll('.stack').forEach((s) => { const p = [...s.querySelectorAll('.part')]; p.forEach((el, i) => { const n = p[i + 1], a = n ? lim(1 - (n.getBoundingClientRect().top - parseFloat(getComputedStyle(n).top)) / el.offsetHeight) : 0; el.style.setProperty('--c', a.toFixed(3)); }); });
@@ -79,7 +79,6 @@ function frame() {
       const r = story.getBoundingClientRect(), len = r.height - H, t = lim(-r.top / len) * (LAST + 0.6) - 0.3, rise = lim(r.top / H); near = r.top < H && r.bottom > 0;
       if (near) { if (cur < -0.99 || !seen) cur = t; cur += (t - cur) * 0.16; if (Math.abs(t - cur) > 0.002) more = true; else cur = t; scene(cur, rise); } seen = near;
     }
-    if (brands && !calm) { const r = $('.bst', brands).getBoundingClientRect(); if (r.top < H && r.bottom > 0) brands.style.setProperty('--s', lim(1 - (r.top + r.height / 2) / H, -0.5, 1).toFixed(3)); }
     watch();
   }
   if (more) go();
@@ -90,7 +89,7 @@ function go() { if (!on) { on = true; requestAnimationFrame(frame); } }
 /* the thin bar with the categories: shown between the tiles and the end of the panels, not over the story */
 function watch() {
   if (!spy || !spy.children.length) return; const j = jump.getBoundingClientRect().bottom, e = $('#parts2').getBoundingClientRect().bottom, r = story.getBoundingClientRect(), narrow = W <= 760;
-  const show = j < hd && e > hd + 160 && !(r.top < H * 0.45 && r.bottom > H * 0.6) && (!narrow || root.classList.contains('down')); spy.classList.toggle('on', show); if (!show) return;
+  const show = j < tp + 50 && e > hd + 160 && !(r.top < H * 0.45 && r.bottom > H * 0.6) && (!narrow || root.classList.contains('down')); spy.classList.toggle('on', show); if (!show) return;
   let at = ''; spy.querySelectorAll('a').forEach((a) => { const el = document.getElementById(a.hash.slice(1)); if (el && el.getBoundingClientRect().top < hd + H * 0.35) at = a.hash; });
   spy.querySelectorAll('a').forEach((a) => { const me = a.hash === at; if (me !== a.hasAttribute('aria-current')) { if (me) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); } });
   const a = $('[aria-current]', spy), i = $('i', spy); if (a && i) { i.style.width = `${a.offsetWidth}px`; i.style.transform = `translateX(${a.offsetLeft}px)`; }
@@ -99,5 +98,12 @@ function watch() {
 export function home() { read(); size(); cur = -1; go(); }
 addEventListener('scroll', go, { passive: true }); addEventListener('resize', () => { size(); cur = -1; go(); }); addEventListener('load', home); home();
 if (!calm) { reveal(document.querySelectorAll('.orgs .tx>*,.how>div,.fam a,.sec-h')); }
+/* scent tiles on narrow screens: one is always open; touching or sliding over another opens it, touching the open one goes in */
+const fam = [...document.querySelectorAll('.fam a')], small = () => W <= 900, openTile = (a) => { if (a && !a.classList.contains('open')) fam.forEach((x) => x.classList.toggle('open', x === a)); };
+if (fam.length) {
+  const box = fam[0].parentElement; openTile(fam[1]);
+  box.addEventListener('click', (e) => { const a = e.target.closest('a'); if (a && small() && !a.classList.contains('open')) { e.preventDefault(); openTile(a); } });
+  box.addEventListener('touchmove', (e) => { const el = document.elementFromPoint(e.touches[0].clientX, e.touches[0].clientY); openTile(el && el.closest('.fam a')); }, { passive: true });
+}
 /* footer: the name rises once, and a light follows the mouse over them */
 const mark = $('.fmark'); if (mark) { play([mark]); if (!calm) mark.addEventListener('pointermove', (e) => { const r = mark.getBoundingClientRect(); mark.style.setProperty('--x', `${e.clientX - r.left}px`); mark.style.setProperty('--y', `${e.clientY - r.top}px`); }); }
