@@ -1,11 +1,11 @@
 import { $, esc, fa, latin } from '../assets/js/util.js';
-import { cards, inStock, products } from './core.js?v=25';
+import { cards, inStock, products } from './core.js?v=26';
 
 const FEEL = { sweet: 'شیرین', warm_spicy: 'گرم و ادویه‌ای', woody: 'چوبی', fresh: 'خنک و مرکباتی', floral: 'گلی', fruity: 'میوه‌ای', bitter: 'تلخ و چرمی', aquatic: 'دریایی', powdery: 'پودری', aromatic: 'سبز و معطر' };
 const f = $('#ff'), grid = $('#grid'), SEASON = ['بهار', 'تابستان', 'پاییز', 'زمستان']; let all = [], names = {}, n = 12;
 const vals = (k) => [...f.querySelectorAll(`[name=${k}]:checked`)].map((i) => i.value);
 $('#feel').innerHTML = Object.entries(FEEL).map(([k, v]) => `<label><input type="checkbox" name="f" value="${k}"><span>${v}</span></label>`).join('');
-fetch('notes.json?v=25').then((r) => r.json()).then((g) => {
+fetch('notes.json?v=26').then((r) => r.json()).then((g) => {
   g.forEach(([, l]) => l.forEach(([k, v]) => { names[k] = v; }));
   $('#notes').innerHTML = g.map(([t, l]) => `<details><summary>${esc(t)} <b></b></summary><div class="pick">${l.map(([k, v]) => `<label><input type="checkbox" name="n" value="${esc(k)}"><span>${esc(v)}</span></label>`).join('')}</div></details>`).join('');
 }).catch(() => { $('#nbox').hidden = true; });
