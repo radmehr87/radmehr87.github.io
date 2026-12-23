@@ -1,6 +1,6 @@
 import { $, api, esc, fa, plain } from '../assets/js/util.js';
-import { fly, play } from './motion.js?v=18';
-import { GENDERS, GRADES, add, cards, family, find, first, inStock, open, photo, products, sizeKey, step, stepper, toman, trail, viewed } from './core.js?v=18';
+import { fly, play } from './motion.js?v=19';
+import { GENDERS, GRADES, add, cards, family, find, first, inStock, open, photo, products, sizeKey, step, stepper, toman, trail, viewed } from './core.js?v=19';
 
 const slug = new URLSearchParams(location.search).get('p'), box = $('#p'); let key = '', qty = 1, last = [], story = '';
 const SEASONS = ['بهار', 'تابستان', 'پاییز', 'زمستان'], pct = (n) => `${fa(n)}٪`;

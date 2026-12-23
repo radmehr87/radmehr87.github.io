@@ -1,7 +1,7 @@
 /* The brand window of the first page: choose a house, its bottles come forward. */
 import { $, esc, fa } from '../assets/js/util.js';
-import { cost, from, inStock, page, photo, toman } from './core.js?v=18';
-import { FEEL, SEASON_FA, call, cut, ratio } from './season.js?v=18';
+import { cost, from, inStock, page, photo, toman } from './core.js?v=19';
+import { FEEL, SEASON_FA, call, cut, ratio } from './season.js?v=19';
 
 const FA = {
   "Parfums de Marly": "پارفومز د مارلی", "Xerjoff": "زرجوف", "Tom Ford": "تام فورد", "Giorgio Armani": "جورجیو آرمانی", "Lattafa": "لطافه", "Louis Vuitton": "لویی ویتون", "Yves Saint Laurent": "ایو سن لورن", "Versace": "ورساچه", "Jean Paul Gaultier": "ژان پل گوتیه", "Lancôme": "لانکوم", "Burberry": "باربری", "Chanel": "شنل", "Kilian Paris": "بای کیلیان", "Amouage": "آمواج", "Carolina Herrera": "کارولینا هررا", "Creed": "کرید", "Nasomatto": "ناسوماتو", "Victoria's Secret": "ویکتوریا سکرت", "Narciso Rodriguez": "نارسیسو رودریگز", "Hermès": "هرمس", "Tiziana Terenzi": "تیزیانا ترنزی", "Bvlgari": "بولگاری", "Dior": "دیور", "Alfred Dunhill": "دانهیل", "Paco Rabanne": "پاکو رابان", "Gucci": "گوچی", "Ariana Grande": "آریانا گرانده", "Kayali": "کایالی", "Memo Paris": "ممو پاریس", "Lalique": "لالیک", "Azzaro": "آزارو", "Ex Nihilo": "اکس نیهیلو", "Shiseido": "شیسیدو", "Tommy Hilfiger": "تامی هیلفیگر", "Penhaligon's": "پنهالیگونز", "Playboy": "پلی‌بوی", "Captain Black": "کاپیتان بلک", "Aurora Scents": "آرورا سنتس", "Escentric Molecules": "اسنتریک مولکولز", "Armaf": "آرماف", "Marc-Antoine Barrois": "مارک آنتوان باروا", "Cartier": "کارتیه", "Le Labo": "لی لابو", "Jacques Bogart": "ژاک بوگارت", "Nikos": "نیکوس", "Jesus Del Pozo": "خسوس دل پوزو", "Lacoste": "لاگوست", "Evaflor": "اوافلور", "Sospiro": "سوسپیرو", "Calvin Klein": "کالوین کلاین", "Orto Parisi": "اورتو پاریسی", "Davidoff": "دیویدف", "Hugo Boss": "هوگو باس"};
