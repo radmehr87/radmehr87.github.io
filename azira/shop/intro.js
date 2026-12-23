@@ -31,7 +31,7 @@ function run() {
     }
     for (let i = 0; i < (W > 900 ? 150 : 90); i += 1) { const a = (Math.random() + Math.random() - 1) * 0.5 - 0.14, v = (0.25 + Math.random() * 0.75) * Math.max(420, W * 0.5); drops.push({ a, v, b: Math.random() * 420, s: 1.2 + Math.random() ** 3 * 5, l: 700 + Math.random() * 900 }); }
     t0 = performance.now() + 70; box.nx = nx; box.ny = ny;
-    setTimeout(() => { root.classList.remove('intro'); root.classList.add('opening'); dispatchEvent(new Event('azira-open')); }, 330);
+    setTimeout(() => { if (over || !root.classList.contains('intro')) return; root.classList.remove('intro'); root.classList.add('opening'); dispatchEvent(new Event('azira-open')); }, 330);
     setTimeout(fly, 620); setTimeout(end, 2300); requestAnimationFrame(draw);
   }
   function draw(now) {
