@@ -119,8 +119,13 @@ html.list .hero,html.list .home,html:not(.list) #products{display:none}#products
 .orgs .pic{order:0}.orgs img{width:100%;height:clamp(300px,31vw,440px);object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
 .orgs h2{font-size:2.2rem;font-size:clamp(1.7rem,2.8vw,2.6rem)}.orgs p{color:#dccbb6;max-width:30em;margin:10px 0 24px}
 .orgs .btn{background:#f3e6d2;border-color:#f3e6d2;color:var(--ink)}.orgs .btn:hover{background:#e6d8c3}.orgs :focus-visible{outline-color:#fff}
-.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:28px clamp(24px,5vw,80px);padding-top:80px;padding-bottom:88px}
-.how h3{font-size:1.2rem;font-weight:700;margin-bottom:4px}.how p{color:var(--soft)}
+.how{padding-top:62px;padding-bottom:22px}
+.how-box{--rule:#bfa88f;--mark:#694630;background:#f0e7da;border:1px solid #cfbba2;border-radius:28px;padding:34px 40px 38px}
+.how-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;margin-bottom:26px}.how-head h2{font-size:1.8rem;font-size:clamp(1.42rem,2.5vw,2rem);line-height:1.5}.how-head a{font-size:.92rem;color:var(--mark);text-underline-offset:5px;padding:10px 0}.how-head a span{display:inline-block;margin-right:4px}
+.how-steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:0}.how-steps li{position:relative;padding-left:26px;min-width:0}.how-steps li:last-child{padding-left:0}.how-steps li:not(:last-child)::before{content:"";position:absolute;top:19px;right:38px;left:0;border-top:1px solid var(--rule)}
+.how-num{position:relative;display:block;width:38px;height:38px;border:1px solid var(--rule);border-radius:50%;color:var(--mark);font-size:.88rem;font-weight:700;line-height:36px;text-align:center;margin-bottom:12px}.how h3{font-size:1.11rem;line-height:1.65;margin:0 0 5px}.how p{color:var(--soft);font-size:.96rem;line-height:1.85;margin:0;max-width:30ch}
+@media(max-width:760px){.how-box{padding:21px 18px 24px;border-radius:23px}.how-head{margin-bottom:17px}.how-head a{padding:8px 0}.how-steps{grid-template-columns:minmax(0,1fr)}.how-steps li{display:flex;align-items:flex-start;padding:0 0 18px}.how-steps li:last-child{padding-bottom:0}.how-steps li:not(:last-child)::before{top:38px;bottom:0;right:18px;left:auto;border-top:0;border-right:1px solid var(--rule)}.how-num{flex:0 0 38px;margin:0 0 0 13px;z-index:1;background:#f0e7da}.how h3{font-size:1rem}.how p{max-width:none;font-size:.91rem}}
+
 
 .prod{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);grid-gap:32px clamp(28px,5vw,84px);padding-top:28px;align-items:start}
 .prod .tile{padding-bottom:100%}.prod .tile img{object-fit:cover}
@@ -193,7 +198,7 @@ form .big{margin-top:20px}.after{margin-top:12px;color:var(--soft)}
   .bar{padding:22px 0 14px}.chips{margin-left:0;margin-bottom:0}.chips button{padding:0 12px;margin-left:6px;font-size:.94rem}.found{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:30px 14px}.card h3{font-size:1rem;margin-top:10px}.lat{font-size:.88rem}.card .btn{font-size:.95rem;padding:9px 4px}
   .orgs{margin-top:64px}.orgs .in{grid-template-columns:minmax(0,1fr);padding:0 0 44px;grid-gap:0}.orgs .tx{padding:26px 20px 0}.orgs img{height:240px}
-  .how,.prod,.cart{grid-template-columns:minmax(0,1fr)}.how{padding-top:52px;padding-bottom:56px}.prod{padding-top:16px;grid-gap:20px}.prod .tile{padding-bottom:92%}
+  .prod,.cart{grid-template-columns:minmax(0,1fr)}.how{padding-top:34px;padding-bottom:8px}.prod{padding-top:16px;grid-gap:20px}.prod .tile{padding-bottom:92%}
   .buy{position:fixed;z-index:15;right:0;left:0;bottom:0;margin:0;padding:10px 16px;padding-bottom:calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
   .has-buy .toast{bottom:92px}.has-buy footer{padding-bottom:110px}.lines li{grid-template-columns:84px minmax(0,1fr);grid-gap:0 14px}.notes dt{flex-basis:104px}
 }

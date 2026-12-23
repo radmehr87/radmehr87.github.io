@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#e6dbcb">
 <link rel="icon" href="logo.svg?v=22" type="image/svg+xml">
 <link rel="preload" href="fonts/kufi.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="style.css?v=23">
 <meta property="og:title" content="آذیرا، فروشگاه عطر"><meta property="og:image" content="https://radmehr87.github.io/azira/shop/img/og.jpg"><meta property="og:type" content="website"><meta property="og:locale" content="fa_IR">
 <script>(function(){var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0],m=0;if(!(n?n.type==="reload":performance.navigation&&performance.navigation.type===1))return;try{history.scrollRestoration="manual"}catch(e){}if(location.hash)history.replaceState(null,"",location.pathname+location.search);["wheel","touchstart","keydown","mousedown"].forEach(function(k){addEventListener(k,function(){m=1},{passive:true})});function up(){if(!m&&scrollY)scrollTo(0,0)}addEventListener("scroll",up);addEventListener("load",function(){up();setTimeout(function(){m=1;removeEventListener("scroll",up)},2500)});addEventListener("pagehide",function(){try{history.scrollRestoration="auto"}catch(e){}})})()</script>
 </head>
@@ -51,7 +51,16 @@
 <div class="none" id="none" hidden><p>عطری با این مشخصات نداریم.</p><button class="btn line" type="button" id="clear">نمایش همهٔ عطرها</button></div>
 </section>
 <section class="orgs" id="org"><div class="in"><div class="pic"><img src="img/box.jpg?v=7" alt="جعبهٔ هدیهٔ قهوه‌ای با آستر ساتن کرم" loading="lazy" width="1800" height="1005"></div><div class="tx"><h2>هدیه برای سازمان</h2><p>هر چند عطر که لازم دارید در همین سبد بگذارید. نام سازمان روی جعبه می‌آید و پیش از پرداخت، پیش‌فاکتور می‌گیرید.</p><button class="btn" type="button" id="orgGo">شروع خرید سازمانی</button></div></div></section>
-<section class="in how" aria-label="روش خرید"><div><h3>سفارش می‌دهید</h3><p>عطر، نوع و حجم را انتخاب می‌کنید و نشانی را می‌نویسید. ثبت‌نام لازم نیست.</p></div><div><h3>تماس می‌گیریم</h3><p>موجودی، مبلغ نهایی و هزینهٔ ارسال را با شما قطعی می‌کنیم. بعد پرداخت می‌کنید.</p></div><div><h3>می‌فرستیم</h3><p>با کد پیگیری می‌بینید سفارشتان به کجا رسیده است.</p></div></section>
+<section class="in how" aria-labelledby="how-title">
+  <div class="how-box">
+    <header class="how-head"><h2 id="how-title">از انتخاب تا تحویل</h2><a href="track.html">پیگیری سفارش <span aria-hidden="true">←</span></a></header>
+    <ol class="how-steps" role="list">
+      <li><span class="how-num" aria-hidden="true">۰۱</span><div><h3>عطرتان را انتخاب کنید</h3><p>نوع و حجم عطر را انتخاب کنید و نشانی را در سبد بنویسید. ثبت‌نام لازم نیست.</p></div></li>
+      <li><span class="how-num" aria-hidden="true">۰۲</span><div><h3>با شما تماس می‌گیریم</h3><p>موجودی، مبلغ نهایی و هزینهٔ ارسال را با شما هماهنگ می‌کنیم. بعد پرداخت می‌کنید.</p></div></li>
+      <li><span class="how-num" aria-hidden="true">۰۳</span><div><h3>سفارش را می‌فرستیم</h3><p>با کد پیگیری می‌توانید وضعیت سفارشتان را ببینید.</p></div></li>
+    </ol>
+  </div>
+</section>
 </main>
 <footer class="ft"><div class="in">
 <div class="fgrid"><div class="fme"><a class="brand" href="./"><svg viewBox="0 0 34 40" aria-hidden="true" fill="currentColor"><path d="M1 6 14 0v40L1 34zM33 6 20 0v40l13-6z"/></svg><span>آذیرا</span></a><p>فروشگاه عطر، برای خودتان و برای سازمان‌ها. از ۱۰ میل شروع کنید و عطرتان را پیدا کنید.</p>
