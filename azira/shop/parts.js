@@ -1,9 +1,10 @@
 /* The first page in parts: one dark panel for every main category ("ردیف اصلی" in the admin), each with its own tabs. */
 import { $, esc, fa } from '../assets/js/util.js';
-import { cards, cat, children, family, find, inStock, mini, page, photo, shop, viewed } from './core.js?v=21';
-import { arrows, home, play, reveal } from './motion.js?v=21';
-import { brands } from './brands.js?v=21';
-import { NOW as SEASON, ORDER as YEAR, SEASON_FA, seasons } from './season.js?v=21';
+import { cards, cat, children, family, find, inStock, mini, page, photo, shop, viewed } from './core.js?v=22';
+import { arrows, go, home, reveal } from './motion.js?v=22';
+import { brands } from './brands.js?v=22';
+import { NOW as SEASON, ORDER as YEAR, SEASON_FA, cut, seasons } from './season.js?v=22';
+import PLACE from './place.js?v=22';
 
 const box = $('#parts'), jump = $('#jump'), MAX = 12;
 let tab = {}; try { tab = JSON.parse(sessionStorage.getItem('azira-shop-tabs')) || {}; } catch (e) { /* private mode */ }
@@ -28,11 +29,13 @@ export const banners = () => BANNERS.filter((b) => b[0] !== 'winter' || (/winter
 export const banner = ([k, href, h, t, go]) => `<a class="bnr" href="${href}"><img src="img/bn-${k}.jpg?v=7" alt="" loading="lazy" width="1900" height="806"><span><b>${h}</b><small>${t}</small><i>${go}</i></span></a>`;
 const roots = () => shop.cats.filter((c) => c.menu && !children(c.slug).some((x) => x.menu));
 
+/* the moving light lies between the photo and its bottle, so it passes behind the glass */
+const lit = (p) => { const b = PLACE[p.slug], c = b && p.image === `p/${p.slug}` && cut(p, 'loading="lazy"'); return c ? `<i class="am"></i><span class="ct" style="left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%">${c}</span>` : ''; };
 function fill(sec, all) {
   const root = sec.dataset.part, on = tab[root], row = $('.row-x', sec);
   sec.querySelectorAll('[data-t]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.t === on));
   const bar = $('.tabs', sec), me = $('[aria-pressed=true]', sec); if (bar && me) { const b = bar.getBoundingClientRect(), m = me.getBoundingClientRect(); if (m.left < b.left || m.right > b.right) bar.scrollLeft += m.left - b.left - (b.width - m.width) / 2; }
-  row.innerHTML = pick(all, root, on).slice(0, MAX).map(mini).join(''); [...row.children].forEach((li, i) => li.style.setProperty('--i', Math.min(i, 4))); row.scrollLeft = 0; ends(sec);
+  row.innerHTML = pick(all, root, on).slice(0, MAX).map((p) => mini(p, lit(p))).join(''); [...row.children].forEach((li, i) => li.style.setProperty('--i', Math.min(i, 4))); row.scrollLeft = 0; ends(sec); go();
   const a = $('.all', sec); a.href = `./?c=${encodeURIComponent(on)}`; a.setAttribute('aria-label', `دیدن همهٔ ${cat(on).name}`);
 }
 /* the arrows stand beside the middle of the photos; a row that fits needs none */
@@ -55,8 +58,7 @@ export function parts(all) {
   const html = list.map(([c], n) => {
     const kids = children(c.slug).filter((k) => pick(all, c.slug, k.slug).length), names = short(kids);
     if (!tab[c.slug] || !cat(tab[c.slug])) tab[c.slug] = kids.some((k) => k.slug === SEASON) ? SEASON : c.slug;
-    const at = n < 2 ? n : n - 2; // place in its own stack
-    return `<span class="anch" id="part-${esc(c.slug)}" style="--at:${at}"></span><section class="part${at % 2 ? ' alt' : ''}" style="--at:${at}" data-part="${esc(c.slug)}" aria-labelledby="h-${esc(c.slug)}"><div class="ph"><h2 id="h-${esc(c.slug)}">${esc(c.name)}</h2>
+    return `<span class="anch" id="part-${esc(c.slug)}"></span><section class="part${n % 2 ? ' alt' : ''}" data-part="${esc(c.slug)}" aria-labelledby="h-${esc(c.slug)}"><span class="gl" aria-hidden="true"><i></i></span><div class="ph"><h2 id="h-${esc(c.slug)}">${esc(c.name)}</h2>
       ${kids.length ? `<div class="tabs" role="group" aria-label="بوی ${esc(c.name)}"><button type="button" data-t="${esc(c.slug)}">همه</button>${kids.map((k, i) => `<button type="button" data-t="${esc(k.slug)}">${esc(names[i])}</button>`).join('')}</div>` : ''}
       <a class="all">دیدن همه</a></div><div class="rx"><button type="button" class="rs rp0" aria-label="عطرهای قبلی">${ARROW('m9 5 7 7-7 7')}</button><ul class="row-x"></ul><button type="button" class="rs rn" aria-label="عطرهای بعدی">${ARROW('m15 5-7 7 7 7')}</button></div></section>`;
   });
@@ -66,12 +68,12 @@ export function parts(all) {
     const row = $('.row-x', sec), show = arrows(sec); let t, aim = null; fill(sec, all);
     sec.addEventListener('click', (e) => {
       const b = e.target.closest('button'); if (!b) return;
-      if (b.dataset.t) { tab[sec.dataset.part] = b.dataset.t; try { sessionStorage.setItem('azira-shop-tabs', JSON.stringify(tab)); } catch (x) { /* private mode */ } fill(sec, all); } else { // one screen of cards; after the last ones it starts again
+      if (b.dataset.t) { tab[sec.dataset.part] = b.dataset.t; try { sessionStorage.setItem('azira-shop-tabs', JSON.stringify(tab)); } catch (x) { /* private mode */ } sec.classList.add('swap'); fill(sec, all); } else { // one screen of cards; after the last ones it starts again
         const max = row.scrollWidth - row.clientWidth, x = aim === null ? Math.abs(row.scrollLeft) : aim; aim = b.classList.contains('rn') ? (x > max - 5 ? 0 : Math.min(max, x + row.clientWidth)) : x < 5 ? max : Math.max(0, x - row.clientWidth); row.scrollLeft = -aim; // right to left
       } show();
     });
-    row.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => { aim = null; }, 140); }, { passive: true });
+    row.addEventListener('scroll', () => { go(); clearTimeout(t); t = setTimeout(() => { aim = null; }, 140); }, { passive: true });
   });
-  seasons(all); scents(all); brands(all); recent(all); reveal(jump.children); play(document.querySelectorAll('.part')); home();
+  seasons(all); scents(all); brands(all); recent(all); reveal(jump.children); home();
 }
 addEventListener('resize', () => document.querySelectorAll('.part').forEach(ends));

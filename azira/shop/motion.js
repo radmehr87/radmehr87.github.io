@@ -53,7 +53,6 @@ function size() {
   H = innerHeight; W = root.clientWidth; hd = top ? top.offsetHeight : 0; tp = W <= 760 ? hd - 57 : hd; root.style.setProperty('--hd', `${hd}px`); root.style.setProperty('--tp', `${tp}px`); // on phones the search row folds away while scrolling down
   if (!hero || root.classList.contains('list')) return;
   root.classList.toggle('pin', !calm && hero.offsetHeight + hd <= H + 4);
-  const p = $('.part'); root.classList.toggle('deck', !calm && Boolean(p) && p.offsetHeight + tp + (W <= 760 ? 80 : 90) <= H);
   if (story) story.classList.toggle('live', !calm && H >= 480);
 }
 /* t: 0 to 3 through the year. Each season rests for a while, then makes room for the next. */
@@ -80,10 +79,10 @@ if (story) story.addEventListener('click', (e) => {
 });
 function frame() {
   on = false; const y = scrollY, dy = y - last; last = y; let more = false;
-  if (top && Math.abs(dy) > 3 && W <= 760) root.classList.toggle('down', dy > 0 && y > (hero && !root.classList.contains('list') ? hero.offsetHeight - 40 : 160));
+  if (top && Math.abs(dy) > 3 && W <= 760 && performance.now() > lock) root.classList.toggle('down', dy > 0 && y > (hero && !root.classList.contains('list') ? hero.offsetHeight - 40 : 160));
   if (hero && !root.classList.contains('list')) {
     if (root.classList.contains('pin')) hero.style.setProperty('--k', lim(y / hero.offsetHeight).toFixed(3));
-    if (root.classList.contains('deck')) document.querySelectorAll('.stack').forEach((s) => { const p = [...s.querySelectorAll('.part')]; p.forEach((el, i) => { const n = p[i + 1], a = n ? lim(1 - (n.getBoundingClientRect().top - parseFloat(getComputedStyle(n).top)) / el.offsetHeight) : 0; el.style.setProperty('--c', a.toFixed(3)); }); });
+    if (light()) more = true;
     if (story && !story.hidden) {
       const r = story.getBoundingClientRect(), len = r.height - H, t = lim(-r.top / len) * (LAST + 0.6) - 0.3, rise = lim(r.top / H); near = r.top < H && r.bottom > 0;
       if (near) { if (cur < -0.99 || !seen) cur = t; cur += (t - cur) * 0.16; if (Math.abs(t - cur) > 0.002) more = true; else cur = t; scene(cur, rise); } seen = near;
@@ -92,17 +91,35 @@ function frame() {
   }
   if (more) go();
 }
-let near = false;
-function go() { if (!on) { on = true; requestAnimationFrame(frame); } }
+let near = false, lock = 0;
+export function go() { if (!on) { on = true; requestAnimationFrame(frame); } }
 
-/* the thin bar with the categories: shown between the tiles and the end of the panels, not over the story */
+/* A warm light passes behind the bottles, right to left, as a panel travels up the screen. The cards themselves stay still.
+   The beam has one place in the window; every photo shows the part of it that falls on that photo. */
+const beam = new Map();
+function light() {
+  if (calm) return false; let more = false; const jobs = [], lamps = []; // panels, photos
+  document.querySelectorAll('.part').forEach((el) => {
+    const r = el.getBoundingClientRect(); if (r.top > H || r.bottom < 0) { beam.set(el, r.top > H ? 0 : 1); return; }
+    const to = lim(((H - r.top) / (H + r.height) - 0.16) / 0.62); let s = beam.has(el) ? beam.get(el) : 0; s += (to - s) * 0.075; if (Math.abs(to - s) > 0.0015) more = true; else s = to; beam.set(el, s);
+    const w = Math.max(230, r.width * 0.36), x = r.left + r.width * (1.12 - 1.24 * s);
+    jobs.push([$('.gl i', el), x - r.left - w, w * 2]); el.querySelectorAll('.am').forEach((a) => { const b = a.parentElement.getBoundingClientRect(); if (b.right > r.left && b.left < r.right) lamps.push([a, x - b.left - w / 2, w]); });
+  });
+  jobs.forEach(([a, x, w]) => { if (a.w !== w) { a.style.width = `${w}px`; a.w = w; } a.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`; });
+  lamps.forEach(([a, x, w]) => { if (a.w !== w) { a.style.backgroundSize = `${w}px 100%`; a.w = w; } a.style.backgroundPosition = `${x.toFixed(1)}px 0`; }); // painted, not a layer: layers inside a sideways scroller are misplaced by some phones
+  return more;
+}
+
+/* the bar with the categories: it stays on top from the first panel to the last one, except over the seasons, and a line under the names moves with the page */
 function watch() {
-  if (!spy || !spy.children.length) return; const j = jump.getBoundingClientRect().bottom, e = $('#parts2').getBoundingClientRect().bottom, r = story.getBoundingClientRect(), narrow = W <= 760;
-  const show = j < tp + 50 && e > hd + 160 && !(r.top < H * 0.45 && r.bottom > H * 0.6) && (!narrow || root.classList.contains('down')); spy.classList.toggle('on', show); if (!show) return;
+  if (!spy || !spy.children.length) return; const j = jump.getBoundingClientRect().bottom, e = $('#parts2').getBoundingClientRect().bottom, r = story.getBoundingClientRect();
+  const show = j < tp + 72 && e > hd + 160 && !(r.top < H * 0.45 && r.bottom > H * 0.6); spy.classList.toggle('on', show); if (!show) return;
   let at = ''; spy.querySelectorAll('a').forEach((a) => { const el = document.getElementById(a.hash.slice(1)); if (el && el.getBoundingClientRect().top < hd + H * 0.35) at = a.hash; });
   spy.querySelectorAll('a').forEach((a) => { const me = a.hash === at; if (me !== a.hasAttribute('aria-current')) { if (me) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); } });
-  const a = $('[aria-current]', spy), i = $('i', spy); if (a && i) { i.style.width = `${a.offsetWidth}px`; i.style.transform = `translateX(${a.offsetLeft}px)`; }
+  const a = $('[aria-current]', spy), i = $('i', spy); if (a && i) { const d = parseFloat(getComputedStyle(a).paddingLeft); i.style.width = `${a.offsetWidth - d * 2}px`; i.style.transform = `translateX(${a.offsetLeft + d}px)`; }
 }
+/* on phones the search row stays folded during a jump, so a panel always lands right under the bar */
+if (spy) spy.addEventListener('click', (e) => { if (W <= 760 && e.target.closest('a')) { lock = performance.now() + 1600; root.classList.add('down'); } });
 /* call after the panels are drawn */
 export function home() { read(); size(); cur = -1; go(); }
 addEventListener('scroll', go, { passive: true }); addEventListener('resize', () => { size(); cur = -1; go(); }); addEventListener('load', home); home();
