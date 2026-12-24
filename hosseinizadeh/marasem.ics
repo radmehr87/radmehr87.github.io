@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//hosseinizadeh//marasem//FA
+BEGIN:VEVENT
+UID:marasem-14051004@radmehr87.github.io
+DTSTAMP:20261224T200000Z
+DTSTART:20261225T063000Z
+SUMMARY:مراسم مرحوم حاج محرمعلی حسینی‌زاده
+LOCATION:بهشت سکینه کرج
+DESCRIPTION:ساعت ۱۰ صبح\, بهشت سکینه کرج. صرف ناهار: تالار برلیان
+GEO:35.8886737;50.8854301
+END:VEVENT
+END:VCALENDAR
