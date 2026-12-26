@@ -1,5 +1,5 @@
 import { $, api, esc, fa, latin, plain } from '../assets/js/util.js';
-import { fly, reveal } from './motion.js?v=30';
+import { fly, reveal } from './motion.js?v=31';
 
 export const GENDERS = { w: 'زنانه', m: 'مردانه', u: 'مشترک' };
 export const GRADES = { eco: 'اقتصادی', vip: 'ویژه' };
@@ -34,7 +34,7 @@ export async function products(show) {
     try { sessionStorage.setItem(KEY, JSON.stringify({ products: d.products, cats: d.cats, shipping: d.shipping, contact: d.contact })); } catch (e) { /* private mode */ }
     contacts(d.contact); put(d, true); return true;
   }).catch(() => false);
-  if (!kept) { try { const d = await (await fetch('products.json?v=30')).json(); if (!seen) put(d, false); } catch (e) { /* the live list may still come */ } }
+  if (!kept) { try { const d = await (await fetch('products.json?v=31')).json(); if (!seen) put(d, false); } catch (e) { /* the live list may still come */ } }
   return live;
 }
 /* Contact lines of the footer, as written in the admin panel: an icon, what it is, and the value. Nothing written, nothing shown. */

@@ -1,5 +1,5 @@
 import { $, api, esc, fa, latin, when } from '../assets/js/util.js';
-import { NET, products, sizeName, toman } from './core.js?v=30';
+import { NET, products, sizeName, toman } from './core.js?v=31';
 const f = $('#f'), e = $('#e'), r = $('#r'), go = $('#go');
 const start = () => { f.code.value = decodeURIComponent(location.hash.slice(1)); (f.code.value ? f.last4 : f.code).focus(); }; start(); addEventListener('hashchange', start); // the footer form sends the code here
 f.addEventListener('submit', async (ev) => {

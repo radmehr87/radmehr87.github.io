@@ -1,11 +1,11 @@
 /* The first page in parts: one dark panel for every main category ("ردیف اصلی" in the admin), each with its own tabs. */
 import { $, esc, fa } from '../assets/js/util.js';
-import { cards, cat, children, family, find, inStock, mini, page, photo, shop, viewed } from './core.js?v=30';
-import { arrows, go, home, reveal } from './motion.js?v=30';
-import { brands } from './brands.js?v=30';
-import { NOW as SEASON, ORDER as YEAR, SEASON_FA, cut, seasons } from './season.js?v=30';
-import PLACE from './place.js?v=30';
-import { show } from './show.js?v=30';
+import { cards, cat, children, family, find, inStock, mini, page, photo, shop, viewed } from './core.js?v=31';
+import { arrows, go, home, reveal } from './motion.js?v=31';
+import { brands } from './brands.js?v=31';
+import { NOW as SEASON, ORDER as YEAR, SEASON_FA, cut, seasons } from './season.js?v=31';
+import PLACE from './place.js?v=31';
+import { show } from './show.js?v=31';
 
 const box = $('#parts'), jump = $('#jump'), MAX = 12;
 let tab = {}; try { tab = JSON.parse(sessionStorage.getItem('azira-shop-tabs')) || {}; } catch (e) { /* private mode */ }

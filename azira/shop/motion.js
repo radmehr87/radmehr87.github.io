@@ -41,8 +41,8 @@ document.addEventListener('click', (e) => {
 });
 
 /* 4. The first page */
-const hero = $('#hero'), over = $('#over'), top = $('.top'), story = $('#story-home'), spy = $('#spy'), jump = $('#jump');
-let hd = 77, tp = 77, H = innerHeight, W = root.clientWidth, cur = -1, last = scrollY, on = false, seen = false;
+const hero = $('#hero'), over = $('#over'), top = $('.top'), story = $('#story-home'), spy = $('#spy'), jump = $('#jump'), next = $('#next');
+let pk = 0, hd = 77, tp = 77, H = innerHeight, W = root.clientWidth, cur = -1, last = scrollY, on = false, seen = false;
 
 const LAST = 3; // four seasons, 0 to 3
 let chs = [];
@@ -54,11 +54,12 @@ function size() {
   if (!hero || root.classList.contains('list')) return;
   root.classList.toggle('pin', !calm && hero.offsetHeight + hd <= H + 4);
   if (story) story.classList.toggle('live', !calm && H >= 480);
+  if (next) { root.style.setProperty('--nh', `${next.offsetHeight}px`); pk = parseFloat(getComputedStyle(root).getPropertyValue('--pk')) || 0; } // the next section looks out from under the seasons, --pk high
 }
 /* t: 0 to 3 through the year. Each season rests for a while, then makes room for the next. */
 function scene(t, rise) {
   if (!story.classList.contains('live')) return;
-  const h = $('.stage', story).clientHeight, wide = W > 900, pad = wide ? hd : tp, free = h - pad, text = h >= 700 ? 272 : h > 620 ? 240 : 184, u = wide ? Math.min(W / 150, free / 100) : Math.min(W / 86, (free - 186 - text) / 60), cx = W * (wide ? 0.345 : 0.5), cy = wide ? pad + free * 0.47 : pad + 112 + 31 * u + Math.max(0, free - 186 - text - 60 * u) * 0.35, gap = wide ? 27 * u : Math.max(27 * u, W * 0.3), low = wide ? '' : `${Math.round(cy + 29 * u + 78)}px`;
+  const h = $('.stage', story).clientHeight - pk, wide = W > 900, pad = wide ? hd : tp, free = h - pad, text = h >= 700 ? 272 : h > 620 ? 240 : h > 540 ? 184 : 134, u = wide ? Math.min(W / 150, free / 100) : Math.min(W / 86, (free - 186 - text) / 60), cx = W * (wide ? 0.345 : 0.5), cy = wide ? pad + free * 0.47 : pad + 112 + 31 * u + Math.max(0, free - 186 - text - 60 * u) * 0.35, gap = wide ? 27 * u : Math.max(27 * u, W * 0.3), low = wide ? '' : `${Math.round(cy + 29 * u + 78)}px`;
   const f = Math.floor(lim(t, 0, LAST)), p = f + ease((lim(t, 0, LAST) - f - 0.33) / 0.34);
   story.at = p; story.moved = t;
   chs.forEach(({ el, k, bg, word, tx, bts, ing, tab }) => {
@@ -86,7 +87,7 @@ function frame() {
     if (root.classList.contains('pin')) hero.style.setProperty('--k', lim(y / hero.offsetHeight).toFixed(3));
     if (light()) more = true;
     if (story && !story.hidden) {
-      const r = story.getBoundingClientRect(), len = r.height - H, t = lim(-r.top / len) * (LAST + 0.6) - 0.3, rise = lim(r.top / H); near = r.top < H && r.bottom > 0;
+      const r = story.getBoundingClientRect(), len = r.height - H, t = lim(-r.top / len) * (LAST + 0.6) - 0.3, rise = lim(r.top / H); near = r.top < H && r.bottom > 0; next.classList.toggle('wait-in', r.top > H * 0.45); next.classList.toggle('peek', r.top <= H * 0.45 && r.bottom > H + 4);
       if (near) { if (cur < -0.99 || !seen) cur = t; cur += (t - cur) * 0.16; if (Math.abs(t - cur) > 0.002) more = true; else cur = t; scene(cur, rise); } seen = near;
     }
     watch();
@@ -125,7 +126,7 @@ if (spy) spy.addEventListener('click', (e) => { if (W <= 760 && e.target.closest
 /* call after the panels are drawn */
 export function home() { read(); size(); cur = -1; go(); }
 addEventListener('scroll', go, { passive: true }); addEventListener('resize', () => { size(); cur = -1; go(); }); addEventListener('load', home); home();
-if (!calm) { reveal(document.querySelectorAll('.orgs .tx>*,.how>div,.sec-h')); play(document.querySelectorAll('.how-box')); }
+if (!calm) { reveal(document.querySelectorAll('.orgs .tx>*,.how>div,.sec-h:not(#fh)')); play(document.querySelectorAll('.how-box')); }
 /* scent tiles on narrow screens: one is always open; touching or sliding over another opens it, touching the open one goes in */
 const fam = [...document.querySelectorAll('.fam a')], small = () => W <= 900, openTile = (a) => { if (a && !a.classList.contains('open')) fam.forEach((x) => x.classList.toggle('open', x === a)); };
 if (fam.length) {
