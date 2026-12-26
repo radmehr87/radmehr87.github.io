@@ -1,8 +1,8 @@
 /* The brand rail of the first page: every house has a banner with its name right under it, and the two move as one piece. */
 import { $, esc, fa } from '../assets/js/util.js';
-import { arrows } from './motion.js?v=28';
-import { cost, from, inStock, page, photo, toman } from './core.js?v=28';
-import { FEEL, SEASON_FA, call, cut, ratio } from './season.js?v=28';
+import { arrows } from './motion.js?v=29';
+import { cost, from, inStock, page, photo, toman } from './core.js?v=29';
+import { FEEL, SEASON_FA, call, cut, ratio } from './season.js?v=29';
 
 const FA = {
   "Parfums de Marly": "پارفومز د مارلی", "Xerjoff": "زرجوف", "Tom Ford": "تام فورد", "Giorgio Armani": "جورجیو آرمانی", "Lattafa": "لطافه", "Louis Vuitton": "لویی ویتون", "Yves Saint Laurent": "ایو سن لورن", "Versace": "ورساچه", "Jean Paul Gaultier": "ژان پل گوتیه", "Lancôme": "لانکوم", "Burberry": "باربری", "Chanel": "شنل", "Kilian Paris": "بای کیلیان", "Amouage": "آمواج", "Carolina Herrera": "کارولینا هررا", "Creed": "کرید", "Nasomatto": "ناسوماتو", "Victoria's Secret": "ویکتوریا سکرت", "Narciso Rodriguez": "نارسیسو رودریگز", "Hermès": "هرمس", "Tiziana Terenzi": "تیزیانا ترنزی", "Bvlgari": "بولگاری", "Dior": "دیور", "Alfred Dunhill": "دانهیل", "Paco Rabanne": "پاکو رابان", "Gucci": "گوچی", "Ariana Grande": "آریانا گرانده", "Kayali": "کایالی", "Memo Paris": "ممو پاریس", "Lalique": "لالیک", "Azzaro": "آزارو", "Ex Nihilo": "اکس نیهیلو", "Shiseido": "شیسیدو", "Tommy Hilfiger": "تامی هیلفیگر", "Penhaligon's": "پنهالیگونز", "Playboy": "پلی‌بوی", "Captain Black": "کاپیتان بلک", "Aurora Scents": "آرورا سنتس", "Escentric Molecules": "اسنتریک مولکولز", "Armaf": "آرماف", "Marc-Antoine Barrois": "مارک آنتوان باروا", "Cartier": "کارتیه", "Le Labo": "لی لابو", "Jacques Bogart": "ژاک بوگارت", "Nikos": "نیکوس", "Jesus Del Pozo": "خسوس دل پوزو", "Lacoste": "لاگوست", "Evaflor": "اوافلور", "Sospiro": "سوسپیرو", "Calvin Klein": "کالوین کلاین", "Orto Parisi": "اورتو پاریسی", "Davidoff": "دیویدف", "Hugo Boss": "هوگو باس"};
@@ -48,7 +48,7 @@ function paint() {
     const x = place(i) - (1 - e) * W * 0.7, d = x / step, a = Math.abs(d), hide = Math.abs(x) > W / 2 + step * 0.62; if (Math.abs(x) < W / 2 + step * 1.8) fill(i); if (hide) { if (el.style.visibility !== 'hidden') { el.style.visibility = 'hidden'; el.classList.remove('on'); } return; }
     const n = Math.min(1, a); el.style.visibility = 'visible'; el.classList.add('on'); el.style.zIndex = a < 0.5 ? 2 : 1; el.style.setProperty('--d', Math.max(-1.5, Math.min(1.5, d)).toFixed(3)); el.style.setProperty('--a', n.toFixed(3));
     el.style.transform = `translate(-50%,0) translateX(${x.toFixed(1)}px)`;
-    el.firstElementChild.style.transform = `perspective(1400px) rotateY(${(Math.max(-1.2, Math.min(1.2, d)) * -13).toFixed(2)}deg) scale(${(1 - n * 0.1).toFixed(3)})`;
+    el.firstElementChild.style.transform = `perspective(1400px) rotateY(${(Math.max(-1.2, Math.min(1.2, d)) * -27).toFixed(2)}deg) scale(${(1 - n * 0.13).toFixed(3)})`;
   });
 }
 function tick(now) {

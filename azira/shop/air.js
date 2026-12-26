@@ -2,7 +2,7 @@
    It rests when the banner is out of view or the tab is hidden, and never runs with "reduce motion". */
 const cv = document.getElementById('air'), hero = document.getElementById('hero'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ctx = cv && !calm ? cv.getContext('2d') : null, tints = {}, R = (a, b) => a + Math.random() * (b - a);
-let slow = 0, frames = 0, W = 0, H = 0, dust = [], wisps = [], bits = [], loop = 0, last = 0, seen = true, off = false, near = 0, aim = 0;
+let slow = 0, frames = 0, W = 0, H = 0, dust = [], wisps = [], bits = [], loop = 0, last = 0, seen = true, off = false, near = 0, aim = 0, tx = 0, ty = 0;
 function sprite(c) {
   if (tints[c]) return tints[c]; const s = document.createElement('canvas'); s.width = 96; s.height = 96; const x = s.getContext('2d'), g = x.createRadialGradient(48, 48, 0, 48, 48, 48);
   g.addColorStop(0, c); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.beginPath(); x.arc(48, 48, 48, 0, 7); x.fill(); tints[c] = s; return s;
@@ -31,7 +31,9 @@ export function puff(el) {
   for (let i = 0; i < 46; i += 1) { const f = R(0.12, 1); bits.push({ x, y, vx: f * 25 * u, vy: (R(-4.4, 2) - 1) * f * u, s: R(0.8, 2.4), a: -R(0, 0.45), l: R(0.8, 1.7) }); }
 }
 export function air() {
-  if (!ctx) return; hero.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') aim = e.clientX / innerWidth * 2 - 1; });
+  if (!ctx) return; hero.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; aim = e.clientX / innerWidth * 2 - 1;
+    if (!loop || bits.length > 260 || Math.hypot(e.clientX - tx, e.clientY - ty) < 9) return; const c = cv.getBoundingClientRect(), x = e.clientX - c.left, y = e.clientY - c.top, sx = (e.clientX - tx) * 0.7, sy = (e.clientY - ty) * 0.7; tx = e.clientX; ty = e.clientY;
+    for (let i = 0; i < 3; i += 1) bits.push({ x: x + R(-5, 5), y: y + R(-5, 5), vx: Math.max(-70, Math.min(70, sx)) + R(-26, 26), vy: Math.max(-60, Math.min(60, sy)) + R(-34, 12), s: R(0.9, 3), a: 0, l: R(0.6, 1.4) }); });
   if ('IntersectionObserver' in window) new IntersectionObserver((l) => { seen = l[l.length - 1].isIntersecting; go(); }).observe(hero);
   addEventListener('scroll', () => { const was = seen; seen = scrollY < hero.offsetHeight; if (seen && !was) go(); }, { passive: true }); // the page slides over the banner, so it can be covered while still "in view"
   document.addEventListener('visibilitychange', go); addEventListener('resize', () => size()); go();

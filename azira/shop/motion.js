@@ -60,10 +60,12 @@ function scene(t, rise) {
   if (!story.classList.contains('live')) return;
   const h = $('.stage', story).clientHeight, wide = W > 900, pad = wide ? hd : tp, free = h - pad, text = h >= 700 ? 272 : h > 620 ? 240 : 184, u = wide ? Math.min(W / 150, free / 100) : Math.min(W / 86, (free - 186 - text) / 60), cx = W * (wide ? 0.345 : 0.5), cy = wide ? pad + free * 0.47 : pad + 112 + 31 * u + Math.max(0, free - 186 - text - 60 * u) * 0.35, gap = wide ? 27 * u : Math.max(27 * u, W * 0.3), low = wide ? '' : `${Math.round(cy + 29 * u + 78)}px`;
   const f = Math.floor(lim(t, 0, LAST)), p = f + ease((lim(t, 0, LAST) - f - 0.33) / 0.34);
+  story.at = p; story.moved = t;
   chs.forEach(({ el, k, bg, word, tx, bts, ing, tab }) => {
     const l = p - k, r = t - k, a = 1 - lim((Math.abs(l) - 0.2) / 0.46), hide = a < 0.02; el.style.visibility = hide ? 'hidden' : 'visible'; el.style.pointerEvents = a > 0.6 ? 'auto' : 'none';
     const q = lim((t + 0.5 - k)); tab.lastChild.style.transform = `scaleX(${q.toFixed(3)})`; if (Math.abs(l) < 0.5) tab.setAttribute('aria-current', 'true'); else tab.removeAttribute('aria-current');
-    bg.style.opacity = lim(1 - Math.abs(l)).toFixed(3); if (hide) return;
+    const open = l >= -0.06 ? 'none' : `circle(${(ease((l + 0.9) / 0.84) * 112).toFixed(1)}% at ${wide ? 34 : 50}% ${wide ? 52 : 44}%)`; // the next season opens as a circle from behind its bottles
+    bg.style.visibility = Math.abs(l) < 0.98 ? 'visible' : 'hidden'; bg.style.webkitClipPath = open; bg.style.clipPath = open; if (hide) return;
     word.style.opacity = (a * 0.13).toFixed(3); word.style.fontSize = `${(wide ? 33 : 27) * u}px`; word.style.transform = `translate(${cx + r * 14 * u}px,${cy - (wide ? 6 : 14) * u}px) translate(-50%,-50%)`;
     bts.forEach(([b, ra, im], i) => {
       const mid = i === 1, H1 = mid ? 60 : 51, w = Math.min(H1 * ra, mid ? 27 : 25), late = l * (1 + (mid ? 0 : 0.25)), x = (i - 1) * gap / u * (1 + Math.abs(l) * 0.35), y = (-late * 58 + rise * (mid ? 16 : 26)) * u;
@@ -123,7 +125,7 @@ if (spy) spy.addEventListener('click', (e) => { if (W <= 760 && e.target.closest
 /* call after the panels are drawn */
 export function home() { read(); size(); cur = -1; go(); }
 addEventListener('scroll', go, { passive: true }); addEventListener('resize', () => { size(); cur = -1; go(); }); addEventListener('load', home); home();
-if (!calm) { reveal(document.querySelectorAll('.orgs .tx>*,.how>div,.fam a,.sec-h')); }
+if (!calm) { reveal(document.querySelectorAll('.orgs .tx>*,.how>div,.sec-h')); play(document.querySelectorAll('.how-box')); }
 /* scent tiles on narrow screens: one is always open; touching or sliding over another opens it, touching the open one goes in */
 const fam = [...document.querySelectorAll('.fam a')], small = () => W <= 900, openTile = (a) => { if (a && !a.classList.contains('open')) fam.forEach((x) => x.classList.toggle('open', x === a)); };
 if (fam.length) {
@@ -132,4 +134,12 @@ if (fam.length) {
   box.addEventListener('touchmove', (e) => { const el = document.elementFromPoint(e.touches[0].clientX, e.touches[0].clientY); openTile(el && el.closest('.fam a')); }, { passive: true });
 }
 /* footer: the name rises once, and a light follows the mouse over them */
-const mark = $('.fmark'); if (mark) { play([mark]); if (!calm) mark.addEventListener('pointermove', (e) => { const r = mark.getBoundingClientRect(); mark.style.setProperty('--x', `${e.clientX - r.left}px`); mark.style.setProperty('--y', `${e.clientY - r.top}px`); }); }
+const mark = $('.fmark'); if (mark) {
+  play([mark]); const lit = [...mark.children], at = () => lit.forEach((s) => s.style.setProperty('--ox', `${s.offsetLeft}px`)); at(); addEventListener('resize', at); addEventListener('load', at); let mine = 0;
+  if (!calm) {
+    mark.addEventListener('pointermove', (e) => { mine = performance.now(); const r = mark.getBoundingClientRect(); mark.style.setProperty('--x', `${e.clientX - r.left}px`); mark.style.setProperty('--y', `${e.clientY - r.top}px`); });
+    /* now and then the light passes over the name by itself */
+    const pass = () => { const r = mark.getBoundingClientRect(); if (r.top > innerHeight * 0.92 || r.bottom < 0 || document.hidden || performance.now() - mine < 4000) return; at(); const t0 = performance.now(), run = (now) => { const q = (now - t0) / 3800; if (q > 1 || mine > t0) return; mark.style.setProperty('--x', `${(r.width * (0.5 + 0.62 * Math.sin(q * q * (3 - 2 * q) * Math.PI * 2))).toFixed(0)}px`); mark.style.setProperty('--y', '45%'); requestAnimationFrame(run); }; requestAnimationFrame(run); };
+    setInterval(pass, 5200);
+  }
+}

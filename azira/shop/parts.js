@@ -1,10 +1,11 @@
 /* The first page in parts: one dark panel for every main category ("ردیف اصلی" in the admin), each with its own tabs. */
 import { $, esc, fa } from '../assets/js/util.js';
-import { cards, cat, children, family, find, inStock, mini, page, photo, shop, viewed } from './core.js?v=28';
-import { arrows, go, home, reveal } from './motion.js?v=28';
-import { brands } from './brands.js?v=28';
-import { NOW as SEASON, ORDER as YEAR, SEASON_FA, cut, seasons } from './season.js?v=28';
-import PLACE from './place.js?v=28';
+import { cards, cat, children, family, find, inStock, mini, page, photo, shop, viewed } from './core.js?v=29';
+import { arrows, go, home, reveal } from './motion.js?v=29';
+import { brands } from './brands.js?v=29';
+import { NOW as SEASON, ORDER as YEAR, SEASON_FA, cut, seasons } from './season.js?v=29';
+import PLACE from './place.js?v=29';
+import { show } from './show.js?v=29';
 
 const box = $('#parts'), jump = $('#jump'), MAX = 12;
 let tab = {}; try { tab = JSON.parse(sessionStorage.getItem('azira-shop-tabs')) || {}; } catch (e) { /* private mode */ }
@@ -53,8 +54,8 @@ function recent(all) { const l = viewed().map((s) => find(all, s)).filter(Boolea
 
 export function parts(all) {
   const used = [], list = roots().map((c) => [c, pick(all, c.slug, c.slug)]).filter((x) => x[1].length);
-  jump.innerHTML = list.map(([c, l]) => { const p = l.find((x) => !used.includes(x.slug)) || l[0]; used.push(p.slug); return `<a href="#part-${esc(c.slug)}"><img src="${esc(photo(p, true))}" alt="" width="480" height="600"><span><b>${esc(c.name)}</b><small>${fa(l.length)} عطر</small></span></a>`; }).join('')
-    + '<a class="ask" href="finder.html"><span><b>عطر مناسب من</b><small>با بو و نُت پیدا کنید</small></span></a>';
+  jump.innerHTML = list.map(([c, l], n) => { const free = l.filter((x) => !used.includes(x.slug)), p = free.find((x) => cut(x)) || free[0] || l[0], b = cut(p); used.push(p.slug); return `<a href="#part-${esc(c.slug)}" style="--i:${n}"><span class="jb" aria-hidden="true">${b || `<img class="sq" src="${esc(photo(p, true))}" alt="">`}</span><span class="jt"><b>${esc(c.name)}</b><small>${fa(l.length)} عطر</small></span></a>`; }).join('')
+    + `<a class="ask" href="finder.html" style="--i:${list.length}"><span class="jb orb" aria-hidden="true">${['rose', 'lemon', 'vanilla', 'cinnamon'].map((f) => `<i><picture><source srcset="img/st/${f}.webp" type="image/webp"><img src="img/st/${f}.png" alt=""></picture></i>`).join('')}</span><span class="jt"><b>عطر مناسب من</b><small>با بو و نُت پیدا کنید</small></span></a>`;
   const html = list.map(([c], n) => {
     const kids = children(c.slug).filter((k) => pick(all, c.slug, k.slug).length), names = short(kids);
     if (!tab[c.slug] || !cat(tab[c.slug])) tab[c.slug] = kids.some((k) => k.slug === SEASON) ? SEASON : c.slug;
@@ -74,6 +75,6 @@ export function parts(all) {
     });
     row.addEventListener('scroll', () => { go(); clearTimeout(t); t = setTimeout(() => { aim = null; }, 140); }, { passive: true });
   });
-  seasons(all); scents(all); brands(all); recent(all); reveal(jump.children); home();
+  seasons(all); scents(all); brands(all); recent(all); home(); show();
 }
 addEventListener('resize', () => document.querySelectorAll('.part').forEach(ends));

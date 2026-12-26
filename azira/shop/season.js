@@ -1,7 +1,7 @@
 /* The scroll scene of the first page: which scents suit which season. It starts with the season we are in. */
 import { $, esc, fa } from '../assets/js/util.js';
-import CUTS from './cuts.js?v=28';
-import { cost, find, inStock, page } from './core.js?v=28';
+import CUTS from './cuts.js?v=29';
+import { cost, find, inStock, page } from './core.js?v=29';
 
 export const ORDER = ['spring', 'summer', 'autumn', 'winter'], SEASON_FA = ['بهار', 'تابستان', 'پاییز', 'زمستان'];
 export const NOW = ['winter', 'spring', 'summer', 'autumn'][Math.floor(((new Date().getMonth() + 1) % 12) / 3)];
