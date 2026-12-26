@@ -1,8 +1,8 @@
 import { $, esc, fa, latin } from '../assets/js/util.js';
-import { banner } from './hero.js?v=31';
-import './notes.js?v=31';
-import { banner as strip, banners, parts, shared, short } from './parts.js?v=31';
-import { GENDERS, cards, cat, children, family, from, inStock, products, shop, toast, trail } from './core.js?v=31';
+import { banner } from './hero.js?v=32';
+import './notes.js?v=32';
+import { banner as strip, banners, parts, shared, short } from './parts.js?v=32';
+import { GENDERS, cards, cat, children, family, from, inStock, products, shop, toast, trail } from './core.js?v=32';
 
 /* Without a filter the page shows the panels of parts.js; with one, or with v=all, the list with its filters.
    The address keeps the state: v whole list, c category, b brand, t tag, s order, q search, n how many are shown. */
@@ -14,7 +14,7 @@ const index = (p) => norm([p.name, p.latin, p.brand, p.top, p.heart, p.base, GEN
 const fits = (p, skip) => {
   if (state.c && skip !== 'c' && !family(state.c).some((c) => p.cats.includes(c))) return false;
   if (state.b && skip !== 'b' && p.brand !== state.b) return false; if (state.t && skip !== 't' && !p.tags.includes(state.t)) return false;
-  return state.q.trim().split(/\s+/).every((x) => text.get(p.slug).includes(norm(x)));
+  return state.q.replace(/ادکلن|ادوکلن/g, 'عطر').trim().split(/\s+/).every((x) => text.get(p.slug).includes(norm(x)));
 };
 const ORDER = { new: (a, b) => b.id - a.id, low: (a, b) => (from(a) || 1e15) - (from(b) || 1e15), high: (a, b) => (from(b) || 0) - (from(a) || 0) };
 const chip = (slug, name, on) => `<button type="button" data-c="${esc(slug)}" aria-pressed="${on}">${esc(name)}</button>`;
@@ -25,7 +25,7 @@ function select(el, key, first, count) {
 }
 const root = document.documentElement; let home = null;
 function draw() {
-  if (state.c && !cat(state.c)) state.c = ''; const now = !KEYS.some((k) => state[k].trim());
+  if (state.c && (!cat(state.c) || (all.length && !cat(state.c).menu && !all.some((x) => family(state.c).some((c) => x.cats.includes(c)))))) state.c = ''; /* a category without perfumes opens the first page */ const now = !KEYS.some((k) => state[k].trim());
   if (home !== null && home !== now) scrollTo(0, 0);
   root.classList.toggle('list', !now); if (now && (!home || fresh)) parts(all); home = now; fresh = false; if (!now) lister(); keep();
 }

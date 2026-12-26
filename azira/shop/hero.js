@@ -1,8 +1,8 @@
 /* Banner: the perfume under the pointer comes forward and tells about itself.
    With a mouse: hover or focus. With a finger: tap a bottle or slide over them. The picture is the same on every screen. */
 import { $, esc } from '../assets/js/util.js';
-import { cost, find, inStock, page } from './core.js?v=31';
-import { air, puff } from './air.js?v=31';
+import { cost, find, inStock, page } from './core.js?v=32';
+import { air, puff } from './air.js?v=32';
 
 const hero = $('#hero'), tell = $('#tell'), word = $('#word'), wide = matchMedia('(min-width:901px)');
 const all = [...hero.querySelectorAll('.b')].map((el) => ({ el, slug: el.dataset.b, hit: hero.querySelector(`.hit[data-b=${el.dataset.b}]`), x: parseFloat(el.style.getPropertyValue('--x')) }));
@@ -10,19 +10,32 @@ const WORDS = { delina: 'DELINA', 'by-kilian-angels-share': 'ANGELS’ SHARE', b
 const unit = () => innerWidth * (wide.matches ? 0.01 : 0.0147); // one unit of the scene in px, as --u in style.css
 /* what each perfume smells of: file, x, y from the middle of the bottle and size in units, turn, 1 = in front of the bottle. From the notes of the product. */
 const MIX = {
-  delina: ['#8b3650', [['rose', -10, -9, 13, -14], ['rose', 10.5, -7.5, 9, 24], ['vanilla', 11, 3, 9.5, 10], ['cedar', -9.5, 6, 9, -12], ['rose', 7.5, 11.5, 7.5, 40, 1], ['petit', -5, 12.5, 6.5, 10, 1]]],
-  'by-kilian-angels-share': ['#8f430f', [['cinnamon', -12.5, -7, 14, -10], ['cedar', 13, -7, 12, 14], ['vanilla', 12.5, 4.5, 11, 8], ['amber', -12.5, 5, 7.5, 20], ['cinnamon', 9, 11, 9, 30, 1], ['amber', -7.5, 12, 6, -20, 1]]],
-  bleu: ['#20407f', [['lemon', -13, -7, 12, -10], ['mint', 13, -8.5, 12, 12], ['cedar', 13, 3, 11, 10], ['jasmine', -12.5, 5, 8.5, -16], ['mint', -8, 12, 7.5, 40, 1], ['lemon', 9.5, 11.5, 7.5, 24, 1]]],
-  libre: ['#93640f', [['mandarin', -11, -7.5, 12, -8], ['petit', 10.5, -8.5, 11, 10], ['vanilla', 11, 3.5, 10.5, 16], ['blossom', -10.5, 4.5, 11, -10], ['mandarin', -7, 12, 7, 30, 1], ['blossom', 7.5, 11.5, 8, 24, 1]]],
-  aventus: ['#3d5a50', [['rose', -11, -6.5, 11.5, -10], ['cedar', 9.5, -10, 11.5, 10], ['mint', 9, 3, 8.5, 20], ['jasmine', -11, 4.5, 10, -14], ['amber', 7, 12, 6, 20, 1], ['mint', -7.5, 12, 7, -30, 1]]],
+  delina: [['rose', -10, -9, 13, -14], ['rose', 10.5, -7.5, 9, 24], ['vanilla', 11, 3, 9.5, 10], ['cedar', -9.5, 6, 9, -12], ['rose', 7.5, 11.5, 7.5, 40, 1], ['petit', -5, 12.5, 6.5, 10, 1]],
+  'by-kilian-angels-share': [['cinnamon', -12.5, -7, 14, -10], ['cedar', 13, -7, 12, 14], ['vanilla', 12.5, 4.5, 11, 8], ['amber', -12.5, 5, 7.5, 20], ['cinnamon', 9, 11, 9, 30, 1], ['amber', -7.5, 12, 6, -20, 1]],
+  bleu: [['lemon', -13, -7, 12, -10], ['mint', 13, -8.5, 12, 12], ['cedar', 13, 3, 11, 10], ['jasmine', -12.5, 5, 8.5, -16], ['mint', -8, 12, 7.5, 40, 1], ['lemon', 9.5, 11.5, 7.5, 24, 1]],
+  libre: [['mandarin', -11, -7.5, 12, -8], ['petit', 10.5, -8.5, 11, 10], ['vanilla', 11, 3.5, 10.5, 16], ['blossom', -10.5, 4.5, 11, -10], ['mandarin', -7, 12, 7, 30, 1], ['blossom', 7.5, 11.5, 8, 24, 1]],
+  aventus: [['rose', -11, -6.5, 11.5, -10], ['cedar', 9.5, -10, 11.5, 10], ['mint', 9, 3, 8.5, 20], ['jasmine', -11, 4.5, 10, -14], ['amber', 7, 12, 6, 20, 1], ['mint', -7.5, 12, 7, -30, 1]],
 };
 const moves = !matchMedia('(prefers-reduced-motion: reduce)').matches, clouds = {};
 function cloud(slug) { // made when it is first needed
-  if (clouds[slug]) return clouds[slug]; const make = (front) => { const d = document.createElement('div'); d.className = `mix${front ? ' fore' : ''}`; d.innerHTML = MIX[slug][1].map(([f, x, y, s, r, z], n) => (Boolean(z) === front ? `<span class="bit" style="--bx:${x};--by:${y};--bs:${s};--br:${r}deg;--bd:${n * 55}ms;--dp:${z ? 1.5 : -0.9}"><i><picture><source srcset="img/st/${f}.webp" type="image/webp"><img src="img/st/${f}.png" alt="" style="animation-delay:-${n * 1.3}s"></picture></i></span>` : '')).join(''); word.parentElement.append(d); return d; };
+  if (clouds[slug]) return clouds[slug]; const make = (front) => { const d = document.createElement('div'); d.className = `mix${front ? ' fore' : ''}`; d.innerHTML = MIX[slug].map(([f, x, y, s, r, z], n) => (Boolean(z) === front ? `<span class="bit" style="--bx:${x};--by:${y};--bs:${s};--br:${r}deg;--bd:${n * 55}ms;--dp:${z ? 1.5 : -0.9}"><i><picture><source srcset="img/st/${f}.webp" type="image/webp"><img src="img/st/${f}.png" alt="" style="animation-delay:-${n * 1.3}s"></picture></i></span>` : '')).join(''); word.parentElement.append(d); return d; };
   clouds[slug] = [make(false), make(true)]; return clouds[slug];
 }
+/* The wall: one picture for every colour of the neon (img/w). The new one lights up over the old one like a tube that starts;
+   the old colour stays until the new picture has arrived. */
+const NEON = { idle: ['idle', '#ffb869'], delina: ['delina', '#ff4a8d'], 'by-kilian-angels-share': ['angels', '#ff7a22'], bleu: ['bleu', '#3a78ff'], libre: ['libre', '#9a52ff'], aventus: ['aventus', '#1fdca4'] };
+const wall = $('.scene', hero), lamps = { idle: $('.nw', wall) }; let lit = 'idle', level = 1, dark = 0;
+function lamp(k) {
+  if (lamps[k]) return lamps[k]; const d = document.createElement('div'); d.className = 'nw'; d.dataset.w = NEON[k][0]; const im = new Image(); im.onload = () => { d.ready = true; if (lit === k) glow(k); }; wall.insertBefore(d, wall.querySelector('.spark')); lamps[k] = d;
+  im.src = getComputedStyle(d).backgroundImage.replace(/^url\(["']?|["']?\)$/g, ''); return d;
+}
+function glow(k) {
+  const d = lamps[k]; level += 1; d.style.zIndex = level; d.classList.remove('on', 'off'); void d.offsetWidth; d.classList.add('on'); hero.style.setProperty('--nc', NEON[k][1]);
+  clearTimeout(dark); dark = setTimeout(() => Object.keys(lamps).forEach((x) => { if (x !== lit) lamps[x].classList.remove('on'); }), 900);
+}
+function neon(k) { if (k === lit) return; lit = k; const d = lamp(k); if (d.ready || k === 'idle') glow(k); }
 function scent() {
-  if (!moves) return; const it = items.find((i) => i.slug === on); if (it) hero.style.setProperty('--tc', MIX[on][0]);
+  const it = items.find((i) => i.slug === on); neon(it ? on : 'idle'); if (!moves) return;
   if (it) { const at = it.x + (MID - it.x) * 0.2, c = cloud(on); c.forEach((d) => d.style.setProperty('--x', at)); void c[0].offsetWidth; }
   Object.keys(clouds).forEach((s) => clouds[s].forEach((d) => d.classList.toggle('go', s === on)));
 }
@@ -102,10 +115,6 @@ hero.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') res
 ['touchstart', 'focusin', 'click'].forEach((k) => hero.addEventListener(k, rest, { passive: true }));
 /* the entrance of the banner plays once */
 function opened() {
-  air(); const net = navigator.connection || {}; if (!still && !net.saveData && !/2g/.test(net.effectiveType || '')) { // the silk behind the bottles moves once its film has arrived; until then the photo stays
-    const v = document.createElement('video'); v.className = 'silk'; v.muted = true; v.loop = true; v.playsInline = true; ['muted', 'playsinline'].forEach((a) => v.setAttribute(a, '')); v.src = `v/silk${innerWidth > 900 ? '' : '-s'}.mp4?v=1`;
-    v.addEventListener('playing', () => v.classList.add('live'), { once: true }); $('.scene', hero).append(v); const play = () => { const go = v.play(); if (go) go.catch(() => {}); }; play();
-    addEventListener('scroll', () => { const see = scrollY < hero.offsetHeight; if (see && v.paused) play(); else if (!see && !v.paused) v.pause(); }, { passive: true }); addEventListener('touchstart', play, { once: true, passive: true });
-  }
+  air(); setTimeout(() => items.forEach((i) => lamp(i.slug)), 1200); // the other colours come when the page is up
    setTimeout(() => hero.classList.remove('enter'), 3600); if (!still) next = setTimeout(step, 4200); }
 if (document.documentElement.classList.contains('intro')) addEventListener('azira-open', opened, { once: true }); else opened();

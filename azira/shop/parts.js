@@ -1,11 +1,11 @@
 /* The first page in parts: one dark panel for every main category ("ردیف اصلی" in the admin), each with its own tabs. */
 import { $, esc, fa } from '../assets/js/util.js';
-import { cards, cat, children, family, find, inStock, mini, page, photo, shop, viewed } from './core.js?v=31';
-import { arrows, go, home, reveal } from './motion.js?v=31';
-import { brands } from './brands.js?v=31';
-import { NOW as SEASON, ORDER as YEAR, SEASON_FA, cut, seasons } from './season.js?v=31';
-import PLACE from './place.js?v=31';
-import { show } from './show.js?v=31';
+import { cards, cat, children, family, find, inStock, mini, page, photo, shop, viewed } from './core.js?v=32';
+import { arrows, go, home, reveal } from './motion.js?v=32';
+import { brands } from './brands.js?v=32';
+import { NOW as SEASON, ORDER as YEAR, SEASON_FA, cut, seasons } from './season.js?v=32';
+import PLACE from './place.js?v=32';
+import { show } from './show.js?v=32';
 
 const box = $('#parts'), jump = $('#jump'), MAX = 12;
 let tab = {}; try { tab = JSON.parse(sessionStorage.getItem('azira-shop-tabs')) || {}; } catch (e) { /* private mode */ }
@@ -63,8 +63,8 @@ export function parts(all) {
       ${kids.length ? `<div class="tabs" role="group" aria-label="بوی ${esc(c.name)}"><button type="button" data-t="${esc(c.slug)}">همه</button>${kids.map((k, i) => `<button type="button" data-t="${esc(k.slug)}">${esc(names[i])}</button>`).join('')}</div>` : ''}
       <a class="all">دیدن همه</a></div><div class="rx"><button type="button" class="rs rp0" aria-label="عطرهای قبلی">${ARROW('m9 5 7 7-7 7')}</button><ul class="row-x"></ul><button type="button" class="rs rn" aria-label="عطرهای بعدی">${ARROW('m15 5-7 7 7 7')}</button></div></section>`;
   });
-  box.innerHTML = html.slice(0, 2).join(''); $('#parts2').innerHTML = html.slice(2).join('');
-  $('#spy').innerHTML = `<i aria-hidden="true"></i>${list.map(([c], n) => `${n === 2 ? '<a href="#scents">با بو</a>' : ''}<a href="#part-${esc(c.slug)}">${esc(c.name.replace(/^عطر(های)? /, ''))}</a>`).join('')}`;
+  box.innerHTML = html.slice(0, 3).join(''); $('#parts2').innerHTML = html.slice(3).join('');
+  $('#spy').innerHTML = `<i aria-hidden="true"></i>${list.map(([c], n) => `${n === 3 ? '<a href="#scents">با بو</a>' : ''}<a href="#part-${esc(c.slug)}">${esc(c.name.replace(/^عطر(های)? /, ''))}</a>`).join('')}`;
   document.querySelectorAll('.part').forEach((sec) => {
     const row = $('.row-x', sec), show = arrows(sec); let t, aim = null; fill(sec, all);
     sec.addEventListener('click', (e) => {

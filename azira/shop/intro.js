@@ -18,7 +18,7 @@ function run() {
   let puffs = [], drops = [], t0 = 0, over = false, flown = false;
 
   /* wait until the picture behind the dark is ready, but not for long */
-  const pics = [...document.querySelectorAll('.hero .b picture:first-child img')], sc = new Image(); sc.src = `img/scene${W > 900 ? '' : '-s'}.jpg?v=7`;
+  const pics = [...document.querySelectorAll('.hero .b picture:first-child img')], sc = new Image(); sc.src = `img/w/idle${W > 900 ? '' : '-s'}.jpg?v=1`;
   const ready = () => sc.complete && pics.every((i) => i.complete) && document.querySelector('.part');
   const poll = setInterval(() => { const t = performance.now() - T0; if ((t > 1250 && ready()) || t > 3600) { clearInterval(poll); spray(); } }, 40);
 

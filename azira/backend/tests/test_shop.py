@@ -39,7 +39,7 @@ def test_static_copy_matches_seed():
 def test_every_product_has_a_photo_and_a_known_category(client):
     d = client.get("/api/shop/products").json()
     known = {c["slug"] for c in d["cats"]}
-    assert len(d["products"]) == 149 and len(known) == 24
+    assert len(d["products"]) == 130 and len(known) == 21
     for p in d["products"]:
         assert p["cats"] and set(p["cats"]) <= known and "about" not in p
         for end in (".jpg", "-s.jpg"):
@@ -87,7 +87,7 @@ def test_bulk_price_keeps_one_price_per_ml_and_can_be_undone(client, admin):
     before = get()
     r = client.post("/api/shop/admin/bulk-price", headers=admin, json={"percent": -5, "cat": "men", "grade": "eco"}).json()
     after = get()
-    assert 0 < r["changed"] < 149 and before["delina"] == after["delina"]
+    assert 0 < r["changed"] < 130 and before["delina"] == after["delina"]
     eco = {s["price"] / s["ml"] for s in after["aventus"] if s["grade"] == "eco"}
     assert len(eco) == 1 and eco.pop() % 1000 == 0
     assert [s for s in after["aventus"] if s["grade"] == "vip"] == [s for s in before["aventus"] if s["grade"] == "vip"]
@@ -142,12 +142,12 @@ def test_products_can_be_added_hidden_and_deleted(client, admin):
     p = client.post("/api/shop/admin/products", headers=admin, json=new).json()
     assert p["slug"] == "new-one" and [s["ml"] for s in p["sizes"]] == [50, 100]
     count = lambda: len(client.get("/api/shop/products").json()["products"])
-    assert count() == 150
+    assert count() == 131
     client.put(f"/api/shop/admin/products/{p['id']}", headers=admin, json=new | {"active": False})
-    assert count() == 149
+    assert count() == 130
     assert client.post("/api/shop/orders", json=ORDER | {"items": [{"slug": "new-one", "ml": 50, "qty": 1}]}).status_code == 409
     client.delete(f"/api/shop/admin/products/{p['id']}", headers=admin)
-    assert len(client.get("/api/shop/admin/products", headers=admin).json()["products"]) == 149
+    assert len(client.get("/api/shop/admin/products", headers=admin).json()["products"]) == 130
 
 
 def test_photo_upload(client, admin):
