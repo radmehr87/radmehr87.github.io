@@ -1,6 +1,7 @@
 import { $, api, esc, fa, plain } from '../assets/js/util.js';
-import { fly, play } from './motion.js?v=29';
-import { GENDERS, GRADES, add, cards, family, find, first, inStock, open, photo, products, sizeKey, step, stepper, toman, trail, viewed } from './core.js?v=29';
+import { fly, play } from './motion.js?v=30';
+import { stage } from './notes.js?v=30';
+import { GENDERS, GRADES, add, cards, family, find, first, inStock, open, photo, products, sizeKey, step, stepper, toman, trail, viewed } from './core.js?v=30';
 
 const slug = new URLSearchParams(location.search).get('p'), box = $('#p'); let key = '', qty = 1, last = [], story = '';
 const SEASONS = ['بهار', 'تابستان', 'پاییز', 'زمستان'], pct = (n) => `${fa(n)}٪`;
@@ -32,7 +33,7 @@ function draw(list) {
   const deep = p.cats.map(trail).filter((t) => t.length).sort((a, b) => b.length - a.length || size(a) - size(b))[0] || [], rows = [['شروع', p.top], ['میانه', p.heart], ['پایان', p.base]].filter((r) => r[1]);
   const radio = (name, v, label, on) => `<label><input type="radio" name="${name}" value="${v}" ${on ? 'checked' : ''}><span>${label}</span></label>`;
   $('#crumb').innerHTML = `<a href="./">عطرها</a>${deep.map((c) => `<a href="./?c=${esc(c.slug)}">${esc(c.name)}</a>`).join('')}`;
-  box.innerHTML = `<div class="tile"><img src="${esc(photo(p))}" alt="${esc(p.name)}" width="960" height="1200"></div>
+  box.innerHTML = `<div class="tile"><span class="pf"><img src="${esc(photo(p))}" alt="${esc(p.name)}" width="960" height="1200"></span></div>
     <div><h1>${esc(p.name)}</h1><span class="lat">${esc(p.latin || p.brand)}</span>
     <p>${GENDERS[p.gender]}${p.scents.length ? `، ${p.scents.map(esc).join('، ')}` : ''}</p>
     <p class="cost" id="cost"></p><p class="small" id="per"></p>
@@ -49,7 +50,7 @@ function draw(list) {
     box.querySelectorAll('[name=ml]').forEach((i) => { const s = p.sizes.find((z) => z.ml === Number(i.value) && z.grade === x.grade); i.disabled = !s || (!open(s) && inStock(p)); });
     b.disabled = !open(x); b.textContent = open(x) ? 'افزودن به سبد' : 'ناموجود';
   };
-  paint(); const read = step($('.step', box), (n) => { qty = n; });
+  paint(); stage($('.tile', box), p); const read = step($('.step', box), (n) => { qty = n; });
   box.onchange = (e) => {
     if (!['grade', 'ml'].includes(e.target.name)) return; const g = $('[name=grade]:checked', box), m = Number($('[name=ml]:checked', box).value), grade = g ? g.value : at().grade;
     const s = p.sizes.find((x) => x.grade === grade && x.ml === m) || p.sizes.find((x) => x.grade === grade && open(x)) || p.sizes.find((x) => x.grade === grade); key = sizeKey(s); const r = $(`[name=ml][value="${s.ml}"]`, box); r.checked = true; paint();

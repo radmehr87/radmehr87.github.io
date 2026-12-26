@@ -1,8 +1,8 @@
 /* Banner: the perfume under the pointer comes forward and tells about itself.
    With a mouse: hover or focus. With a finger: tap a bottle or slide over them. The picture is the same on every screen. */
 import { $, esc } from '../assets/js/util.js';
-import { cost, find, inStock, page } from './core.js?v=29';
-import { air, puff } from './air.js?v=29';
+import { cost, find, inStock, page } from './core.js?v=30';
+import { air, puff } from './air.js?v=30';
 
 const hero = $('#hero'), tell = $('#tell'), word = $('#word'), wide = matchMedia('(min-width:901px)');
 const all = [...hero.querySelectorAll('.b')].map((el) => ({ el, slug: el.dataset.b, hit: hero.querySelector(`.hit[data-b=${el.dataset.b}]`), x: parseFloat(el.style.getPropertyValue('--x')) }));

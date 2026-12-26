@@ -36,7 +36,7 @@ export function fly(img) {
 document.addEventListener('click', (e) => {
   const a = e.target.closest('a[href^="product.html"]'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
   const li = a.closest('.card'), img = li && $('.tile img', li); if (!img) return;
-  document.querySelectorAll('.prod>.tile,.card .tile img').forEach((x) => { x.style.viewTransitionName = 'none'; }); img.style.viewTransitionName = 'bottle';
+  document.querySelectorAll('.prod>.tile,.card .tile,.card .tile img').forEach((x) => { x.style.viewTransitionName = 'none'; }); (img.closest('.blown') || img).style.viewTransitionName = 'bottle';
   try { sessionStorage.setItem('azira-shop-pic', JSON.stringify([new URL(a.href).searchParams.get('p'), img.getAttribute('src').replace(/-s\.jpg$/, '.jpg')])); } catch (x) { /* private mode */ }
 });
 
