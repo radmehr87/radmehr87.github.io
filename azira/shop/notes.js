@@ -1,9 +1,9 @@
 /* The notes of a perfume in pictures. With a mouse over a card, on phones for the cards in view one after the other, and always
    on the page of a perfume: the tile takes the colour of its scent and what it smells of opens around the bottle, with its name.
    Top row: the start, middle: the heart, bottom: the end. */
-import CUTS from './cuts.js?v=33';
-import PLACE from './place.js?v=33';
-import { known } from './core.js?v=33';
+import CUTS from './cuts.js?v=34';
+import PLACE from './place.js?v=34';
+import { known } from './core.js?v=34';
 import { esc } from '../assets/js/util.js';
 
 /* words of a note -> picture in img/st and a short name; the first match wins, '' has no picture */
@@ -27,6 +27,10 @@ export function mix(p) {
   out.forEach((l) => { while (l.length < 2) { const from = all.find((x) => x.length); if (!from) break; l.push(from.shift()); } });
   return out;
 }
+/* every note that has a picture, once, with its picture (for compare.js) */
+export function notes(p) { const used = {}; return [p.top, p.heart, p.base].join('،').split(/[،,]/).map(read).filter((n) => { if (!n || used[n.f]) return false; used[n.f] = true; n.i = pic(`st/${n.f}`); return true; }); }
+const FINE = { delina: 'delina', 'by-kilian-angels-share': 'angels', bleu: 'bleu', libre: 'libre', aventus: 'aventus' }; // the large cuts of the banner
+export const cutout = (p, large) => (large && FINE[p.slug] && p.image === `p/${p.slug}` ? pic(`b-${FINE[p.slug]}`) : p.image === `p/${p.slug}` && CUTS[p.slug] ? pic(`c/${p.slug}`) : '');
 /* the colour of the tile comes from what the perfume feels like most: middle, edge */
 const HUES = { sweet: ['#a4602f', '#4a2412'], warm_spicy: ['#a8502a', '#4b1d0d'], woody: ['#86683f', '#3a2917'], fresh: ['#4f8a78', '#163a33'], floral: ['#a85a6b', '#4c1f2c'], fruity: ['#b0524a', '#501a1c'], bitter: ['#6f4d3a', '#291812'], aquatic: ['#3f7f98', '#12343f'], powdery: ['#866a90', '#36263f'], aromatic: ['#6d8450', '#27351c'] };
 export function hue(p) { const f = p.profile && p.profile.feel, k = f ? Object.keys(HUES).sort((a, b) => (f[b] || 0) - (f[a] || 0))[0] : 'woody'; return HUES[k]; }

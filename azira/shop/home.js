@@ -1,8 +1,9 @@
 import { $, esc, fa, latin } from '../assets/js/util.js';
-import { banner } from './hero.js?v=33';
-import './notes.js?v=33';
-import { banner as strip, banners, parts, shared, short } from './parts.js?v=33';
-import { GENDERS, cards, cat, children, family, from, inStock, products, shop, toast, trail } from './core.js?v=33';
+import { banner } from './hero.js?v=34';
+import './notes.js?v=34';
+import './compare.js?v=34';
+import { banner as strip, banners, parts, shared, short } from './parts.js?v=34';
+import { GENDERS, cards, cat, children, family, from, inStock, products, shop, toast, trail } from './core.js?v=34';
 
 /* Without a filter the page shows the panels of parts.js; with one, or with v=all, the list with its filters.
    The address keeps the state: v whole list, c category, b brand, t tag, s order, q search, n how many are shown. */

@@ -1,7 +1,8 @@
 import { $, api, esc, fa, plain } from '../assets/js/util.js';
-import { fly, play } from './motion.js?v=33';
-import { stage } from './notes.js?v=33';
-import { GENDERS, GRADES, add, cards, family, find, first, inStock, open, photo, products, sizeKey, step, stepper, toman, trail, viewed } from './core.js?v=33';
+import { fly, play } from './motion.js?v=34';
+import { stage } from './notes.js?v=34';
+import { SCALE, near } from './compare.js?v=34';
+import { GENDERS, GRADES, add, cards, family, find, first, inStock, open, photo, products, sizeKey, step, stepper, toman, trail, viewed } from './core.js?v=34';
 
 const slug = new URLSearchParams(location.search).get('p'), box = $('#p'); let key = '', qty = 1, last = [], story = '';
 const SEASONS = ['بهار', 'تابستان', 'پاییز', 'زمستان'], pct = (n) => `${fa(n)}٪`;
@@ -19,10 +20,6 @@ function rich(t) {
   let h = '', ul = false; t.split('\n').forEach((l) => { const li = l.startsWith('- '); if (li !== ul) { h += li ? '<ul>' : '</ul>'; ul = li; } h += li ? `<li>${esc(l.slice(2))}</li>` : l.startsWith('# ') ? `<h3>${esc(l.slice(2))}</h3>` : `<p>${esc(l)}</p>`; }); return h + (ul ? '</ul>' : '');
 }
 function tell() { const s = $('#story'); s.hidden = !story; if (story) $('div', s).innerHTML = rich(story); }
-function near(p, list) { // same feeling first, using the scent profile when both have one
-  const far = (x) => (p.profile && x.profile ? Object.keys(p.profile.feel).reduce((a, k) => a + Math.abs(p.profile.feel[k] - (x.profile.feel[k] || 0)), 0) : 900) + (x.gender === p.gender || x.gender === 'u' ? 0 : 160) - (x.brand === p.brand ? 20 : 0);
-  return list.filter((x) => x.slug !== p.slug && inStock(x)).map((x) => [far(x), x]).sort((a, b) => a[0] - b[0]).slice(0, 4).map((x) => x[1]);
-}
 function draw(list) {
   last = list; const p = find(list, slug); document.body.classList.toggle('has-buy', Boolean(p));
   if (!p) { box.innerHTML = '<div class="none"><p>این عطر پیدا نشد.</p><a class="btn" href="./?v=all">دیدن عطرها</a></div>'; $('#like').hidden = true; return; }
@@ -40,6 +37,7 @@ function draw(list) {
     ${grades.length > 1 ? `<span class="lab" id="gr-l">نوع عطر</span><div class="ml" role="radiogroup" aria-labelledby="gr-l">${grades.map((g) => radio('grade', g, GRADES[g], g === at().grade)).join('')}</div>` : ''}
     <span class="lab" id="ml-l">حجم</span><div class="ml" role="radiogroup" aria-labelledby="ml-l">${mls.map((m) => radio('ml', m, `${plain(m)} میل`, m === at().ml)).join('')}</div>
     <div class="buy">${stepper(qty, 'تعداد')}<button class="btn" type="button" id="add"></button></div>
+    <button class="vs-go" type="button" data-table="here">${SCALE}مقایسه با یک عطر دیگر</button>
     <p class="about">${esc(p.blurb)}</p>${rows.length ? `<dl class="notes">${rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>` : ''}
     ${grades[0] ? '<p class="small">عکس، بطری برند را برای معرفی عطر نشان می‌دهد. عطر شما در حجم انتخابی و بسته‌بندی آذیرا فرستاده می‌شود.</p>' : ''}
     <p class="links"><a href="./?b=${encodeURIComponent(p.brand)}">${esc(p.brand)}</a>${p.tags.map((t) => `<a href="./?t=${encodeURIComponent(t)}">${esc(t)}</a>`).join('')}</p></div>${traits(p)}`;

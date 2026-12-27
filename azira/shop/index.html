@@ -6,9 +6,9 @@
 <title>آذیرا | فروشگاه عطر</title>
 <meta name="description" content="بیش از صد عطر زنانه، مردانه و مشترک در حجم‌های ۱۰ تا ۵۰ میل، برای خودتان، هدیه یا سازمان.">
 <meta name="theme-color" content="#e6dbcb">
-<link rel="icon" href="logo.svg?v=33" type="image/svg+xml"><link rel="icon" href="img/icon-32.png?v=33" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="img/icon-180.png?v=33">
+<link rel="icon" href="logo.svg?v=34" type="image/svg+xml"><link rel="icon" href="img/icon-32.png?v=34" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="img/icon-180.png?v=34">
 <link rel="preload" href="fonts/kufi.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=36">
+<link rel="stylesheet" href="style.css?v=37">
 <meta property="og:title" content="آذیرا، فروشگاه عطر"><meta property="og:image" content="https://radmehr87.github.io/azira/shop/img/og.jpg"><meta property="og:type" content="website"><meta property="og:locale" content="fa_IR">
 <script>(function(){var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0],m=0;if(!(n?n.type==="reload":performance.navigation&&performance.navigation.type===1))return;try{history.scrollRestoration="manual"}catch(e){}if(location.hash)history.replaceState(null,"",location.pathname+location.search);["wheel","touchstart","keydown","mousedown"].forEach(function(k){addEventListener(k,function(){m=1},{passive:true})});function up(){if(!m&&scrollY)scrollTo(0,0)}addEventListener("scroll",up);addEventListener("load",function(){up();setTimeout(function(){m=1;removeEventListener("scroll",up)},2500)});addEventListener("pagehide",function(){try{history.scrollRestoration="auto"}catch(e){}})})()</script>
 </head>
@@ -21,7 +21,7 @@ r.classList.add("intro");setTimeout(function(){if(r.classList.contains("intro"))
 <a class="skip" href="#main">رفتن به محتوا</a>
 <header class="top"><div class="in"><a class="brand" href="./"><svg viewBox="138 153 582 1125" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M382 244V215C382 175 405 153 450 153H515V244C541 246 553 252 553 268V288H633C652 288 662 300 662 317C662 334 652 346 633 346H312L586 715L604 672C609 659 616 655 632 655C652 654 675 654 695 656C712 657 719 665 719 674C719 688 700 692 686 725L462 1236C450 1262 440 1278 428 1278C416 1278 405 1262 392 1236L174 725C160 692 138 688 138 672C138 662 146 656 162 655H225C243 655 248 660 253 672L300 785H527L222 350C208 330 202 310 202 288H338V268C338 252 352 246 382 244ZM489 176A15 15 0 1 0 489 206A15 15 0 1 0 489 176ZM330 859L430 1100L528 859Z"/></svg><span>آذیرا</span></a>
 <form class="find" action="./" role="search"><label class="vh" for="q">جست‌وجوی عطر</label><input id="q" name="q" type="search" placeholder="نام عطر یا برند" autocomplete="off" enterkeyhint="search"><button aria-label="جست‌وجو"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.500 4.5"/></svg></button></form>
-<nav aria-label="اصلی"><a class="tof" href="finder.html">عطر مناسب من</a><a href="track.html">پیگیری سفارش</a><a class="bag" href="cart.html">سبد خرید <b data-count hidden>۰</b></a></nav></div></header>
+<nav aria-label="اصلی"><a class="tof" href="finder.html">عطر مناسب من</a><a class="tot" href="./#table" data-table>میز مقایسه</a><a href="track.html">پیگیری سفارش</a><a class="bag" href="cart.html">سبد خرید <b data-count hidden>۰</b></a></nav></div></header>
 <main id="main">
 <div class="open"><section class="hero enter" id="hero"><div class="scene"><div class="nw on" data-w="idle"></div><i class="spark"></i><i class="spark"></i></div><div class="shade"></div>
 <div class="set" aria-hidden="true"><div class="word" id="word"></div>
@@ -46,11 +46,11 @@ r.classList.add("intro");setTimeout(function(){if(r.classList.contains("intro"))
 <div class="in stack" id="parts2"></div>
 <section class="brands" id="brands" aria-labelledby="bh"><div class="in"><h2 class="sec-h" id="bh">برندها</h2></div><div class="rv"><button type="button" class="rs rp0" aria-label="برند قبلی"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><div class="rail"></div><button type="button" class="rs rn" aria-label="برند بعدی"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button></div></section>
 <section class="in recent" id="recent" hidden aria-labelledby="rh"><h2 class="sec-h" id="rh">آخرین عطرهایی که دیدید</h2><ul class="grid"></ul></section>
-<p class="morebox"><a class="btn line" href="./?v=all">همهٔ عطرها با فیلتر برند و ویژگی</a></p>
+<p class="morebox"><a class="btn line" href="./?v=all">همهٔ عطرها با فیلتر برند و ویژگی</a><a class="tb-link" href="./#table" data-table>بین دو عطر مانده‌اید؟ روی میز مقایسه‌شان کنید</a></p>
 </div></div>
 <section class="in" id="products" aria-label="عطرها"><h1 class="ttl" id="lt">همهٔ عطرها</h1>
 <div class="cats chips" id="cats" role="group" aria-label="دسته‌ها"></div><div class="cats chips sub" id="subs" role="group" aria-label="زیردسته‌ها" hidden></div>
-<div class="bar"><label class="vh" for="brand">برند</label><select id="brand"><option value="">همهٔ برندها</option></select><label class="vh" for="tag">ویژگی</label><select id="tag"><option value="">همهٔ ویژگی‌ها</option></select><label class="vh" for="sort">ترتیب</label><select id="sort"><option value="">پیشنهادی</option><option value="new">جدیدترین</option><option value="low">ارزان‌ترین</option><option value="high">گران‌ترین</option></select><a class="tofind" href="finder.html">عطر مناسب من</a><p class="found" id="found" role="status"></p></div>
+<div class="bar"><label class="vh" for="brand">برند</label><select id="brand"><option value="">همهٔ برندها</option></select><label class="vh" for="tag">ویژگی</label><select id="tag"><option value="">همهٔ ویژگی‌ها</option></select><label class="vh" for="sort">ترتیب</label><select id="sort"><option value="">پیشنهادی</option><option value="new">جدیدترین</option><option value="low">ارزان‌ترین</option><option value="high">گران‌ترین</option></select><a class="tofind" href="finder.html">عطر مناسب من</a><a class="tofind" href="./#table" data-table>میز مقایسه</a><p class="found" id="found" role="status"></p></div>
 <div id="grid"></div>
 <p class="morebox"><button class="btn line" type="button" id="more" hidden></button></p>
 <div class="none" id="none" hidden><p>عطری با این مشخصات نداریم.</p><button class="btn line" type="button" id="clear">نمایش همهٔ عطرها</button></div>
@@ -73,10 +73,10 @@ r.classList.add("intro");setTimeout(function(){if(r.classList.contains("intro"))
 <div class="fcon" id="contacts" hidden></div></div>
 <nav aria-label="خرید عطر"><b>خرید</b><ul><li><a href="./?c=women">عطر زنانه</a></li><li><a href="./?c=men">عطر مردانه</a></li><li><a href="./?c=unisex">عطر مشترک</a></li><li><a href="./?c=seasonal">عطرهای فصلی</a></li><li><a href="./?v=all">همهٔ عطرها</a></li></ul></nav>
 <nav aria-label="برندها"><b>برندها</b><ul><li><a href="./?b=Parfums%20de%20Marly">پارفومز د مارلی</a></li><li><a href="./?b=Xerjoff">زرجوف</a></li><li><a href="./?b=Tom%20Ford">تام فورد</a></li><li><a href="./?b=Giorgio%20Armani">جورجیو آرمانی</a></li><li><a href="./?b=Louis%20Vuitton">لویی ویتون</a></li><li><a href="./?b=Lattafa">لطافه</a></li><li><a href="./#brands">همهٔ برندها</a></li></ul></nav>
-<nav aria-label="راهنما"><b>راهنما</b><ul><li><a href="finder.html">عطر مناسب من</a></li><li><a href="./#story-home">بو و فصل</a></li><li><a href="./#org">هدیهٔ سازمانی</a></li><li><a href="cart.html">سبد خرید</a></li><li><a href="track.html">پیگیری سفارش</a></li></ul></nav></div>
+<nav aria-label="راهنما"><b>راهنما</b><ul><li><a href="finder.html">عطر مناسب من</a></li><li><a href="./#table" data-table>میز مقایسه</a></li><li><a href="./#story-home">بو و فصل</a></li><li><a href="./#org">هدیهٔ سازمانی</a></li><li><a href="cart.html">سبد خرید</a></li><li><a href="track.html">پیگیری سفارش</a></li></ul></nav></div>
 <div class="fmark" dir="ltr" aria-hidden="true"><span>A</span><span>Z</span><span>I</span><span>R</span><span>A</span></div>
 <div class="fend"><button type="button" class="fup">بالای صفحه <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 14 7-7 7 7"/></svg></button></div>
 <p class="credit">ساخته شده توسط رادمهر</p></div></footer>
 <div class="toast" id="toast" role="status"></div>
-<script src="../assets/js/config.js"></script><script type="module" src="intro.js?v=33"></script><script type="module" src="home.js?v=33"></script>
+<script src="../assets/js/config.js"></script><script type="module" src="intro.js?v=34"></script><script type="module" src="home.js?v=34"></script>
 </body></html>
