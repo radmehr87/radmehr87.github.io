@@ -238,7 +238,7 @@ form .big{margin-top:20px}.after{margin-top:12px;color:var(--soft)}
 
 /* ===== movement (motion.js adds the classes) ===== */
 @view-transition{navigation:auto}
-.prod>.tile{view-transition-name:bottle}.top{view-transition-name:top}::view-transition-group(bottle){animation-duration:.55s;animation-timing-function:cubic-bezier(.3,.8,.25,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
+.prod .tile{view-transition-name:bottle}.top{view-transition-name:top}::view-transition-group(bottle){animation-duration:.55s;animation-timing-function:cubic-bezier(.3,.8,.25,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
 .wait{opacity:0;transform:translateY(34px)}.wait.rose{opacity:1;transform:none;transition:opacity .7s ease-out,transform .9s cubic-bezier(.2,.8,.2,1)}
 .flyer{position:fixed;z-index:60;object-fit:cover;pointer-events:none}.bump b{animation:bump .5s}@keyframes bump{40%{transform:scale(1.45)}}.bag b{display:inline-block}
 @media(hover:hover){.card:hover .tile img{transform:scale(1.05) translateY(-5%)}.card:hover .pf img{transform:none!important}.card:hover .pf{transform:translateY(-4%) scale(1.05)}}
@@ -350,7 +350,8 @@ form .big{margin-top:20px}.after{margin-top:12px;color:var(--soft)}
 .card .tile.blown::after{opacity:0}.tile.blown:not(.bare){background-color:#3a2217;transition:background-color .1s .5s,transform .14s ease-out}@media(min-width:901px){.rx .rp0{right:-46px}.rx .rn{left:-46px}}
 .swap-pic{position:absolute;z-index:3;right:50%;bottom:14px;min-height:44px;padding:0 20px;border-radius:22px;background:rgba(251,246,238,.92);color:var(--ink);font-size:.92rem;white-space:nowrap;transform:translateX(50%)}.swap-pic:hover{background:#fff}
 @media(prefers-reduced-motion:reduce){.blown .nte i{animation:none}}
-/* product page */
+/* product page: the photo follows the scroll only inside its own column, so it fills the empty space under it and stops above the next section */
+@media(min-width:761px){.pcol{align-self:stretch}.pcol .tile{position:-webkit-sticky;position:sticky;top:calc(var(--hd,77px) + 20px)}}
 
 .meters b,.dn b{transform-origin:100% 50%;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}.meters li:nth-child(2) b{transition-delay:.08s}.meters li:nth-child(3) b{transition-delay:.16s}.meters li:nth-child(4) b{transition-delay:.24s}.meters li:nth-child(5) b{transition-delay:.32s}.meters li:nth-child(6) b{transition-delay:.4s}.hold .meters b,.hold .dn b{transform:scaleX(0)}
 @media(max-width:900px){.fam{height:380px}.fam a{margin-left:7px;border-radius:18px}.fam a.open{flex-grow:5.2}.fam span{right:0;bottom:16px;left:0;padding:0 16px}.fam a:not(.open) span{padding:0;display:flex;justify-content:center}.fam a:not(.open) em,.fam a:not(.open) small{display:none}.fam a:not(.open) b{-webkit-writing-mode:vertical-rl;writing-mode:vertical-rl;font-size:1.12rem;line-height:1.4}.fam a.open em,.fam a.open small{animation:come .5s .2s both;white-space:nowrap}.fam a.open b{animation:come .4s .1s both}
