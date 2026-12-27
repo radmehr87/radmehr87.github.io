@@ -2,8 +2,8 @@
    Every card has a small scale button; the first press puts a perfume on the table, the second opens it in place.
    The address keeps the table (#table=one~two), so Back closes it and the link can be sent to somebody. */
 import { $, esc, plain } from '../assets/js/util.js';
-import { GENDERS, GRADES, SCALE, add, inStock, open as ready, page, photo, shop, sizeKey, sizeName, toman, viewed } from './core.js?v=34';
-import { cutout, hue, notes } from './notes.js?v=34';
+import { GENDERS, GRADES, SCALE, add, inStock, open as ready, page, photo, shop, sizeKey, sizeName, toman, viewed } from './core.js?v=35';
+import { cutout, hue, notes } from './notes.js?v=35';
 
 const KEY = 'azira-shop-pair', root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const here = $('#p') ? new URLSearchParams(location.search).get('p') : ''; // the perfume of this page

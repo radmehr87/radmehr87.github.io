@@ -24,7 +24,7 @@ function run() {
 
   function spray() {
     if (over || t0) return; box.classList.add('press');
-    const r = logo.getBoundingClientRect(), nx = r.left + r.width * (489 - 138) / 582, ny = r.top + r.height * (191 - 153) / 1125, cell = Math.max(150, Math.min(W, H) / 3.4), cols = Math.ceil(W / cell) + 1, rows = Math.ceil(H / cell) + 1, far = Math.hypot(W, H);
+    const r = logo.getBoundingClientRect(), nx = r.left + r.width * (471.5 - 138) / 582, ny = r.top + r.height * (219 - 153) / 1125, cell = Math.max(150, Math.min(W, H) / 3.4), cols = Math.ceil(W / cell) + 1, rows = Math.ceil(H / cell) + 1, far = Math.hypot(W, H);
     for (let i = 0; i < cols; i += 1) for (let j = 0; j < rows; j += 1) {
       const x = (i + (Math.random() - 0.5) * 0.5) * W / (cols - 1), y = (j + (Math.random() - 0.5) * 0.5) * H / (rows - 1), d = Math.hypot(x - nx, y - ny), back = x < nx ? 0.3 : 0; // the jet goes right first, then the cloud rolls back over the bottles
       puffs.push({ x, y, b: 90 + (d / far + back) * 720 + Math.random() * 110, r: cell * (1.15 + Math.random() * 0.35), w: (Math.random() - 0.5) * cell * 1.1 });

@@ -1,9 +1,9 @@
 /* The notes of a perfume in pictures. With a mouse over a card, on phones for the cards in view one after the other, and always
    on the page of a perfume: the tile takes the colour of its scent and what it smells of opens around the bottle, with its name.
    Top row: the start, middle: the heart, bottom: the end. */
-import CUTS from './cuts.js?v=34';
-import PLACE from './place.js?v=34';
-import { known } from './core.js?v=34';
+import CUTS from './cuts.js?v=35';
+import PLACE from './place.js?v=35';
+import { known } from './core.js?v=35';
 import { esc } from '../assets/js/util.js';
 
 /* words of a note -> picture in img/st and a short name; the first match wins, '' has no picture */

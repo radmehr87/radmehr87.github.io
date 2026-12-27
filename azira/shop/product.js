@@ -1,8 +1,8 @@
 import { $, api, esc, fa, plain } from '../assets/js/util.js';
-import { fly, play } from './motion.js?v=34';
-import { stage } from './notes.js?v=34';
-import { SCALE, near } from './compare.js?v=34';
-import { GENDERS, GRADES, add, cards, family, find, first, inStock, open, photo, products, sizeKey, step, stepper, toman, trail, viewed } from './core.js?v=34';
+import { fly, play } from './motion.js?v=35';
+import { stage } from './notes.js?v=35';
+import { SCALE, near } from './compare.js?v=35';
+import { GENDERS, GRADES, add, cards, family, find, first, inStock, open, photo, products, sizeKey, step, stepper, toman, trail, viewed } from './core.js?v=35';
 
 const slug = new URLSearchParams(location.search).get('p'), box = $('#p'); let key = '', qty = 1, last = [], story = '';
 const SEASONS = ['بهار', 'تابستان', 'پاییز', 'زمستان'], pct = (n) => `${fa(n)}٪`;
